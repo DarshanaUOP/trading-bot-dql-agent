@@ -29,5 +29,5 @@ date,symbol,open,high,low,close
 - `low`     - lowest price
 - `close`   - closed price
 
-### Data proceessor (`data_processor.py)`
+### Data proceessor (`data_processor.py`)
 This python script will read and generate csv files according to the proposed csv format
