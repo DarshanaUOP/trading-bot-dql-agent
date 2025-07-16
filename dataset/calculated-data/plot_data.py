@@ -12,11 +12,11 @@ def plot_candlestick_chart(assert_name):
              type='candle',
              style='charles', title=assert_name,
              addplot=[
-                 mpf.make_addplot(df['EMA_12'], color='blue', panel=0),
-                 mpf.make_addplot(df['EMA_26'], color='red', panel=0),
-                 mpf.make_addplot(df['MACD'], color='green', panel=1),
-                 mpf.make_addplot(df['Signal_Line'], color='orange', panel=1),
-                 mpf.make_addplot(df['RSI'], color='purple', panel=2)
+                 mpf.make_addplot(df['EMA_12'], color='blue', panel=0 , label='EMA 12'),
+                 mpf.make_addplot(df['EMA_26'], color='red', panel=0 ,  label='EMA 26'),
+                 mpf.make_addplot(df['MACD'], color='green', panel=1 , label='MACD'),
+                 mpf.make_addplot(df['Signal_Line'], color='orange', panel=1 , label='Signal Line'),
+                 mpf.make_addplot(df['RSI'], color='purple', panel=2 , label='RSI')
                 ]
              )
 
