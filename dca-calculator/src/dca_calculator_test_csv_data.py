@@ -9,9 +9,12 @@ order_list = []
 with open('../../dca-calculator/test/calculator-test-data/BTC-transactions.csv', 'r') as file:
     reader = csv.reader(file)
     next(reader)  # Skip header row
-    for row in reader:
-        print(row)  # This will print each row of the CSV file
-        
+    # read only the first 10 rows
+    for _ in range(10):
+        try:
+            row = next(reader)
+        except StopIteration:
+            break  # Stop if there are fewer than 10 rows
         order = Order_list(
             order_id=int(row[0]),
             date=datetime.utcfromtimestamp(int(row[1])/1000).strftime('%Y-%m-%d %H:%M:%S'),

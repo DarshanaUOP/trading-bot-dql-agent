@@ -48,7 +48,7 @@ class DCA_calculator:
             filled_amount = order.cost / order.price
             
             # 1. caclulate profit
-            if order.side == 'sell':
+            if order.side == 'SELL':
                 profit = (order.price - session_dca) * filled_amount
             else:
                 profit = 0.0
@@ -68,18 +68,18 @@ class DCA_calculator:
             if is_new_session:
                 session_total_effective_cost = transaction_effective_cost
             else:
-                if order.side == 'buy':
+                if order.side == 'BUY':
                     session_total_effective_cost += transaction_effective_cost
-                if order.side == 'sell':
+                if order.side == 'SELL':
                     session_total_effective_cost -= transaction_effective_cost
             
             # 2. session total amount
             if is_new_session:
                 session_total_amount = filled_amount
             else:
-                if order.side == 'buy':
+                if order.side == 'BUY':
                     session_total_amount += filled_amount
-                if order.side == 'sell':
+                if order.side == 'SELL':
                     session_total_amount -= filled_amount
 
             # A. current assert value
