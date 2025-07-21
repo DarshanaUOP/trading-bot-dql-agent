@@ -16,7 +16,7 @@ for file_path in csv_files:
     df = pd.read_csv(file_path, usecols=['Date','Open', 'High', 'Low', 'Close'])
     df = df.sort_values('Date', ascending=True)
     base_name = os.path.basename(file_path)
-    processed_name = base_name.replace('.csv', '-processed.csv')
+    processed_name = base_name.replace('.csv', '-calculated.csv')
     processed_path = os.path.join(PROCESSED_DATA_DIR, processed_name)
 
     # Calculate additional metrics (e.g., MACD, EMA, RSI)
@@ -43,6 +43,6 @@ for file_path in csv_files:
     df_plot.set_index('Date', inplace=True)
 
     # Plot and save candlestick chart
-    plot_name = os.path.basename(processed_path).replace('-processed.csv', '-candlestick.png')
+    plot_name = os.path.basename(processed_path).replace('-calculated.csv', '-candlestick.png')
     plot_path = os.path.join(PLOT_DIR, plot_name)
     mpf.plot(df_plot, type='candle', style='charles', title=base_name, savefig=plot_path)
