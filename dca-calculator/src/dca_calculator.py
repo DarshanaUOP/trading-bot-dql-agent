@@ -7,6 +7,8 @@ class DCA_initial_value_matrix:
         self.session_total_amount = 0.0
         self.session_total_effective_cost = 0.0
         self.session_dca = 0.0
+        # additional attributes if needed
+        self.date = ''
 
 class Order_list:
     def __init__(self, order_id=None, date='', symbol='', price=0.0, cost=0.0, side='', status='', type=''):
@@ -97,6 +99,7 @@ class DCA_calculator:
             session_data.session_total_amount = session_total_amount
             session_data.session_total_effective_cost = session_total_effective_cost
             session_data.session_dca = session_dca
+            session_data.date = order.date
 
             session_data_list.append(session_data)
 
