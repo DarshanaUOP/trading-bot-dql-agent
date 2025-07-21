@@ -1,6 +1,10 @@
 import csv
-from datetime import datetime
+import mplfinance as mpf
+from dca_calculator import DCA_initial_value_matrix, Order_list, DCA_calculator
+import os
+import pandas as pd
 
+from datetime import datetime
 from matplotlib import pyplot as plt
 from dca_calculator import DCA_initial_value_matrix, Order_list, DCA_calculator
 
@@ -43,24 +47,40 @@ dates = [result.date for result in results]
 dca_values = [result.session_dca for result in results]
 prices = [result.price for result in results]
 new_sessions = [result.is_new_session for result in results]
+profits = [result.profit for result in results]
+# cummulative profit over time
+cumulative_profit = [sum(profits[:i+1]) for i in range(len(profits))]
 
 # replace dca = 0 with the price
 dca_values = [value if value != 0 else price for value, price in zip(dca_values, prices)]
 # convert dates to datetime objects
 dates = [datetime.strptime(date, '%Y-%m-%d %H:%M:%S') for date in dates]
 
-plt.figure(figsize=(10, 5))
-plt.plot(dates, dca_values, linestyle='-',marker = 'o', color='blue' , label='DCA Value')
-plt.plot(dates, prices, linestyle='-', marker='*', color='red', label='Price')
-#plot new sessions with vertical lines 
+# Create a figure and axis for the plot
+fig, axs = plt.subplots(2, 1, figsize=(12, 8), sharex=True)
+
+# --- First subplot: DCA and Price ---
+axs[0].plot(dates, dca_values, linestyle='-', marker='o', color='blue', label='DCA Value')
+axs[0].plot(dates, prices, linestyle='-', marker='*', color='red', label='Price')
+
 for i, new_session in enumerate(new_sessions):
     if new_session:
-        plt.axvline(x=dates[i], color='green', linestyle='--', label='New Session' if i == 0 else "")
+        axs[0].axvline(x=dates[i], color='green', linestyle='--', label='New Session' if i == 0 else "")
+
+axs[0].set_title('DCA Over Sessions')
+axs[0].set_ylabel('DCA Value')
+axs[0].legend()
+axs[0].grid()
+
+# --- Second subplot: Cumulative Profit ---
+axs[1].plot(dates, cumulative_profit, linestyle='-', marker='o', color='purple', label='Cumulative Profit')
+axs[1].set_title('Cumulative Profit Over Sessions')
+axs[1].set_xlabel('Date')
+axs[1].set_ylabel('Cumulative Profit')
+axs[1].legend()
+axs[1].grid()
+
+# Rotate x-axis labels only once, since x is shared
 plt.xticks(rotation=90)
 plt.tight_layout()
-plt.title('DCA Over Sessions')
-plt.xlabel('Date')
-plt.ylabel('DCA Value')
-# plt.grid()
-plt.legend()
 plt.show()
