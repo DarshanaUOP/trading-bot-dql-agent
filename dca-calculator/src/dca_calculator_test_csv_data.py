@@ -38,10 +38,10 @@ dca_initial_value_matrix = DCA_initial_value_matrix()
 results = DCA_calculator.session_dca_calculator(order_list, dca_initial_value_matrix)
 
 for result in results:
-    print(f"SID: {result.session_id}, New: {result.is_new_session}, "
-            f"Current Value: {result.current_assert_value}, Total Amount: {result.session_total_amount}, "
+    print(f"Date: {result.date}, SID: {result.session_id}, New: {result.is_new_session}, "
+            f"Current Value: {round(result.current_assert_value,4)}, Total Amount: {round(result.session_total_amount,6)}, "
             f"Total Eff Cost: {round(result.session_total_effective_cost,4)}, DCA: {round(result.session_dca,4)}, "
-            f"Profit: {result.profit}, Date: {result.date}, Price: {result.price}")
+            f"Profit: {round(result.profit,4)},  Price: {round(result.price,4)}")
 
 # Plotting the DCA values over time
 dates = [result.date for result in results]
