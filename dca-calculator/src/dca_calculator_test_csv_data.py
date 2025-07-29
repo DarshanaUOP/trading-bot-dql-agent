@@ -43,6 +43,7 @@ for result in results:
             f"Total Eff Cost: {round(result.session_total_effective_cost,4)}, DCA: {round(result.session_dca,4)}, "
             f"Profit: {round(result.profit,4)},  Price: {round(result.price,4)}")
 
+
 # Plotting the DCA values over time
 dates = [result.date for result in results]
 dca_values = [result.session_dca for result in results]
@@ -51,6 +52,12 @@ new_sessions = [result.is_new_session for result in results]
 profits = [result.profit for result in results]
 # cummulative profit over time
 cumulative_profit = [sum(profits[:i+1]) for i in range(len(profits))]
+
+# print the sum of cumulative profit
+len_cumulative_profit = len(cumulative_profit)
+print(f"Length of cumulative profit: {len_cumulative_profit}")
+total_profit = cumulative_profit[len_cumulative_profit - 1]
+print(f"Total Profit: {total_profit}")
 
 # replace dca = 0 with the price
 dca_values = [value if value != 0 else price for value, price in zip(dca_values, prices)]
