@@ -55,7 +55,6 @@ cumulative_profit = [sum(profits[:i+1]) for i in range(len(profits))]
 
 # print the sum of cumulative profit
 len_cumulative_profit = len(cumulative_profit)
-print(f"Length of cumulative profit: {len_cumulative_profit}")
 total_profit = cumulative_profit[len_cumulative_profit - 1]
 print(f"Total Profit: {total_profit}")
 
