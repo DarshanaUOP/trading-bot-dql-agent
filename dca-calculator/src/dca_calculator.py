@@ -12,23 +12,24 @@ class Order:
         self.type = type
         
 class DCA_calculator:
-    def session_dca_calculator(order_list, dca_initial_value_matrix):
-        session_id = 0
+    def session_dca_calculator(order_list, session_data_reference_matrix):
         is_new_session = False
         profit = 0.0
         filled_amount = 0.0
+        transaction_effective_cost = 0.0
+        
+        session_id = 0
         current_assert_value = 0.0
         session_total_amount = 0.0
-        transaction_effective_cost = 0.0
         session_total_effective_cost = 0.0
         session_dca = 0.0
         
-        if dca_initial_value_matrix is not None:
-            session_id = dca_initial_value_matrix.session_id
-            current_assert_value = dca_initial_value_matrix.current_assert_value
-            session_total_amount = dca_initial_value_matrix.session_total_amount
-            session_total_effective_cost = dca_initial_value_matrix.session_total_effective_cost
-            session_dca = dca_initial_value_matrix.session_dca
+        if session_data_reference_matrix is not None:
+            session_id = session_data_reference_matrix.session_id
+            current_assert_value = session_data_reference_matrix.current_assert_value
+            session_total_amount = session_data_reference_matrix.session_total_amount
+            session_total_effective_cost = session_data_reference_matrix.session_total_effective_cost
+            session_dca = session_data_reference_matrix.session_dca
         
         session_data_list = []
         
