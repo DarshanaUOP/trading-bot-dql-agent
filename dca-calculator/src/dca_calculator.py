@@ -13,6 +13,12 @@ class Order:
         
 class DCA_calculator:
     def session_dca_calculator(order_list, session_data_reference_matrix):
+        """
+        Calculate DCA values based on the order list and session data reference matrix.
+        :param order_list: List of Order objects
+        :param session_data_reference_matrix: Session_data object for reference, this will be used to initialize the session data. 
+        :return: List of Session_data objects with calculated DCA values.
+        """
         is_new_session = False
         profit = 0.0
         filled_amount = 0.0
