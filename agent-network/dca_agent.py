@@ -6,12 +6,15 @@ import torch.nn as nn
 
 sys.path.append('../dca-calculator/src')
 from session_data import Session_data
+from dca_calculator import Order, DCA_calculator
 
 action = np.array([
     'BUY',
     'SELL',
     'HOLD'
 ])
+
+reference_matrix = Session_data()
 
 class TradeEnv():
     def __init__(self):
@@ -22,6 +25,36 @@ class TradeEnv():
         self.ema_12 = 0.0
         self.ema_26 = 0.0
         self.macd = 0.0
+    
+    def step(self, action):
+        """
+        Perform a step in the environment based on the action taken.
+        :param action: Action to be performed (BUY, SELL, HOLD)
+        :return: New state, reward, done flag, and additional info
+        """
+        order = Order()
+        # Set order attributes based on the current state and action
+        order.symbol = self.symbol
+        order.price = self.price
+        order.date = self.date
+        order.rsi = self.rsi
+        order.ema_12 = self.ema_12
+        order.ema_26 = self.ema_26
+        order.macd = self.macd
+        order.side = action
+        order.status = 'FILLED'
+        order.type = 'MARKET'
+        
+        reference_matrix = DCA_calculator.session_dca_calculator([order], reference_matrix)
+        
+        # Calculate reward based on the action taken
+        reward = reference_matrix.profit
+        new_state = reference_matrix
+        if reward > 0:
+            done = True
+        else:
+            done = False
+        return new_state, reward, done
 
 class State():
     def __init__(self):
