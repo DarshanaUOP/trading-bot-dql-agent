@@ -1,12 +1,12 @@
 import csv
 import mplfinance as mpf
-from dca_calculator import DCA_initial_value_matrix, Order_list, DCA_calculator
 import os
 import pandas as pd
 
 from datetime import datetime
 from matplotlib import pyplot as plt
-from dca_calculator import DCA_initial_value_matrix, Order_list, DCA_calculator
+from dca_calculator import Order_list, DCA_calculator
+from session_data import Session_data
 
 order_list = []
 
@@ -34,7 +34,7 @@ with open('../../dca-calculator/test/calculator-test-data/BTC-transactions.csv',
 #           f"Price: {order.price}, Cost: {order.cost}, Side: {order.side}, "
 #           f"Status: {order.status}, Type: {order.type}")
     
-dca_initial_value_matrix = DCA_initial_value_matrix()
+dca_initial_value_matrix = Session_data()
 results = DCA_calculator.session_dca_calculator(order_list, dca_initial_value_matrix)
 
 for result in results:

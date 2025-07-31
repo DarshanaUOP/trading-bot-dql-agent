@@ -1,6 +1,6 @@
 
-from dca_calculator import DCA_initial_value_matrix, Order_list
-from dca_calculator import DCA_calculator
+from dca_calculator import Order_list, DCA_calculator
+from session_data import Session_data
 
 # Test the DCA calculator
 if __name__ == "__main__":
@@ -10,7 +10,7 @@ if __name__ == "__main__":
         Order_list(order_id=3, date='2023-01-03', symbol='BTC', price=32000, cost=1700, side='SELL', status='filled', type='market'),
     ]
 
-    dca_initial_value_matrix = DCA_initial_value_matrix()
+    dca_initial_value_matrix = Session_data()
     results = DCA_calculator.session_dca_calculator(order_list, dca_initial_value_matrix)
 
     for result in results:

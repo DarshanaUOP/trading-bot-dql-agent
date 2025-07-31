@@ -1,17 +1,5 @@
 from session_data import Session_data 
 
-class DCA_initial_value_matrix:
-    def __init__(self):
-        self.session_id = 0
-        self.is_new_session = False
-        self.current_assert_value = 0.0
-        self.session_total_amount = 0.0
-        self.session_total_effective_cost = 0.0
-        self.session_dca = 0.0
-        # additional attributes if needed
-        self.date = ''
-        self.price = 0.0
-
 class Order_list:
     def __init__(self, order_id=None, date='', symbol='', price=0.0, cost=0.0, side='', status='', type=''):
         self.order_id = order_id
