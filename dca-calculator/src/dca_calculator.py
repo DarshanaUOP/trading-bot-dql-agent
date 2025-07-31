@@ -1,6 +1,6 @@
 from session_data import Session_data 
 
-class Order_list:
+class Order:
     def __init__(self, order_id=None, date='', symbol='', price=0.0, cost=0.0, side='', status='', type=''):
         self.order_id = order_id
         self.date = date

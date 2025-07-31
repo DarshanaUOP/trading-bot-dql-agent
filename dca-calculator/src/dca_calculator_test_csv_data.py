@@ -5,7 +5,7 @@ import pandas as pd
 
 from datetime import datetime
 from matplotlib import pyplot as plt
-from dca_calculator import Order_list, DCA_calculator
+from dca_calculator import Order, DCA_calculator
 from session_data import Session_data
 
 order_list = []
@@ -16,7 +16,7 @@ with open('../../dca-calculator/test/calculator-test-data/BTC-transactions.csv',
     # read only the first 10 rows
     for row in reader:
         print(row)  # This will print each row of the CSV file
-        order = Order_list(
+        order = Order(
             order_id=int(row[0]),
             date=datetime.utcfromtimestamp(int(row[1])/1000).strftime('%Y-%m-%d %H:%M:%S'),
             symbol=row[2],
