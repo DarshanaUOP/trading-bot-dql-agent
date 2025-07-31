@@ -5,8 +5,7 @@ import torch
 import torch.nn as nn
 
 sys.path.append('../dca-calculator/src')
-from dca_calculator import Session_data
-
+from session_data import Session_data
 
 action = np.array([
     'BUY',
