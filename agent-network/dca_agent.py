@@ -15,6 +15,7 @@ action = np.array([
 ])
 
 trade_fixed_cost = 10  # Example fixed cost for each trade
+expected_profit = 10.0
 
 reference_matrix = Session_data()
 trade_history = []
@@ -28,6 +29,7 @@ class TradeEnv():
         self.ema_12 = 0.0
         self.ema_26 = 0.0
         self.macd = 0.0
+        self.state = Session_data()
     
     def step(self, action):
         """
@@ -53,10 +55,11 @@ class TradeEnv():
         # Calculate reward based on the action taken
         reward = reference_matrix.profit
         new_state = reference_matrix
-        if reward > 0:
+        if reward > expected_profit:
             done = True
         else:
             done = False
+        self.state = new_state
         return new_state, reward, done
 
 class State():
