@@ -14,7 +14,10 @@ action = np.array([
     'HOLD'
 ])
 
+trade_fixed_cost = 10  # Example fixed cost for each trade
+
 reference_matrix = Session_data()
+trade_history = []
 
 class TradeEnv():
     def __init__(self):
@@ -34,19 +37,19 @@ class TradeEnv():
         """
         order = Order()
         # Set order attributes based on the current state and action
+        order.date = self.date
         order.symbol = self.symbol
         order.price = self.price
-        order.date = self.date
-        order.rsi = self.rsi
-        order.ema_12 = self.ema_12
-        order.ema_26 = self.ema_26
-        order.macd = self.macd
+        order.cost = trade_fixed_cost
         order.side = action
         order.status = 'FILLED'
         order.type = 'MARKET'
         
         reference_matrix = DCA_calculator.session_dca_calculator([order], reference_matrix)
-        
+
+        # Update trade history
+        trade_history.append(reference_matrix)
+
         # Calculate reward based on the action taken
         reward = reference_matrix.profit
         new_state = reference_matrix
