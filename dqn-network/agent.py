@@ -13,6 +13,7 @@ class DQNAgent:
         self.epsilon_decay = 0.995
         self.epsilon_min = 0.01
         self.model = create_model(state_size, action_size)
+        self.batch_size = 32
 
     def act(self, state):
         if np.random.rand() <= self.epsilon:

@@ -22,7 +22,7 @@ class TradingEnvironment:
     
     def get_state(self):
         row = self.data.iloc[self.step_index]
-        price = row['OPEN']
+        price = row['Open']
         state = np.array([
             price,          # available variable - price
             row['EMA_12'],  # calculated market variables
@@ -34,32 +34,46 @@ class TradingEnvironment:
         return state
     
     def step(self, action):
-        current_price = self.data.iloc[self.step_index]['OPEN']
+        current_price = self.data.iloc[self.step_index]['Open']
         old_dca = self.trade_session_data.session_dca
         
         # Action: 0 = Hold, 1 = Buy, 2 = Sell
+        self.side = 'HOLD'
         if action == 1:
-            side = 'BUY'
+            self.side = 'BUY'
         elif action == 2:
-            side = 'SELL'
+            self.side = 'SELL'
 
         order = Order(order_id=self.step_index,
-                      date=self.data.iloc[self.step_index]['DATE'],
-                      symbol=self.data.iloc[self.step_index]['SYMBOL'],
+                      date=self.data.iloc[self.step_index]['Date'],
+                      symbol='BTC',
                       price=current_price,
                       cost=FIXED_TRADE_COST,
-                      side=side,
+                      side=self.side,
                       status='FILLED',
                       type='MARKET')
 
-        new_session_status = DCA_calculator.session_dca_calculator([order], self.trade_session_data)
-
-        self.trade_session_data = new_session_status
+        order_list = []
+        order_list.append(order)
+        # Update the session data with the new order
+        new_session_status = DCA_calculator.session_dca_calculator(order_list, self.trade_session_data)
         
-        self.dca = new_session_status.session_dca
+        for result in new_session_status:
+            print(f"Date: {result.date}, SID: {result.session_id}, New: {result.is_new_session}, "
+                    f"Current Value: {round(result.current_assert_value,4)}, Total Amount: {round(result.session_total_amount,6)}, "
+                    f"Total Eff Cost: {round(result.session_total_effective_cost,4)}, DCA: {round(result.session_dca,4)}, "
+                    f"Profit: {round(result.profit,4)},  Price: {round(result.price,4)}")
+
+
+        if new_session_status is None:
+            print("New session status is None, check the DCA calculation logic.")
+        
+        self.trade_session_data = new_session_status[0]
+        
+        self.dca = self.trade_session_data.session_dca
         reward = self.trade_session_data.profit
         self.step_index += 1
         
         done = self.step_index >= len(self.data) - 1
         next_state = self.get_state()
-        return next_state, reward, done, self.trade_session_data
+        return next_state, reward, done
