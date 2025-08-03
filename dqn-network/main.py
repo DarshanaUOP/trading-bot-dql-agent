@@ -1,6 +1,7 @@
 from data_loader import load_data
 from trade_environment import TradingEnvironment
 from agent import DQNAgent
+from tqdm import trange , tqdm
 
 DATA_FILE = "../dataset/calculated-data/set2/BTC-USD-calculated.csv"
 EPISODES = 100 # Number of episodes for training
@@ -13,7 +14,7 @@ def main():
     agent = DQNAgent(state_size, action_size)
     
     print("Starting training...")
-    for episode in range(EPISODES):
+    for episode in trange(1, EPISODES + 1, desc="Training Progress", dynamic_ncols=True):
         state = env.reset()
         done = False
         total_reward = 0
@@ -27,8 +28,15 @@ def main():
             
             if len(agent.memory) > agent.batch_size:
                 agent.replay()
-        
-        print(f"Episode {episode + 1}/{EPISODES}, Total Reward: {total_reward}")
-    
+
+            tqdm.write(f"Action taken: {action}, Reward: {reward} , Total Reward: {total_reward}, Done: {done}, Next State: {next_state}")
+
+            if done:
+                print(f"Episode {episode}, Total Reward: {total_reward}, Epsilon: {agent.epsilon:.2f}")
+                break
+        print(f"Episode {episode}/{EPISODES}, Total Reward: {total_reward}")
+        if episode % 10 == 0:
+            agent.model.save(f"model_episode_{episode}.h5") 
+            
 if __name__ == "__main__":
     main()

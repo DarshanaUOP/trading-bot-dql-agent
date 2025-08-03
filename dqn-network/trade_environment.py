@@ -58,11 +58,11 @@ class TradingEnvironment:
         # Update the session data with the new order
         new_session_status = DCA_calculator.session_dca_calculator(order_list, self.trade_session_data)
         
-        for result in new_session_status:
-            print(f"Date: {result.date}, SID: {result.session_id}, New: {result.is_new_session}, "
-                    f"Current Value: {round(result.current_assert_value,4)}, Total Amount: {round(result.session_total_amount,6)}, "
-                    f"Total Eff Cost: {round(result.session_total_effective_cost,4)}, DCA: {round(result.session_dca,4)}, "
-                    f"Profit: {round(result.profit,4)},  Price: {round(result.price,4)}")
+        # for result in new_session_status:
+        #     print(f"Date: {result.date}, SID: {result.session_id}, New: {result.is_new_session}, "
+        #             f"Current Value: {round(result.current_assert_value,4)}, Total Amount: {round(result.session_total_amount,6)}, "
+        #             f"Total Eff Cost: {round(result.session_total_effective_cost,4)}, DCA: {round(result.session_dca,4)}, "
+        #             f"Profit: {round(result.profit,4)},  Price: {round(result.price,4)}")
 
 
         if new_session_status is None:
