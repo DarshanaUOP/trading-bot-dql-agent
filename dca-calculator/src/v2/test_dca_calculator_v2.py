@@ -6,13 +6,13 @@ from order import Order
 from session_state_data import SessionState
 from dca_calculator_v2 import DCA_Calculator
 
+session_state = SessionState()
+session_history = []
+    
 with open('../../../dca-calculator/test/calculator-test-data/BTC-transactions.csv', 'r') as file:
     reader = csv.reader(file)
     next(reader)  # Skip header row
-    
-    session_state = SessionState()
-    session_history = []
-    
+
     for row in reader:
         # print(row)
         order = Order(
@@ -31,7 +31,7 @@ with open('../../../dca-calculator/test/calculator-test-data/BTC-transactions.cs
         print(f"Date: {session_state.date}, SID :{session_state.session_id}, Price: {session_state.price}, DCA : {session_state.session_dca},"
            f"Profit: {session_state.trade_profit}")
         session_history.append(session_state)
-        
+
 # for session in session_history:
 #     print(f"Date: {session.date}, SID :{session.session_id}, Price: {session.price}, DCA : {session.session_dca},"
 #           f"Profit: {session.trade_profit}")
@@ -44,6 +44,8 @@ new_sessions = [result.is_new_session for result in session_history]
 profits = [result.trade_profit for result in session_history]
 # cummulative profit over time
 cumulative_profit = [sum(profits[:i+1]) for i in range(len(profits))]
+
+print(len(session_history))
 
 # print the sum of cumulative profit
 len_cumulative_profit = len(cumulative_profit)
