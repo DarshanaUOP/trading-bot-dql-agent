@@ -8,6 +8,8 @@
 
 class SessionState:
     def __init__(self):
+        self.date = ''
+        self.price = 0.0
         self.session_id = 0
         self.is_new_session = False
         

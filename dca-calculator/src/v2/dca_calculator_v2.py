@@ -58,5 +58,9 @@ class DCA_Calculator:
             session_state.session_dca = session_state.session_effective_cost / session_state.session_asset
         else:
             session_state.session_dca = 0
+            
+        # set additional params
+        session_state.date = order.date
+        session_state.price = order.price
         
         return session_state
