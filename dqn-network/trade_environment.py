@@ -7,16 +7,18 @@ from dca_calculator import DCA_calculator, Order
 from session_data import Session_data
 
 FIXED_TRADE_COST = 10  # Example fixed cost for each trade
+INITIAL_BALANCE = 1000  # Initial balance for the trading environment
 
 class TradingEnvironment:
     def __init__(self, data):
         self.data = data
-        self.trade_session_data = Session_data()
         self.reset()
 
     def reset(self):
         self.step_index = 0
         # describe other environment state variables
+        self.trade_session_status = Session_data()
+        self.balance = INITIAL_BALANCE
         self.dca = 0.0
         return self.get_state()
     
@@ -24,18 +26,18 @@ class TradingEnvironment:
         row = self.data.iloc[self.step_index]
         price = row['Open']
         state = np.array([
-            price,          # available variable - price
-            row['EMA_12'],  # calculated market variables
+            price,                                  # available variable - price
+            row['EMA_12'],                          # calculated market variables
             row['EMA_26'],
             row['MACD'],
             row['RSI'], 
-            self.dca,       # calculated trade variables
+            self.dca,    # calculated trade variables
+            self.balance,  # available trade variables
         ], dtype=np.float32)
         return state
     
     def step(self, action):
         current_price = self.data.iloc[self.step_index]['Open']
-        old_dca = self.trade_session_data.session_dca
         
         # Action: 0 = Hold, 1 = Buy, 2 = Sell
         self.side = 'HOLD'
@@ -43,7 +45,7 @@ class TradingEnvironment:
             self.side = 'BUY'
         elif action == 2:
             self.side = 'SELL'
-
+            
         order = Order(order_id=self.step_index,
                       date=self.data.iloc[self.step_index]['Date'],
                       symbol='BTC',
@@ -74,6 +76,9 @@ class TradingEnvironment:
         reward = self.trade_session_data.profit
         self.step_index += 1
         
-        done = self.step_index >= len(self.data) - 1
+        done = (self.step_index >= len(self.data) - 1 
+                or self.balance <= 0 
+                )
+        
         next_state = self.get_state()
         return next_state, reward, done
