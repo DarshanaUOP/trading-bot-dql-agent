@@ -21,6 +21,8 @@ def main():
         
         while not done:
             action = agent.act(state)
+            if action == 2 and ((state[6] + TradingEnvironment.FIXED_TRADE_COST) > TradingEnvironment.INITIAL_BALANCE):
+                action = 0
             next_state, reward, done = env.step(action, episode)
             agent.remember(state, action, reward, next_state, done)
             state = next_state
@@ -29,12 +31,12 @@ def main():
             if len(agent.memory) > agent.batch_size:
                 agent.replay()
 
-            tqdm.write(f"Action : {action}, Reward: {reward} , Total Reward: {total_reward}, Done: {done}, Next State: {next_state}")
+            # tqdm.write(f"Action : {action}, Reward: {reward} , Total Reward: {total_reward}, Done: {done}, Next State: {next_state}")
 
             if done:
                 print(f"Episode {episode}, Total Reward: {total_reward}, Epsilon: {agent.epsilon:.2f}")
                 break
-        print(f"Episode {episode}/{EPISODES}, Total Reward: {total_reward}")
+        
         if episode % 10 == 0:
             agent.model.save(f"model_episode_{episode}.h5") 
             
