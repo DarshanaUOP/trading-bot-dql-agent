@@ -29,13 +29,13 @@ class TradingEnvironment:
         row = self.data.iloc[self.step_index]
         price = row['Open']
         state = np.array([
-            price,                                  # available variable - price
-            row['EMA_12'],                          # calculated market variables
+            price,              # available variable - price
+            row['EMA_12'],      # calculated market variables
             row['EMA_26'],
             row['MACD'],
             row['RSI'], 
-            self.dca,    # calculated trade variables
-            self.balance,  # available trade variables
+            self.dca,           # calculated trade variables
+            self.balance,       # available trade variables
         ], dtype=np.float32)
         return state
     
@@ -75,10 +75,19 @@ class TradingEnvironment:
         
         self.dca = self.trade_session_status.session_dca
         reward = self.trade_session_status.trade_profit
+        cost = self.trade_session_statustrade_effective_cost
+        
+        if action == 'SELL':
+            self.balance = self.balance + cost + reward
+        if action == 'BUY':
+            self.balance -= cost
+        
         self.step_index += 1
         
-        done = (self.step_index >= len(self.data) - 1 
-                or self.balance <= 0 
+        done = (
+            self.step_index >= len(self.data) - 1 
+                or self.balance <= 0                        # no balance to trade
+                or self.balance > 1.1 * INITIAL_BALANCE     # reach profit goal
                 )
         
         next_state = self.get_state()

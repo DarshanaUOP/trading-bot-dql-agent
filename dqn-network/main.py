@@ -29,7 +29,7 @@ def main():
             if len(agent.memory) > agent.batch_size:
                 agent.replay()
 
-            tqdm.write(f"Action taken: {action}, Reward: {reward} , Total Reward: {total_reward}, Done: {done}, Next State: {next_state}")
+            tqdm.write(f"Action : {action}, Reward: {reward} , Total Reward: {total_reward}, Done: {done}, Next State: {next_state}")
 
             if done:
                 print(f"Episode {episode}, Total Reward: {total_reward}, Epsilon: {agent.epsilon:.2f}")
