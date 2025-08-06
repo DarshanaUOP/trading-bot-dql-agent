@@ -24,12 +24,13 @@ class TradingEnvironment:
         self.trade_session_status = SessionState()
         
         # initialize data logger
-        csv_headers = ['date','episode','side','price','balance','session_id','is_new_session','trade_asset','trade_profit','trade_effective_cost','session_effective_cost','session_asset','session_cost','session_dca']
+        csv_headers = ['date','episode','side','price','balance','session_id','is_new_session','trade_asset','trade_profit','trade_effective_cost','session_effective_cost','session_asset','session_cost','session_dca','total_profit']
         self.filename = datetime.now().strftime("%Y-%m-%d-%H-%M-%S") + '_data-log.csv'
         self.csv_logger = CSVLogger(self.filename, headers=csv_headers)
 
         self.balance = INITIAL_BALANCE
         self.dca = 0.0
+        self.total_profit = 0.0
         return self.get_state()
     
     def append_log(self, episode):
@@ -47,7 +48,8 @@ class TradingEnvironment:
             'session_effective_cost': self.trade_session_status.session_effective_cost,
             'session_asset': self.trade_session_status.session_asset,
             'session_cost': self.trade_session_status.session_cost,
-            'session_dca': self.trade_session_status.session_dca
+            'session_dca': self.trade_session_status.session_dca,
+            'total_profit': self.total_profit
         }
         self.csv_logger.append_row(data)
     
@@ -103,6 +105,8 @@ class TradingEnvironment:
         self.dca = self.trade_session_status.session_dca
         reward = self.trade_session_status.trade_profit
         cost = self.trade_session_status.trade_effective_cost
+
+        self.total_profit += reward
 
         if self.side == 'SELL':
             self.balance = self.balance + cost + reward
