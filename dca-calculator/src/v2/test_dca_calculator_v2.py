@@ -1,5 +1,4 @@
 import csv
-import copy
 
 from matplotlib import pyplot as plt
 from datetime import datetime
@@ -29,19 +28,12 @@ with open('../../../dca-calculator/test/calculator-test-data/BTC-transactions.cs
         
         # Calculate DCA and append to array 
         session_state = DCA_Calculator.calculate(order=order, last_session_state=session_state)
-        print(f"Date: {session_state.date}, SID :{session_state.session_id}, Price: {session_state.price}, DCA : {session_state.session_dca},"
-           f"Profit: {session_state.trade_profit}")
         session_history.append(session_state)
-        # session_history.append(copy.deepcopy(session_state))
         
 print(len(session_history))
 for s in session_history:
     print(f"Date: {s.date}, SID :{s.session_id}, Price: {s.price}, DCA : {s.session_dca},"
            f"Profit: {s.trade_profit}")
-
-# for session in session_history:
-#     print(f"Date: {session.date}, SID :{session.session_id}, Price: {session.price}, DCA : {session.session_dca},"
-#           f"Profit: {session.trade_profit}")
 
 # Plotting the DCA values over time
 dates = [result.date for result in session_history]
@@ -51,7 +43,6 @@ new_sessions = [result.is_new_session for result in session_history]
 profits = [result.trade_profit for result in session_history]
 # cummulative profit over time
 cumulative_profit = [sum(profits[:i+1]) for i in range(len(profits))]
-
 
 # print the sum of cumulative profit
 len_cumulative_profit = len(cumulative_profit)
