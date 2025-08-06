@@ -87,31 +87,24 @@ class TradingEnvironment:
                       type='MARKET')
 
         # Update the session data with the new order
-        new_session_status = DCA_calculator.calculate(order, self.trade_session_status)
+        if self.side == 'HOLD':
+            # If HOLD, we do not create a new order, just return the current session status
+            new_session_status = self.trade_session_status
+        else:
+            new_session_status = DCA_calculator.calculate(order, self.trade_session_status)
+            # assign new session details
+            self.trade_session_status = new_session_status
+            # calculation logics
+            self.dca = self.trade_session_status.session_dca
+            reward = self.trade_session_status.trade_profit
+            cost = self.trade_session_status.trade_effective_cost
 
-        # for result in new_session_status:
-        #     print(f"Date: {result.date}, SID: {result.session_id}, New: {result.is_new_session}, "
-        #             f"Current Value: {round(result.current_assert_value,4)}, Total Amount: {round(result.session_total_amount,6)}, "
-        #             f"Total Eff Cost: {round(result.session_total_effective_cost,4)}, DCA: {round(result.session_dca,4)}, "
-        #             f"Profit: {round(result.profit,4)},  Price: {round(result.price,4)}")
+            self.total_profit += reward
 
-
-        if new_session_status is None:
-            print("New session status is None, check the DCA calculation logic.")
-        
-        self.trade_session_status = new_session_status
-        
-        # calculation logics
-        self.dca = self.trade_session_status.session_dca
-        reward = self.trade_session_status.trade_profit
-        cost = self.trade_session_status.trade_effective_cost
-
-        self.total_profit += reward
-
-        if self.side == 'SELL':
-            self.balance = self.balance + cost + reward
-        if self.side == 'BUY':
-            self.balance -= cost
+            if self.side == 'SELL':
+                self.balance = self.balance + cost + reward
+            if self.side == 'BUY':
+                self.balance -= cost
         
         self.step_index += 1
         
@@ -119,10 +112,11 @@ class TradingEnvironment:
         self.append_log(episode)
 
         done = (
-            self.step_index >= len(self.data) - 1 
-                or self.balance <= 0                        # no balance to trade
-                or self.balance > 1.1 * INITIAL_BALANCE     # reach profit goal
-                )
+            self.step_index >= len(self.data) - 1       # end of test data
+            or self.balance <= 0.75 * INITIAL_BALANCE   # lost more than 25%
+            or self.balance <= 0                        # no balance to trade
+            or self.balance > 1.1 * INITIAL_BALANCE     # reach profit goal
+            )
         
         next_state = self.get_state()
         return next_state, reward, done
