@@ -119,10 +119,11 @@ class TradingEnvironment:
         self.append_log(episode)
 
         done = (
-            self.step_index >= len(self.data) - 1 
-                or self.balance <= 0                        # no balance to trade
-                or self.balance > 1.1 * INITIAL_BALANCE     # reach profit goal
-                )
+            self.step_index >= len(self.data) - 1       # end of test data
+            or self.balance <= 0.75 * INITIAL_BALANCE   # lost more than 25%
+            or self.balance <= 0                        # no balance to trade
+            or self.balance > 1.1 * INITIAL_BALANCE     # reach profit goal
+            )
         
         next_state = self.get_state()
         return next_state, reward, done

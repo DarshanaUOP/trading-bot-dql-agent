@@ -5,6 +5,9 @@ MIN_SESSION_COST = 1 # Minimum cost to consider a session as new
 
 class DCA_Calculator:
     def calculate(order,last_session_state):
+        # define session state
+        session_state = SessionState()
+                    
         # define temporary variables for calculation
         temp_session_id = 0
         temp_is_new_session = False
@@ -29,6 +32,24 @@ class DCA_Calculator:
             temp_session_dca = last_session_state.session_dca
             temp_session_cost = last_session_state.session_cost
             temp_session_dca = last_session_state.session_dca
+        
+        if order.side == 'HOLD':
+            # if order is HOLD, return the last session state
+            session_state.date = last_session_state.date
+            session_state.price = last_session_state.price
+            session_state.session_id = last_session_state.session_id
+            session_state.is_new_session = last_session_state.is_new_session
+            
+            session_state.trade_asset = 0.0
+            session_state.trade_profit = 0.0
+            session_state.trade_effective_cost = 0.0
+            
+            session_state.session_effective_cost = last_session_state.session_effective_cost
+            session_state.session_asset = last_session_state.session_asset
+            session_state.session_cost = last_session_state.session_cost
+            session_state.session_dca = last_session_state.session_dca
+            
+            return session_state
         
         # 0. calculate filled amount
         temp_trade_asset = order.cost / order.price
@@ -78,7 +99,7 @@ class DCA_Calculator:
             temp_session_dca = 0
             
         # set new state params
-        session_state = SessionState()
+       
         
         session_state.date = order.date
         session_state.price = order.price
