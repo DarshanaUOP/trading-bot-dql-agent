@@ -21,7 +21,7 @@ def main():
         
         while not done:
             action = agent.act(state)
-            next_state, reward, done = env.step(action)
+            next_state, reward, done = env.step(action, episode)
             agent.remember(state, action, reward, next_state, done)
             state = next_state
             total_reward += reward

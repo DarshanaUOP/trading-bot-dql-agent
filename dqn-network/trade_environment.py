@@ -1,13 +1,14 @@
 
+from datetime import datetime
 import numpy as np
 import sys
 import os
 
 sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'dca-calculator', 'src', 'v2'))
-
 from dca_calculator_v2 import DCA_Calculator as DCA_calculator
 from order import Order
 from session_state_data import SessionState
+from csv_logger import CSVLogger
 
 FIXED_TRADE_COST = 10  # Example fixed cost for each trade
 INITIAL_BALANCE = 1000  # Initial balance for the trading environment
@@ -21,9 +22,34 @@ class TradingEnvironment:
         self.step_index = 0
         # describe other environment state variables
         self.trade_session_status = SessionState()
+        
+        # initialize data logger
+        csv_headers = ['date','episode','side','price','balance','session_id','is_new_session','trade_asset','trade_profit','trade_effective_cost','session_effective_cost','session_asset','session_cost','session_dca']
+        filename = datetime.now().strftime("%Y-%m-%d-%H-%M-%S") + '_data-log.csv'
+        self.csv_logger = CSVLogger(filename=filename, headers=csv_headers)
+
         self.balance = INITIAL_BALANCE
         self.dca = 0.0
         return self.get_state()
+    
+    def append_log(self, state, episode):
+        data = {
+            'date': self.data.iloc[self.step_index]['Date'],
+            'episode': episode,
+            'side': self.side,
+            'price': self.data.iloc[self.step_index]['Open'],
+            'balance': self.balance,
+            'session_id': self.trade_session_status.session_id,
+            'is_new_session': self.trade_session_status.is_new_session,
+            'trade_asset': self.trade_session_status.trade_asset,
+            'trade_profit': self.trade_session_status.trade_profit,
+            'trade_effective_cost': self.trade_session_status.trade_effective_cost,
+            'session_effective_cost': self.trade_session_status.session_effective_cost,
+            'session_asset': self.trade_session_status.session_asset,
+            'session_cost': self.trade_session_status.session_cost,
+            'session_dca': self.trade_session_status.session_dca
+        }
+        self.csv_logger.append_row(data)
     
     def get_state(self):
         row = self.data.iloc[self.step_index]
@@ -39,7 +65,7 @@ class TradingEnvironment:
         ], dtype=np.float32)
         return state
     
-    def step(self, action):
+    def step(self, action, episode):
         current_price = self.data.iloc[self.step_index]['Open']
         
         # Action: 0 = Hold, 1 = Buy, 2 = Sell
@@ -73,16 +99,20 @@ class TradingEnvironment:
         
         self.trade_session_status = new_session_status
         
+        # calculation logics
         self.dca = self.trade_session_status.session_dca
         reward = self.trade_session_status.trade_profit
-        cost = self.trade_session_statustrade_effective_cost
-        
+        cost = self.trade_session_status.trade_effective_cost
+
         if action == 'SELL':
             self.balance = self.balance + cost + reward
         if action == 'BUY':
             self.balance -= cost
         
         self.step_index += 1
+        
+        # save log
+        self.append_log(new_session_status, episode)
         
         done = (
             self.step_index >= len(self.data) - 1 
