@@ -1,7 +1,7 @@
 
 from session_state_data import SessionState
 
-MIN_SESSION_COST = 1
+MIN_SESSION_COST = 1 # Minimum cost to consider a session as new
 
 class DCA_Calculator:
     def calculate(order,last_session_state):
