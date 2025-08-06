@@ -25,14 +25,14 @@ class TradingEnvironment:
         
         # initialize data logger
         csv_headers = ['date','episode','side','price','balance','session_id','is_new_session','trade_asset','trade_profit','trade_effective_cost','session_effective_cost','session_asset','session_cost','session_dca']
-        filename = datetime.now().strftime("%Y-%m-%d-%H-%M-%S") + '_data-log.csv'
-        self.csv_logger = CSVLogger(filename=filename, headers=csv_headers)
+        self.filename = datetime.now().strftime("%Y-%m-%d-%H-%M-%S") + '_data-log.csv'
+        self.csv_logger = CSVLogger(self.filename, headers=csv_headers)
 
         self.balance = INITIAL_BALANCE
         self.dca = 0.0
         return self.get_state()
     
-    def append_log(self, state, episode):
+    def append_log(self, episode):
         data = {
             'date': self.data.iloc[self.step_index]['Date'],
             'episode': episode,
@@ -104,16 +104,16 @@ class TradingEnvironment:
         reward = self.trade_session_status.trade_profit
         cost = self.trade_session_status.trade_effective_cost
 
-        if action == 'SELL':
+        if self.side == 'SELL':
             self.balance = self.balance + cost + reward
-        if action == 'BUY':
+        if self.side == 'BUY':
             self.balance -= cost
         
         self.step_index += 1
         
         # save log
-        self.append_log(new_session_status, episode)
-        
+        self.append_log(episode)
+
         done = (
             self.step_index >= len(self.data) - 1 
                 or self.balance <= 0                        # no balance to trade
