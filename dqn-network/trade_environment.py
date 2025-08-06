@@ -1,10 +1,13 @@
 
 import numpy as np
 import sys
+import os
 
-sys.path.append('../dca-calculator/src')
-from dca_calculator import DCA_calculator, Order
-from session_data import Session_data
+sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'dca-calculator', 'src', 'v2'))
+
+from dca_calculator_v2 import DCA_Calculator as DCA_calculator
+from order import Order
+from session_state_data import SessionState
 
 FIXED_TRADE_COST = 10  # Example fixed cost for each trade
 INITIAL_BALANCE = 1000  # Initial balance for the trading environment
@@ -17,7 +20,7 @@ class TradingEnvironment:
     def reset(self):
         self.step_index = 0
         # describe other environment state variables
-        self.trade_session_status = Session_data()
+        self.trade_session_status = SessionState()
         self.balance = INITIAL_BALANCE
         self.dca = 0.0
         return self.get_state()
@@ -55,11 +58,9 @@ class TradingEnvironment:
                       status='FILLED',
                       type='MARKET')
 
-        order_list = []
-        order_list.append(order)
         # Update the session data with the new order
-        new_session_status = DCA_calculator.session_dca_calculator(order_list, self.trade_session_data)
-        
+        new_session_status = DCA_calculator.calculate(order, self.trade_session_status)
+
         # for result in new_session_status:
         #     print(f"Date: {result.date}, SID: {result.session_id}, New: {result.is_new_session}, "
         #             f"Current Value: {round(result.current_assert_value,4)}, Total Amount: {round(result.session_total_amount,6)}, "
@@ -70,10 +71,10 @@ class TradingEnvironment:
         if new_session_status is None:
             print("New session status is None, check the DCA calculation logic.")
         
-        self.trade_session_data = new_session_status[0]
+        self.trade_session_status = new_session_status
         
-        self.dca = self.trade_session_data.session_dca
-        reward = self.trade_session_data.profit
+        self.dca = self.trade_session_status.session_dca
+        reward = self.trade_session_status.trade_profit
         self.step_index += 1
         
         done = (self.step_index >= len(self.data) - 1 
