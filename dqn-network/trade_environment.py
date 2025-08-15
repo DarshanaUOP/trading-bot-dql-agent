@@ -34,12 +34,12 @@ class TradingEnvironment:
         self.total_profit = 0.0
         return self.get_state()
     
-    def append_log(self, episode):
+    def append_log(self, episode, order):
         data = {
             'date': self.data.iloc[self.step_index]['Date'],
             'episode': episode,
             'side': self.side,
-            'price': self.data.iloc[self.step_index]['Open'],
+            'price': order.price,
             'balance': self.balance,
             'session_id': self.trade_session_status.session_id,
             'is_new_session': self.trade_session_status.is_new_session,
@@ -49,7 +49,7 @@ class TradingEnvironment:
             'session_effective_cost': self.trade_session_status.session_effective_cost,
             'session_asset': self.trade_session_status.session_asset,
             'session_cost': self.trade_session_status.session_cost,
-            'session_dca': self.trade_session_status.session_dca,
+            'session_dca': self.dca,
             'total_profit': self.total_profit
         }
         self.csv_logger.append_row(data)
@@ -73,10 +73,11 @@ class TradingEnvironment:
         current_price = self.data.iloc[self.step_index]['Open']
         
         # Action: 0 = Hold, 1 = Buy, 2 = Sell
-        self.side = 'HOLD'
+        if action == 0: 
+            self.side = 'HOLD'
         if action == 1:
             self.side = 'BUY'
-        elif action == 2:
+        if action == 2:
             self.side = 'SELL'
             
         order = Order(order_id=self.step_index,
@@ -87,21 +88,15 @@ class TradingEnvironment:
                       side=self.side,
                       status='FILLED',
                       type='MARKET')
-
+        
+        print(f"order index: {self.step_index} - price: {order.price} - action {order.side}")
         # Update the session data with the new order
-        new_session_status = DCA_calculator.calculate(order, self.trade_session_status)
-
-        # for result in new_session_status:
-        #     print(f"Date: {result.date}, SID: {result.session_id}, New: {result.is_new_session}, "
-        #             f"Current Value: {round(result.current_assert_value,4)}, Total Amount: {round(result.session_total_amount,6)}, "
-        #             f"Total Eff Cost: {round(result.session_total_effective_cost,4)}, DCA: {round(result.session_dca,4)}, "
-        #             f"Profit: {round(result.profit,4)},  Price: {round(result.price,4)}")
-
-
-        if new_session_status is None:
+        self.trade_session_status = DCA_calculator.calculate(order, self.trade_session_status)
+        
+        if self.trade_session_status is None:
             print("New session status is None, check the DCA calculation logic.")
         
-        self.trade_session_status = new_session_status
+        # self.trade_session_status = new_session_status
         
         # calculation logics
         self.dca = self.trade_session_status.session_dca
@@ -116,9 +111,6 @@ class TradingEnvironment:
             self.balance -= cost
         
         self.step_index += 1
-        
-        # save log
-        self.append_log(episode)
 
         done = (
             self.step_index >= len(self.data) - 1       # end of test data
@@ -128,4 +120,8 @@ class TradingEnvironment:
             )
         
         next_state = self.get_state()
+                
+        # save log
+        self.append_log(episode, order)
+        
         return next_state, reward, done
