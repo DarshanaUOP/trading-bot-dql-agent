@@ -4,7 +4,6 @@ import numpy as np
 import sys
 import os
 
-sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'dca-calculator', 'src', 'v2'))
 from dca_calculator_v2 import DCA_Calculator as DCA_calculator
 from order import Order
 from session_state_data import SessionState
@@ -17,13 +16,15 @@ class TradingEnvironment:
 
     def __init__(self, data):
         self.data = data
-        self.wallet = Wallet({Constants.USD: Constants.INITIAL_BALANCE_USD, Constants.BTC: 0})
         self.reset()
 
     def reset(self):
         self.step_index = 0
         # describe other environment state variables
         self.trade_session_status = SessionState()
+        
+        # reset the wallet for new training
+        self.wallet = Wallet({Constants.USD: Constants.INITIAL_BALANCE_USD, Constants.BTC: 0})
         
         # initialize data logger
         csv_headers = ['date','episode','side','price','balance','session_id','is_new_session','trade_asset','trade_profit','trade_effective_cost','session_effective_cost','session_asset','session_cost','session_dca','total_profit']
@@ -45,7 +46,7 @@ class TradingEnvironment:
             row['MACD'],
             row['RSI'], 
             self.dca,           # calculated trade variables
-            self.balance,       # available trade variables
+            self.wallet.get_balance(Constants.USD),       # available trade variables
         ], dtype=np.float32)
         
         return state
@@ -54,13 +55,14 @@ class TradingEnvironment:
         return self.wallet
     
     def step(self, action, episode):
+        # get current price from train data
         current_price = self.data.iloc[self.step_index]['Open']
-        
+        # convert action to trade side
         self.side = Utills.get_action(action)
-            
+        
         order = Order(order_id=self.step_index,
                       date=self.data.iloc[self.step_index]['Date'],
-                      symbol='BTC',
+                      symbol=Constants.BTC,
                       price=current_price,
                       cost=Constants.FIXED_TRADE_COST,
                       side=self.side,
