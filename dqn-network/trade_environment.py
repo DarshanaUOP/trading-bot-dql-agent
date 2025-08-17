@@ -9,6 +9,7 @@ from dca_calculator_v2 import DCA_Calculator as DCA_calculator
 from order import Order
 from session_state_data import SessionState
 from csv_logger import CSVLogger
+from utills import Utills
 
 class TradingEnvironment:
 
@@ -34,26 +35,6 @@ class TradingEnvironment:
         self.total_profit = 0.0
         return self.get_state()
     
-    def append_log(self, episode, order):
-        data = {
-            'date': self.data.iloc[self.step_index]['Date'],
-            'episode': episode,
-            'side': self.side,
-            'price': order.price,
-            'balance': self.balance,
-            'session_id': self.trade_session_status.session_id,
-            'is_new_session': self.trade_session_status.is_new_session,
-            'trade_asset': self.trade_session_status.trade_asset,
-            'trade_profit': self.trade_session_status.trade_profit,
-            'trade_effective_cost': self.trade_session_status.trade_effective_cost,
-            'session_effective_cost': self.trade_session_status.session_effective_cost,
-            'session_asset': self.trade_session_status.session_asset,
-            'session_cost': self.trade_session_status.session_cost,
-            'session_dca': self.dca,
-            'total_profit': self.total_profit
-        }
-        self.csv_logger.append_row(data)
-    
     def get_state(self):
         row = self.data.iloc[self.step_index]
         price = row['Open']
@@ -72,13 +53,7 @@ class TradingEnvironment:
     def step(self, action, episode):
         current_price = self.data.iloc[self.step_index]['Open']
         
-        # Action: 0 = Hold, 1 = Buy, 2 = Sell
-        if action == 0: 
-            self.side = 'HOLD'
-        if action == 1:
-            self.side = 'BUY'
-        if action == 2:
-            self.side = 'SELL'
+        self.side = Utills.get_action(action)
             
         order = Order(order_id=self.step_index,
                       date=self.data.iloc[self.step_index]['Date'],
@@ -89,7 +64,6 @@ class TradingEnvironment:
                       status='FILLED',
                       type='MARKET')
         
-        print(f"order index: {self.step_index} - price: {order.price} - action {order.side}")
         # Update the session data with the new order
         self.trade_session_status = DCA_calculator.calculate(order, self.trade_session_status)
         
@@ -116,7 +90,8 @@ class TradingEnvironment:
             self.step_index >= len(self.data) - 1       # end of test data
             or self.balance <= 0.75 * TradingEnvironment.INITIAL_BALANCE   # lost more than 25%
             or self.balance <= 0                        # no balance to trade
-            or self.balance > 1.1 * TradingEnvironment.INITIAL_BALANCE     # reach profit goal
+            or self.balance > 1.25 * TradingEnvironment.INITIAL_BALANCE     # reach profit goal
+            or self.total_profit > 0.5 * TradingEnvironment.INITIAL_BALANCE
             )
         
         next_state = self.get_state()
@@ -125,3 +100,23 @@ class TradingEnvironment:
         self.append_log(episode, order)
         
         return next_state, reward, done
+    
+    def append_log(self, episode, order):
+        data = {
+            'date': self.data.iloc[self.step_index]['Date'],
+            'episode': episode,
+            'side': self.side,
+            'price': order.price,
+            'balance': self.balance,
+            'session_id': self.trade_session_status.session_id,
+            'is_new_session': self.trade_session_status.is_new_session,
+            'trade_asset': self.trade_session_status.trade_asset,
+            'trade_profit': self.trade_session_status.trade_profit,
+            'trade_effective_cost': self.trade_session_status.trade_effective_cost,
+            'session_effective_cost': self.trade_session_status.session_effective_cost,
+            'session_asset': self.trade_session_status.session_asset,
+            'session_cost': self.trade_session_status.session_cost,
+            'session_dca': self.dca,
+            'total_profit': self.total_profit
+        }
+        self.csv_logger.append_row(data)

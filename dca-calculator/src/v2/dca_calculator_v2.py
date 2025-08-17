@@ -6,7 +6,7 @@ MIN_SESSION_COST = 1 # Minimum cost to consider a session as new
 class DCA_Calculator:
     def calculate(order,last_session_state):
         
-        print(f"calc: order index {order.order_id}-price:{order.price}-action: {order.side}")
+        # print(f"calc: order index {order.order_id}-price:{order.price}-action: {order.side}")
         
         # define session state
         session_state = SessionState()
