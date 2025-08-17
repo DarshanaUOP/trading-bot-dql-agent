@@ -2,7 +2,9 @@ from data_loader import load_data
 from trade_environment import TradingEnvironment
 from agent import DQNAgent
 from tqdm import trange , tqdm
-# from utills import Utills
+from wallet import Wallet
+from utills import Utills
+from constant import Constants
 
 DATA_FILE = "../dataset/calculated-data/set2/BTC-USD-calculated.csv"
 EPISODES = 100 # Number of episodes for training
@@ -22,10 +24,10 @@ def main():
         
         while not done:
             action = agent.act(state)
-            # action = Utills.get_action(act)
             
-            if action == 2 and ((state[6] + TradingEnvironment.FIXED_TRADE_COST) > TradingEnvironment.INITIAL_BALANCE):
+            if action == 2 and ((state[6] + Constants.FIXED_TRADE_COST) > Constants.INITIAL_BALANCE_USD):
                 action = 0
+                
             next_state, reward, done = env.step(action, episode)
             agent.remember(state, action, reward, next_state, done)
             state = next_state

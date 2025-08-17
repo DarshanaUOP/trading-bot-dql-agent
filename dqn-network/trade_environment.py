@@ -10,14 +10,14 @@ from order import Order
 from session_state_data import SessionState
 from csv_logger import CSVLogger
 from utills import Utills
+from wallet import Wallet
+from constant import Constants
 
 class TradingEnvironment:
 
-    FIXED_TRADE_COST = 10  # Example fixed cost for each trade
-    INITIAL_BALANCE = 1000  # Initial balance for the trading environment
-
     def __init__(self, data):
         self.data = data
+        self.wallet = Wallet({Constants.USD: Constants.INITIAL_BALANCE_USD, Constants.BTC: 0})
         self.reset()
 
     def reset(self):
@@ -30,7 +30,7 @@ class TradingEnvironment:
         self.filename = datetime.now().strftime("%Y-%m-%d-%H-%M-%S") + '_data-log.csv'
         self.csv_logger = CSVLogger(self.filename, headers=csv_headers)
 
-        self.balance = TradingEnvironment.INITIAL_BALANCE
+        self.balance = Constants.INITIAL_BALANCE_USD
         self.dca = 0.0
         self.total_profit = 0.0
         return self.get_state()
@@ -50,6 +50,9 @@ class TradingEnvironment:
         
         return state
     
+    def get_wallet(self):
+        return self.wallet
+    
     def step(self, action, episode):
         current_price = self.data.iloc[self.step_index]['Open']
         
@@ -59,7 +62,7 @@ class TradingEnvironment:
                       date=self.data.iloc[self.step_index]['Date'],
                       symbol='BTC',
                       price=current_price,
-                      cost=TradingEnvironment.FIXED_TRADE_COST,
+                      cost=Constants.FIXED_TRADE_COST,
                       side=self.side,
                       status='FILLED',
                       type='MARKET')
@@ -79,19 +82,19 @@ class TradingEnvironment:
 
         self.total_profit += reward
 
-        if self.side == 'SELL':
+        if self.side == Constants.SELL:
             self.balance += cost
-        if self.side == 'BUY':
+        if self.side == Constants.BUY:
             self.balance -= cost
         
         self.step_index += 1
 
         done = (
             self.step_index >= len(self.data) - 1       # end of test data
-            or self.balance <= 0.75 * TradingEnvironment.INITIAL_BALANCE   # lost more than 25%
+            or self.balance <= 0.75 * Constants.INITIAL_BALANCE_USD   # lost more than 25%
             or self.balance <= 0                        # no balance to trade
-            or self.balance > 1.25 * TradingEnvironment.INITIAL_BALANCE     # reach profit goal
-            or self.total_profit > 0.5 * TradingEnvironment.INITIAL_BALANCE
+            or self.balance > 1.25 * Constants.INITIAL_BALANCE_USD     # reach profit goal
+            or self.total_profit > 0.5 * Constants.INITIAL_BALANCE_USD
             )
         
         next_state = self.get_state()
