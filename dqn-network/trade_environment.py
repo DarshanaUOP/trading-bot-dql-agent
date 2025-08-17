@@ -31,7 +31,7 @@ class TradingEnvironment:
         self.filename = datetime.now().strftime("%Y-%m-%d-%H-%M-%S") + '_data-log.csv'
         self.csv_logger = CSVLogger(self.filename, headers=csv_headers)
 
-        self.balance = Constants.INITIAL_BALANCE_USD
+        # self.balance = Constants.INITIAL_BALANCE_USD
         self.dca = 0.0
         self.total_profit = 0.0
         return self.get_state()
@@ -81,38 +81,45 @@ class TradingEnvironment:
         self.dca = self.trade_session_status.session_dca
         reward = self.trade_session_status.trade_profit
         cost = self.trade_session_status.trade_effective_cost
+        
+        trade_asset = self.trade_session_status.trade_asset
 
         self.total_profit += reward
 
+        # update wallet
         if self.side == Constants.SELL:
-            self.balance += cost
+            # self.balance += cost
+            self.wallet.withdraw(Constants.BTC, trade_asset)
+            self.wallet.deposit(Constants.USD, (cost + reward))
         if self.side == Constants.BUY:
-            self.balance -= cost
-        
+            # self.balance -= cost
+            self.wallet.deposit(Constants.BTC, trade_asset)
+            self.wallet.withdraw(Constants.USD, (cost + reward))
+            
         self.step_index += 1
 
+        fiat_balance = self.wallet.get_balance(Constants.USD)
+        print(f'Balance {fiat_balance}')
         done = (
             self.step_index >= len(self.data) - 1       # end of test data
-            or self.balance <= 0.75 * Constants.INITIAL_BALANCE_USD   # lost more than 25%
-            or self.balance <= 0                        # no balance to trade
-            or self.balance > 1.25 * Constants.INITIAL_BALANCE_USD     # reach profit goal
-            or self.total_profit > 0.5 * Constants.INITIAL_BALANCE_USD
+            or fiat_balance <= 0                        # no balance to trade
+            or fiat_balance > 1.25 * Constants.INITIAL_BALANCE_USD     # reach profit goal
             )
         
         next_state = self.get_state()
                 
         # save log
-        self.append_log(episode, order)
+        self.append_log(episode, order, fiat_balance)
         
         return next_state, reward, done
     
-    def append_log(self, episode, order):
+    def append_log(self, episode, order, fiat_balance):
         data = {
             'date': self.data.iloc[self.step_index]['Date'],
             'episode': episode,
             'side': self.side,
             'price': order.price,
-            'balance': self.balance,
+            'balance': fiat_balance,
             'session_id': self.trade_session_status.session_id,
             'is_new_session': self.trade_session_status.is_new_session,
             'trade_asset': self.trade_session_status.trade_asset,
