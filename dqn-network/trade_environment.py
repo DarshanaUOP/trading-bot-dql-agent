@@ -1,8 +1,6 @@
 
 from datetime import datetime
 import numpy as np
-import sys
-import os
 
 from dca_calculator_v2 import DCA_Calculator as DCA_calculator
 from order import Order
@@ -65,7 +63,6 @@ class TradingEnvironment:
             # avoid buying without funds
             if Constants.FIXED_TRADE_COST > available_funds:
                 cost = available_funds
-            print(f"BUY: funds={available_funds} : cost={cost}")
             
         elif self.side == Constants.SELL:
             # avoid selling without assests
@@ -74,9 +71,6 @@ class TradingEnvironment:
                     
             if required_cost < Constants.FIXED_TRADE_COST:
                 cost = required_cost
-                
-            print(f"SELL: funds={available_funds} : assests={available_assest} : req_cost ={required_cost}: cost={cost}")
-
     
         order = Order(order_id=self.step_index,
                       date=self.data.iloc[self.step_index]['Date'],
@@ -116,30 +110,30 @@ class TradingEnvironment:
             
         self.step_index += 1
 
-        fiat_balance = self.wallet.get_balance(Constants.USD)
+        funds_usd = self.wallet.get_balance(Constants.USD)
         done = (
             self.step_index >= len(self.data) - 1       # end of test data
-            or fiat_balance <= 0                        # no balance to trade
-            or fiat_balance > 1.25 * Constants.INITIAL_BALANCE_USD     # reach profit goal
+            or funds_usd <= 0                        # no balance to trade
+            or funds_usd > 1.25 * Constants.INITIAL_BALANCE_USD     # reach profit goal
             )
         
         next_state = self.get_state()
                 
         # save log
-        self.append_log(episode, order, fiat_balance)
+        self.append_log(episode, order, funds_usd)
         
         return next_state, reward, done
     
     def get_wallet(self):
         return self.wallet
     
-    def append_log(self, episode, order, fiat_balance):
+    def append_log(self, episode, order, funds_usd):
         data = {
             'date': self.data.iloc[self.step_index]['Date'],
             'episode': episode,
             'side': self.side,
             'price': order.price,
-            'balance': fiat_balance,
+            'balance': funds_usd,
             'session_id': self.trade_session_status.session_id,
             'is_new_session': self.trade_session_status.is_new_session,
             'trade_asset': self.trade_session_status.trade_asset,

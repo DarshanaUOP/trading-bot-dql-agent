@@ -2,8 +2,8 @@ from data_loader import load_data
 from trade_environment import TradingEnvironment
 from agent import DQNAgent
 from tqdm import trange , tqdm
-from wallet import Wallet
-from utills import Utills
+# from wallet import Wallet
+# from utills import Utills
 from constant import Constants
 
 DATA_FILE = "../dataset/calculated-data/set2/BTC-USD-calculated.csv"
