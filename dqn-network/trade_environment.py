@@ -1,19 +1,16 @@
 
 from datetime import datetime
 import numpy as np
-import sys
-import os
 
-sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'dca-calculator', 'src', 'v2'))
 from dca_calculator_v2 import DCA_Calculator as DCA_calculator
 from order import Order
 from session_state_data import SessionState
 from csv_logger import CSVLogger
+from utills import Utills
+from wallet import Wallet
+from constant import Constants
 
 class TradingEnvironment:
-
-    FIXED_TRADE_COST = 10  # Example fixed cost for each trade
-    INITIAL_BALANCE = 1000  # Initial balance for the trading environment
 
     def __init__(self, data):
         self.data = data
@@ -24,35 +21,18 @@ class TradingEnvironment:
         # describe other environment state variables
         self.trade_session_status = SessionState()
         
+        # reset the wallet for new training
+        self.wallet = Wallet({Constants.USD: Constants.INITIAL_BALANCE_USD, Constants.BTC: 0})
+        
         # initialize data logger
         csv_headers = ['date','episode','side','price','balance','session_id','is_new_session','trade_asset','trade_profit','trade_effective_cost','session_effective_cost','session_asset','session_cost','session_dca','total_profit']
         self.filename = datetime.now().strftime("%Y-%m-%d-%H-%M-%S") + '_data-log.csv'
         self.csv_logger = CSVLogger(self.filename, headers=csv_headers)
 
-        self.balance = TradingEnvironment.INITIAL_BALANCE
+        # self.balance = Constants.INITIAL_BALANCE_USD
         self.dca = 0.0
         self.total_profit = 0.0
         return self.get_state()
-    
-    def append_log(self, episode, order):
-        data = {
-            'date': self.data.iloc[self.step_index]['Date'],
-            'episode': episode,
-            'side': self.side,
-            'price': order.price,
-            'balance': self.balance,
-            'session_id': self.trade_session_status.session_id,
-            'is_new_session': self.trade_session_status.is_new_session,
-            'trade_asset': self.trade_session_status.trade_asset,
-            'trade_profit': self.trade_session_status.trade_profit,
-            'trade_effective_cost': self.trade_session_status.trade_effective_cost,
-            'session_effective_cost': self.trade_session_status.session_effective_cost,
-            'session_asset': self.trade_session_status.session_asset,
-            'session_cost': self.trade_session_status.session_cost,
-            'session_dca': self.dca,
-            'total_profit': self.total_profit
-        }
-        self.csv_logger.append_row(data)
     
     def get_state(self):
         row = self.data.iloc[self.step_index]
@@ -64,32 +44,43 @@ class TradingEnvironment:
             row['MACD'],
             row['RSI'], 
             self.dca,           # calculated trade variables
-            self.balance,       # available trade variables
+            self.wallet.get_balance(Constants.USD),       # available trade variables
         ], dtype=np.float32)
         
         return state
-    
+
     def step(self, action, episode):
+        # get current price from train data
         current_price = self.data.iloc[self.step_index]['Open']
+        # convert action to trade side
+        self.side = Utills.get_action(action)
         
-        # Action: 0 = Hold, 1 = Buy, 2 = Sell
-        if action == 0: 
-            self.side = 'HOLD'
-        if action == 1:
-            self.side = 'BUY'
-        if action == 2:
-            self.side = 'SELL'
+        # prevent unrealistic trades
+        cost = Constants.FIXED_TRADE_COST
+        available_funds = self.wallet.get_balance(Constants.USD)
+        
+        if self.side == Constants.BUY:
+            # avoid buying without funds
+            if Constants.FIXED_TRADE_COST > available_funds:
+                cost = available_funds
             
+        elif self.side == Constants.SELL:
+            # avoid selling without assests
+            available_assest = self.wallet.get_balance(Constants.BTC)
+            required_cost = available_assest * current_price
+                    
+            if required_cost < Constants.FIXED_TRADE_COST:
+                cost = required_cost
+    
         order = Order(order_id=self.step_index,
                       date=self.data.iloc[self.step_index]['Date'],
-                      symbol='BTC',
+                      symbol=Constants.BTC,
                       price=current_price,
-                      cost=TradingEnvironment.FIXED_TRADE_COST,
+                      cost=cost,
                       side=self.side,
                       status='FILLED',
                       type='MARKET')
         
-        print(f"order index: {self.step_index} - price: {order.price} - action {order.side}")
         # Update the session data with the new order
         self.trade_session_status = DCA_calculator.calculate(order, self.trade_session_status)
         
@@ -102,26 +93,56 @@ class TradingEnvironment:
         self.dca = self.trade_session_status.session_dca
         reward = self.trade_session_status.trade_profit
         cost = self.trade_session_status.trade_effective_cost
+        
+        trade_asset = self.trade_session_status.trade_asset
 
         self.total_profit += reward
 
-        if self.side == 'SELL':
-            self.balance += cost
-        if self.side == 'BUY':
-            self.balance -= cost
-        
+        # update wallet
+        if self.side == Constants.SELL:
+            # self.balance += cost
+            self.wallet.withdraw(Constants.BTC, trade_asset)
+            self.wallet.deposit(Constants.USD, (cost + reward))
+        if self.side == Constants.BUY:
+            # self.balance -= cost
+            self.wallet.deposit(Constants.BTC, trade_asset)
+            self.wallet.withdraw(Constants.USD, (cost + reward))
+            
         self.step_index += 1
 
+        funds_usd = self.wallet.get_balance(Constants.USD)
         done = (
             self.step_index >= len(self.data) - 1       # end of test data
-            or self.balance <= 0.75 * TradingEnvironment.INITIAL_BALANCE   # lost more than 25%
-            or self.balance <= 0                        # no balance to trade
-            or self.balance > 1.1 * TradingEnvironment.INITIAL_BALANCE     # reach profit goal
+            or funds_usd <= 0                        # no balance to trade
+            or funds_usd > 1.25 * Constants.INITIAL_BALANCE_USD     # reach profit goal
             )
         
         next_state = self.get_state()
                 
         # save log
-        self.append_log(episode, order)
+        self.append_log(episode, order, funds_usd)
         
         return next_state, reward, done
+    
+    def get_wallet(self):
+        return self.wallet
+    
+    def append_log(self, episode, order, funds_usd):
+        data = {
+            'date': self.data.iloc[self.step_index]['Date'],
+            'episode': episode,
+            'side': self.side,
+            'price': order.price,
+            'balance': funds_usd,
+            'session_id': self.trade_session_status.session_id,
+            'is_new_session': self.trade_session_status.is_new_session,
+            'trade_asset': self.trade_session_status.trade_asset,
+            'trade_profit': self.trade_session_status.trade_profit,
+            'trade_effective_cost': self.trade_session_status.trade_effective_cost,
+            'session_effective_cost': self.trade_session_status.session_effective_cost,
+            'session_asset': self.trade_session_status.session_asset,
+            'session_cost': self.trade_session_status.session_cost,
+            'session_dca': self.dca,
+            'total_profit': self.total_profit
+        }
+        self.csv_logger.append_row(data)
