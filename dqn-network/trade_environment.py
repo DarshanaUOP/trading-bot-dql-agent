@@ -110,30 +110,30 @@ class TradingEnvironment:
             
         self.step_index += 1
 
-        funds_usd = self.wallet.get_balance(Constants.USD)
+        remaining_funds = self.wallet.get_balance(Constants.USD)
         done = (
             self.step_index >= len(self.data) - 1       # end of test data
-            or funds_usd <= 0                        # no balance to trade
-            or funds_usd > 1.25 * Constants.INITIAL_BALANCE_USD     # reach profit goal
+            or (remaining_funds <= Constants.FIXED_TRADE_COST and self.trade_session_status.is_new_session) # all funds lost
+            or remaining_funds > 1.25 * Constants.INITIAL_BALANCE_USD     # reach profit goal
             )
         
         next_state = self.get_state()
                 
         # save log
-        self.append_log(episode, order, funds_usd)
+        self.append_log(episode, order, remaining_funds)
         
         return next_state, reward, done
     
     def get_wallet(self):
         return self.wallet
     
-    def append_log(self, episode, order, funds_usd):
+    def append_log(self, episode, order, remaining_funds):
         data = {
             'date': self.data.iloc[self.step_index]['Date'],
             'episode': episode,
             'side': self.side,
             'price': order.price,
-            'balance': funds_usd,
+            'balance': remaining_funds,
             'session_id': self.trade_session_status.session_id,
             'is_new_session': self.trade_session_status.is_new_session,
             'trade_asset': self.trade_session_status.trade_asset,
