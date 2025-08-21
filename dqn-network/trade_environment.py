@@ -50,21 +50,39 @@ class TradingEnvironment:
         ], dtype=np.float32)
         
         return state
-    
-    def get_wallet(self):
-        return self.wallet
-    
+
     def step(self, action, episode):
         # get current price from train data
         current_price = self.data.iloc[self.step_index]['Open']
         # convert action to trade side
         self.side = Utills.get_action(action)
         
+        # prevent unrealistic trades
+        cost = Constants.FIXED_TRADE_COST
+        available_funds = self.wallet.get_balance(Constants.USD)
+        
+        if self.side == Constants.BUY:
+            # avoid buying without funds
+            if Constants.FIXED_TRADE_COST > available_funds:
+                cost = available_funds
+            print(f"BUY: funds={available_funds} : cost={cost}")
+            
+        elif self.side == Constants.SELL:
+            # avoid selling without assests
+            available_assest = self.wallet.get_balance(Constants.BTC)
+            required_cost = available_assest * current_price
+                    
+            if required_cost < Constants.FIXED_TRADE_COST:
+                cost = required_cost
+                
+            print(f"SELL: funds={available_funds} : assests={available_assest} : req_cost ={required_cost}: cost={cost}")
+
+    
         order = Order(order_id=self.step_index,
                       date=self.data.iloc[self.step_index]['Date'],
                       symbol=Constants.BTC,
                       price=current_price,
-                      cost=Constants.FIXED_TRADE_COST,
+                      cost=cost,
                       side=self.side,
                       status='FILLED',
                       type='MARKET')
@@ -99,7 +117,6 @@ class TradingEnvironment:
         self.step_index += 1
 
         fiat_balance = self.wallet.get_balance(Constants.USD)
-        print(f'Balance {fiat_balance}')
         done = (
             self.step_index >= len(self.data) - 1       # end of test data
             or fiat_balance <= 0                        # no balance to trade
@@ -112,6 +129,9 @@ class TradingEnvironment:
         self.append_log(episode, order, fiat_balance)
         
         return next_state, reward, done
+    
+    def get_wallet(self):
+        return self.wallet
     
     def append_log(self, episode, order, fiat_balance):
         data = {
