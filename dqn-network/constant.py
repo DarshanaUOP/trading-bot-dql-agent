@@ -9,3 +9,4 @@ class Constants:
     BUY = 'BUY'
     SELL = 'SELL'
     
+    STATE_INDX_BALANCE = 6

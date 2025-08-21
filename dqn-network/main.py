@@ -24,9 +24,10 @@ def main():
         
         while not done:
             action = agent.act(state)
-            
-            if action == 2 and ((state[6] + Constants.FIXED_TRADE_COST) > Constants.INITIAL_BALANCE_USD):
-                action = 0
+
+            # avoid sell or hold without assets available
+            if (action == 0 or action == 2) and env.wallet.get_balance(Constants.BTC) == 0:
+                action = 1
                 
             next_state, reward, done = env.step(action, episode)
             agent.remember(state, action, reward, next_state, done)
