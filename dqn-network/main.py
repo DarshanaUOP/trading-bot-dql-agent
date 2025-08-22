@@ -28,7 +28,10 @@ def main():
             # avoid sell or hold without assets available
             if (action == 0 or action == 2) and env.wallet.get_balance(Constants.BTC) == 0:
                 action = 1
-                
+            elif (action == 1) and env.wallet.get_balance(Constants.USD) == 0:
+                action = 0
+                # print("No USD available to buy")
+
             next_state, reward, done = env.step(action, episode)
             agent.remember(state, action, reward, next_state, done)
             state = next_state
