@@ -41,7 +41,7 @@ class DCA_Calculator:
             session_state.date = last_session_state.date
             session_state.price = last_session_state.price
             session_state.session_id = last_session_state.session_id
-            session_state.is_new_session = last_session_state.is_new_session
+            session_state.is_new_session = False
             
             session_state.trade_asset = 0.0
             session_state.trade_profit = 0.0
