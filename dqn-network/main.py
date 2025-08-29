@@ -43,7 +43,7 @@ def main():
             # tqdm.write(f"Action : {action}, Reward: {reward} , Total Reward: {total_reward}, Done: {done}, Next State: {next_state}")
 
             if done:
-                print(f"Episode {episode}, Total Reward: {total_reward}, Epsilon: {agent.epsilon:.2f}")
+                tqdm.write(f"Episode {episode}, Total Reward: {total_reward}, Epsilon: {agent.epsilon:.2f}")
                 break
         
         if episode % 10 == 0:

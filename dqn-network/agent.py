@@ -2,6 +2,7 @@ import numpy as np
 import random
 from collections import deque
 from model import create_model
+import tensorflow as tf
 
 class DQNAgent:
     def __init__(self, state_size, action_size):
@@ -12,8 +13,17 @@ class DQNAgent:
         self.epsilon = 1.0
         self.epsilon_decay = 0.995
         self.epsilon_min = 0.01
-        self.model = create_model(state_size, action_size)
+        # self.model = create_model(state_size, action_size)
         self.batch_size = 32
+        
+        # Explicitly place model on GPU if available
+        if tf.config.list_physical_devices('GPU'):
+            print(f"GPU used")
+            with tf.device('/GPU:0'):
+                self.model = create_model(state_size, action_size)
+        else:
+            print(f"GPU NOT used")
+            self.model = create_model(state_size, action_size)
 
     def act(self, state):
         if np.random.rand() <= self.epsilon:
