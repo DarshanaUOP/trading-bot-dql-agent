@@ -2,7 +2,7 @@ import csv
 import matplotlib.pyplot as plt
 from datetime import datetime
 
-FILE = '2025-08-22-00-09-39_data-log.csv'
+FILE = '2025-08-29-02-08-58_data-log.csv'
 
 # Read CSV file
 with open('logs/' + FILE, 'r') as file:
