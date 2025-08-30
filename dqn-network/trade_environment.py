@@ -36,15 +36,28 @@ class TradingEnvironment:
     
     def get_state(self):
         row = self.data.iloc[self.step_index]
+
+        # collect raw data
         price = row['Open']
+        ema_12 = row['EMA_12']
+        ema_26 = row['EMA_26']
+        macd= row['MACD']
+        rsi = row['RSI']
+        remaining_balance = self.wallet.get_balance(Constants.USD)
+
+        # process raw data to feed into the model
+        norm_ema_12 = (ema_12 - price) / price
+        norm_ema_26 = (ema_26 - price) / price
+        norm_dca = (self.dca - price) / price
+        norm_remaining_balance = (remaining_balance - price) / price
+ 
         state = np.array([
-            price,              # available variable - price
-            row['EMA_12'],      # calculated market variables
-            row['EMA_26'],
-            row['MACD'],
-            row['RSI'], 
-            self.dca,           # calculated trade variables
-            self.wallet.get_balance(Constants.USD),       # available trade variables
+            norm_ema_12,
+            norm_ema_26,
+            macd,
+            rsi,
+            norm_dca,
+            norm_remaining_balance
         ], dtype=np.float32)
         
         return state
