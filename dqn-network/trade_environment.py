@@ -49,7 +49,7 @@ class TradingEnvironment:
         norm_ema_12 = (ema_12 - price) / price
         norm_ema_26 = (ema_26 - price) / price
         norm_dca = (self.dca - price) / price
-        norm_remaining_balance = (remaining_balance - price) / price
+        norm_remaining_balance = (remaining_balance - Constants.INITIAL_BALANCE_USD) / Constants.INITIAL_BALANCE_USD
  
         state = np.array([
             norm_ema_12,
