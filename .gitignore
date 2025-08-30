@@ -3,4 +3,4 @@ __pycache__/
 logs/
 venv/*
 dqn-network/venv310/*
-models/*
+dqn-network/models/*
