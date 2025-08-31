@@ -127,7 +127,7 @@ class TradingEnvironment:
         done = (
             self.step_index >= len(self.data) - 1       # end of test data
             or (remaining_funds <= Constants.FIXED_TRADE_COST and self.trade_session_status.is_new_session) # all funds lost
-            or remaining_funds > 2 * Constants.INITIAL_BALANCE_USD     # reach profit goal
+            # or remaining_funds > 2 * Constants.INITIAL_BALANCE_USD     # reach profit goal
             )
         
         next_state = self.get_state()
