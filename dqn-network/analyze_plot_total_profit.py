@@ -30,18 +30,20 @@ combined_data['date'] = pd.to_datetime(combined_data['date'])
 # Filter where side is BUY or SELL
 filtered_data = combined_data[combined_data['side'].isin(['BUY', 'SELL'])]
 
-# Get unique episodes
-episodes = filtered_data['episode'].unique()
+# Get input from user
+N = int(input("Enter the number of last episodes to plot: "))
 
-# Plot all episodes on a single plot
+# Get the last N unique episodes sorted
+episodes = sorted(filtered_data['episode'].unique())[-N:]
+
+# Plot only the last N episodes
 plt.figure(figsize=(14, 6))
 
-for episode in sorted(episodes):
+for episode in episodes:
     episode_data = filtered_data[filtered_data['episode'] == episode]
     plt.plot(
         episode_data['date'],
         episode_data['total_profit'],
-        # marker='o',
         linewidth=1,
         label=f'Episode {episode}'
     )
@@ -58,7 +60,7 @@ for episode in sorted(episodes):
             va='bottom'
         )
 
-plt.title('Total Profit Over Time (All Episodes)')
+plt.title(f'Total Profit Over Time (Last {N} Episodes)')
 plt.xlabel('Date')
 plt.ylabel('Total Profit')
 plt.xticks(rotation=90)
