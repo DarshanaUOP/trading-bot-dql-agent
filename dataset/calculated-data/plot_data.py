@@ -5,7 +5,7 @@ import mplfinance as mpf
 
 def plot_candlestick_chart(assert_name):
     print(f"Plotting candlestick chart for {assert_name}...")
-    df = pd.read_csv(f'set2/{assert_name}-USD-processed.csv')
+    df = pd.read_csv(f'set2/{assert_name}-USD-calculated.csv')
     df['Date'] = pd.to_datetime(df['Date'])
     df.set_index('Date', inplace=True)
     mpf.plot(df,
