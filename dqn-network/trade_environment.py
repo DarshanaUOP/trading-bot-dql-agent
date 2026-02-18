@@ -42,6 +42,7 @@ class TradingEnvironment:
         ema_12 = row['EMA_12']
         ema_26 = row['EMA_26']
         macd= row['MACD']
+        macd_zscore = (macd - self.data['MACD'].iloc[max(0, self.step_index-50):self.step_index+1].mean()) / self.data['MACD'].iloc[max(0, self.step_index-50):self.step_index+1].std()
         rsi = row['RSI']
         remaining_balance = self.wallet.get_balance(Constants.USD)
 
@@ -54,7 +55,7 @@ class TradingEnvironment:
         state = np.array([
             norm_ema_12,
             norm_ema_26,
-            macd,
+            macd_zscore,
             rsi,
             norm_dca,
             # norm_remaining_balance
