@@ -31,3 +31,10 @@ Here are Some matrices our python scripts generated
 
 - h5 file do not save model properly
     - https://github.com/DarshanaUOP/binance-bot-dql-agent/issues/27 
+
+## Checking for issues with data calculation
+
+create shorten version of csv file using 
+
+```cat 2026-02-20-00-44-48_data-log.csv | grep -A 1 -B 1 -E "BUY|SELL" --no-group-separator > 2026-02-20-00-44-48_data-log-filtered.csv```
+
