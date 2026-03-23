@@ -19,7 +19,7 @@ class SessionState:
 
         self.session_effective_cost = 0.0   # session_total_effective_cost
         self.session_asset = 0.0            # session_total_amount
-        self.session_cost = 0.0             # current_assert_value
+        self.session_market_value = 0.0             # current_assert_value
         self.session_dca = 0.0              # session_dca
         
         
