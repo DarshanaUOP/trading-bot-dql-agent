@@ -155,7 +155,7 @@ class TradingEnvironment:
             'trade_effective_cost': self.trade_session_status.trade_effective_cost,
             'session_effective_cost': self.trade_session_status.session_effective_cost,
             'session_asset': self.trade_session_status.session_asset,
-            'session_cost': self.trade_session_status.session_cost,
+            'session_market_value': self.trade_session_status.session_market_value,
             'session_dca': self.dca,
             'total_profit': self.total_profit
         }
