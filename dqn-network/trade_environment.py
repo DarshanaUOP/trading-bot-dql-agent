@@ -25,7 +25,7 @@ class TradingEnvironment:
         self.wallet = Wallet({Constants.USD: Constants.INITIAL_BALANCE_USD, Constants.BTC: 0})
         
         # initialize data logger
-        csv_headers = ['date','episode','side','price','balance','session_id','is_new_session','trade_asset','trade_profit','trade_effective_cost','session_effective_cost','session_asset','session_cost','session_dca','total_profit']
+        csv_headers = ['date','episode','side','price','balance','session_id','is_new_session','trade_asset','trade_profit','trade_effective_cost','session_effective_cost','session_asset','session_market_value','session_dca','total_profit']
         self.filename = datetime.now().strftime("%Y-%m-%d-%H-%M-%S") + '_data-log.csv'
         self.csv_logger = CSVLogger(self.filename, headers=csv_headers)
 
@@ -42,6 +42,7 @@ class TradingEnvironment:
         ema_12 = row['EMA_12']
         ema_26 = row['EMA_26']
         macd= row['MACD']
+        macd_zscore = (macd - self.data['MACD'].iloc[max(0, self.step_index-50):self.step_index+1].mean()) / self.data['MACD'].iloc[max(0, self.step_index-50):self.step_index+1].std()
         rsi = row['RSI']
         remaining_balance = self.wallet.get_balance(Constants.USD)
 
@@ -54,7 +55,7 @@ class TradingEnvironment:
         state = np.array([
             norm_ema_12,
             norm_ema_26,
-            macd,
+            macd_zscore,
             rsi,
             norm_dca,
             # norm_remaining_balance
@@ -154,7 +155,7 @@ class TradingEnvironment:
             'trade_effective_cost': self.trade_session_status.trade_effective_cost,
             'session_effective_cost': self.trade_session_status.session_effective_cost,
             'session_asset': self.trade_session_status.session_asset,
-            'session_cost': self.trade_session_status.session_cost,
+            'session_market_value': self.trade_session_status.session_market_value,
             'session_dca': self.dca,
             'total_profit': self.total_profit
         }
