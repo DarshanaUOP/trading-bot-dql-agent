@@ -25,7 +25,7 @@ class TradingEnvironment:
         self.wallet = Wallet({Constants.USD: Constants.INITIAL_BALANCE_USD, Constants.BTC: 0})
         
         # initialize data logger
-        csv_headers = ['date','episode','side','price','balance','session_id','is_new_session','trade_asset','trade_profit','trade_effective_cost','session_effective_cost','session_asset','session_cost','session_dca','total_profit']
+        csv_headers = ['date','episode','side','price','balance','session_id','is_new_session','trade_asset','trade_profit','trade_effective_cost','session_effective_cost','session_asset','session_market_value','session_dca','total_profit']
         self.filename = datetime.now().strftime("%Y-%m-%d-%H-%M-%S") + '_data-log.csv'
         self.csv_logger = CSVLogger(self.filename, headers=csv_headers)
 
