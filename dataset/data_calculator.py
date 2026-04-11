@@ -27,9 +27,15 @@ for file_path in csv_files:
     df['RSI'] = 100 - (100 / (1 + (df['Close'].diff().apply(lambda x: x if x > 0 else 0).rolling(window=14).mean() /
                                  df['Close'].diff().apply(lambda x: -x if x < 0 else 0).rolling(window=14).mean())))
     df['RSI'] = df['RSI'].fillna(0)  # Fill NaN values with 0 for RSI
+    df['stock_d'] = df['Close'].pct_change() * 100
+    df['stock_d'] = df['stock_d'].fillna(0)
+    df['z_scored_macd'] = (df['MACD'] - df['MACD'].mean()) / df['MACD'].std()
+    df['norm_rsi'] = df['RSI'] / 100
+    df['norm_stock_d'] = ((df['stock_d'] - df['stock_d'].mean()) / df['stock_d'].std()) / 100
     df['Date'] = pd.to_datetime(df['Date'])
     df.set_index('Date', inplace=True)
-    df = df[['Open', 'High', 'Low', 'Close', 'EMA_12', 'EMA_26', 'MACD', 'Signal_Line', 'RSI']]
+
+    df = df[['Open', 'High', 'Low', 'Close', 'EMA_12', 'EMA_26', 'MACD', 'Signal_Line', 'RSI', 'norm_rsi', 'z_scored_macd', 'norm_stock_d']]
     df = df.dropna()
     df = df.reset_index()
     df['Date'] = df['Date'].dt.strftime('%Y-%m-%d')  # Format date for consistency
