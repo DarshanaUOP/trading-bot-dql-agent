@@ -35,30 +35,35 @@ class TradingEnvironment:
         return self.get_state()
     
     def get_state(self):
+        # TODO - clear out the commented lines
         row = self.data.iloc[self.step_index]
 
         # collect raw data
         price = row['Open']
-        ema_12 = row['EMA_12']
-        ema_26 = row['EMA_26']
-        macd= row['MACD']
-        macd_zscore = (macd - self.data['MACD'].iloc[max(0, self.step_index-50):self.step_index+1].mean()) / self.data['MACD'].iloc[max(0, self.step_index-50):self.step_index+1].std()
-        rsi = row['RSI']
+        # ema_12 = row['EMA_12']
+        # ema_26 = row['EMA_26']
+        # macd= row['MACD']
+
+        macd_zscore = row['z_scored_macd']
+        norm_rsi = row['norm_rsi']
+        norm_stock_d = row['norm_stock_d']
+
         remaining_balance = self.wallet.get_balance(Constants.USD)
 
         # process raw data to feed into the model
-        norm_ema_12 = (ema_12 - price) / price
-        norm_ema_26 = (ema_26 - price) / price
+        # norm_ema_12 = (ema_12 - price) / price
+        # norm_ema_26 = (ema_26 - price) / price
         norm_dca = (self.dca - price) / price
-        # norm_remaining_balance = (remaining_balance - Constants.INITIAL_BALANCE_USD) / Constants.INITIAL_BALANCE_USD
+        norm_remaining_balance = (remaining_balance - Constants.INITIAL_BALANCE_USD) / Constants.INITIAL_BALANCE_USD
  
         state = np.array([
-            norm_ema_12,
-            norm_ema_26,
+            # norm_ema_12,
+            # norm_ema_26,
             macd_zscore,
-            rsi,
+            norm_rsi,
+            norm_stock_d,
             norm_dca,
-            # norm_remaining_balance
+            norm_remaining_balance
         ], dtype=np.float32)
         
         return state
