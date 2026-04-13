@@ -9,7 +9,8 @@ sys.path.append(os.path.abspath('./dqn-network'))
 from main_trainer import DQNAgent, load_environment  # Assuming these exist
 
 MODELS_DIR = './dqn-network/models/'
-DATA_PATH = './data/test_data.csv'  # Update with your test data path
+DATA_PATH = './dataset/calculated-data/set2/AVAX-USD-calculated.csv'  
+# dataset\calculated-data\set2\AVAX-USD-calculated.csv
 
 def load_model(agent, model_name):
     model_path = os.path.join(MODELS_DIR, model_name)
