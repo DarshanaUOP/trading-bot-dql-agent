@@ -4,13 +4,14 @@ import numpy as np
 import pandas as pd
 
 # Add dqn-network to path for imports
-sys.path.append(os.path.abspath('./dqn-network'))
+sys.path.append(os.path.abspath(path='../dqn-network'))
 
-from main_trainer import DQNAgent, load_environment  # Assuming these exist
+from trade_environment import TradingEnvironment
+from agent import DQNAgent
+from data_loader import load_data
 
 MODELS_DIR = './dqn-network/models/'
-DATA_PATH = './dataset/calculated-data/set2/AVAX-USD-calculated.csv'  
-# dataset\calculated-data\set2\AVAX-USD-calculated.csv
+DATA_FILE = './dataset/calculated-data/set2/AVAX-USD-calculated.csv'  
 
 def load_model(agent, model_name):
     model_path = os.path.join(MODELS_DIR, model_name)
@@ -33,7 +34,8 @@ def backtest(agent, env, episodes=1):
 
 def main():
     # Load environment and agent
-    env = load_environment(DATA_PATH)
+    data = load_data(DATA_FILE)
+    env = TradingEnvironment(data)
     agent = DQNAgent(env.observation_space.shape[0], env.action_space.n)
     
     # List all models for backtesting
