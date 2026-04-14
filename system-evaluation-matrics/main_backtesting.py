@@ -38,11 +38,6 @@ def backtest(agent, env, episodes=1, episode_offset=0):
         state = env.reset()
         # set balance to trade
         env.add_asset(TRADE_ASSET, 0.0)
-
-        bal = env.get_wallet().get_balance('USD')
-        print(f'balance ==== {bal}')
-
-
         done = False
         total_reward = 0
         while not done:
