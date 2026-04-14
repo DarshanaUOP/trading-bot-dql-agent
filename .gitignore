@@ -1,6 +1,6 @@
 .vscode/
 __pycache__/
-logs/
+# logs/
 venv/*
 dqn-network/venv310/*
-dqn-network/models/*
+# dqn-network/models/*
