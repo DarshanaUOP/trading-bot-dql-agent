@@ -146,6 +146,9 @@ class TradingEnvironment:
     def get_wallet(self):
         return self.wallet
     
+    def deposite_to_wallet(self, asset, amount):
+        self.wallet.deposit(asset=asset,amount=amount)
+
     def append_log(self, episode, order, remaining_funds):
         data = {
             'date': self.data.iloc[self.step_index]['Date'],
