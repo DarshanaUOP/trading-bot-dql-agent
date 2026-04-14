@@ -21,6 +21,15 @@ class Wallet:
         self.balances[asset] -= amount
         return amount # available amount to withdraw
 
+    def add_asset(self, asset, initial_amount):
+        """
+        Adds a new asset to the wallet with an initial amount.
+        Raises ValueError if the asset already exists.
+        """
+        if asset in self.balances:
+            raise ValueError(f"Asset '{asset}' already exists in the wallet.")
+        self.balances[asset] = initial_amount
+
     def get_balance(self, asset):
         self._check_asset(asset)
         return self.balances[asset]
