@@ -147,7 +147,7 @@ class TradingEnvironment:
         return self.wallet
     
     def add_asset(self, asset, amount):
-        self.wallet.add_asset(asset=asset,amount=amount)
+        self.wallet.add_asset(asset, amount)
 
     def append_log(self, episode, order, remaining_funds):
         data = {
