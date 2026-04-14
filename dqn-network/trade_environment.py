@@ -68,7 +68,7 @@ class TradingEnvironment:
         
         return state
 
-    def step(self, action, episode):
+    def step(self, action, episode, trade_asset_name):
         # get current price from train data
         current_price = self.data.iloc[self.step_index]['Open']
         # convert action to trade side
@@ -85,7 +85,7 @@ class TradingEnvironment:
             
         elif self.side == Constants.SELL:
             # avoid selling without assests
-            available_assest = self.wallet.get_balance(Constants.BTC)
+            available_assest = self.wallet.get_balance(trade_asset_name)
             required_cost = available_assest * current_price
                     
             if required_cost < Constants.FIXED_TRADE_COST:
@@ -93,7 +93,7 @@ class TradingEnvironment:
     
         order = Order(order_id=self.step_index,
                       date=self.data.iloc[self.step_index]['Date'],
-                      symbol=Constants.BTC,
+                      symbol=trade_asset_name,
                       price=current_price,
                       cost=cost,
                       side=self.side,
@@ -120,11 +120,11 @@ class TradingEnvironment:
         # update wallet
         if self.side == Constants.SELL:
             # self.balance += cost
-            self.wallet.withdraw(Constants.BTC, trade_asset)
+            self.wallet.withdraw(trade_asset_name, trade_asset)
             self.wallet.deposit(Constants.USD, (cost + reward))
         if self.side == Constants.BUY:
             # self.balance -= cost
-            self.wallet.deposit(Constants.BTC, trade_asset)
+            self.wallet.deposit(trade_asset_name, trade_asset)
             self.wallet.withdraw(Constants.USD, (cost + reward))
             
         self.step_index += 1
@@ -146,8 +146,8 @@ class TradingEnvironment:
     def get_wallet(self):
         return self.wallet
     
-    def deposite_to_wallet(self, asset, amount):
-        self.wallet.deposit(asset=asset,amount=amount)
+    def add_asset(self, asset, amount):
+        self.wallet.add_asset(asset=asset,amount=amount)
 
     def append_log(self, episode, order, remaining_funds):
         data = {
