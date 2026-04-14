@@ -14,7 +14,7 @@ from constant import Constants
 
 TRADE_ASSET = 'AVAX'
 MODELS_DIR = '../dqn-network/models/'
-DATA_FILE = '../dataset/calculated-data/set2/{TRADE_ASSET}-USD-calculated.csv'
+DATA_FILE = f'../dataset/calculated-data/set2/{TRADE_ASSET}-USD-calculated.csv'
 
 def load_model(agent, model_path):
     """Load model weights from file"""
