@@ -4,3 +4,4 @@ __pycache__/
 venv/*
 dqn-network/venv310/*
 # dqn-network/models/*
+system-evaluation-matrics/logs/*
