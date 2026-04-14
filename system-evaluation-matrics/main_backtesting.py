@@ -49,7 +49,7 @@ def backtest(agent, env, episodes=1, episode_offset=0):
             elif (action == 1) and env.wallet.get_balance(Constants.USD) == 0:
                 action = 0
 
-            next_state, reward, done = env.step(action, episode_offset + ep + 1)
+            next_state, reward, done = env.step(action, episode_offset + ep + 1, TRADE_ASSET)
             total_reward += reward
             state = next_state
         results.append(total_reward)
