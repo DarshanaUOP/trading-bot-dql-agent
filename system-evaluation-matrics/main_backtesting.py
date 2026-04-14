@@ -12,8 +12,9 @@ from agent import DQNAgent
 from data_loader import load_data
 from constant import Constants
 
+TRADE_ASSET = 'AVAX'
 MODELS_DIR = '../dqn-network/models/'
-DATA_FILE = '../dataset/calculated-data/set2/AVAX-USD-calculated.csv'
+DATA_FILE = '../dataset/calculated-data/set2/{TRADE_ASSET}-USD-calculated.csv'
 
 def load_model(agent, model_path):
     """Load model weights from file"""
@@ -35,13 +36,15 @@ def backtest(agent, env, episodes=1, episode_offset=0):
     results = []
     for ep in range(episodes):
         state = env.reset()
+        # set balance to trade
+        env.deposite_to_wallet(TRADE_ASSET, 0)
         done = False
         total_reward = 0
         while not done:
             action = agent.act(state)
 
             # avoid sell or hold without assets available
-            if (action == 0 or action == 2) and env.wallet.get_balance(Constants.BTC) == 0:
+            if (action == 0 or action == 2) and env.wallet.get_balance(TRADE_ASSET) == 0:
                 action = 1
             elif (action == 1) and env.wallet.get_balance(Constants.USD) == 0:
                 action = 0
