@@ -58,10 +58,12 @@ class DQNAgent:
         q_current = self.model.predict(states, verbose=0)
         q_next    = self.target_model.predict(next_states, verbose=0)  # target network
 
+        # Q(s,a)=r+γmaxa′​Q(s′,a′)
         for i, (s, a, r, s_, done) in enumerate(minibatch):
             target = r if done else r + self.gamma * np.amax(q_next[i])
             q_current[i][a] = target
 
+        # Train the model
         self.model.fit(states, q_current, epochs=1, verbose=0, batch_size=batch_size)
 
         # Periodically sync the target network
