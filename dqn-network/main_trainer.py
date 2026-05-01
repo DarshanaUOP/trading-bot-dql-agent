@@ -113,7 +113,7 @@ def main():
             if done:
                 tqdm.write(
                     f"Episode {episode} | Start idx: {start_idx} | "
-                    f"Total Reward: {total_reward:.4f} | Epsilon: {agent.epsilon:.3f}"
+                    f"Total Reward: {total_reward:.4f} |Total Profit: {total_profit:.4f} | Epsilon: {agent.epsilon:.3f}"
                 )
                 break
 
