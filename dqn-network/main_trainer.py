@@ -2,6 +2,7 @@ import os
 import re
 import glob
 import random
+import numpy as np
 from data_loader import load_data
 from trade_environment import TradingEnvironment
 from agent import DQNAgent
@@ -60,6 +61,7 @@ def main():
 
         done = False
         total_reward = 0
+        total_profit = 0
 
         while not done:
             action = agent.act(state)
@@ -72,17 +74,33 @@ def main():
 
             next_state, reward, done = env.step(action, episode, trade_asset)
 
-            # --- Reward shaping ---
-            # Small nudge toward reducing unrealised losses while holding a position
-            btc_balance = env.wallet.get_balance(trade_asset)
-            if btc_balance > 0 and env.dca > 0:
-                current_price = env.data.iloc[env.step_index]['Open']
-                unrealized_pnl = (current_price - env.dca) * btc_balance
-                reward += 0.01 * unrealized_pnl
+            # Calculate total profit
+            total_profit += reward 
 
-            # Tiny penalty for excessive inaction so the agent doesn't learn to HOLD forever
+            current_price = env.data.iloc[env.step_index]['Open']
+            asset_balance = env.wallet.get_balance(trade_asset)
+
+            # --- Unrealised PnL nudge (normalised) ---
+            if asset_balance > 0 and env.dca > 0:
+                unrealized_pct = (current_price - env.dca) / env.dca
+                reward += 0.005 * unrealized_pct  # small, bounded signal
+
+            # --- Context-aware HOLD penalty ---
             if action == 0:
-                reward -= 0.001
+                if asset_balance > 0 and env.dca > 0:
+                    position_pct = (current_price - env.dca) / env.dca
+                    reward -= 0.002 if position_pct < 0 else 0.0005
+                else:
+                    reward -= 0.001
+
+            # --- Discourage buying far above DCA ---
+            if action == 1 and env.dca > 0:
+                price_vs_dca = (current_price - env.dca) / env.dca
+                if price_vs_dca > 0.02:
+                    reward -= 0.001 * price_vs_dca
+
+            # --- Clip to prevent dominant signals ---
+            reward = np.clip(reward, -1.0, 1.0)
 
             agent.remember(state, action, reward, next_state, done)
             state = next_state
