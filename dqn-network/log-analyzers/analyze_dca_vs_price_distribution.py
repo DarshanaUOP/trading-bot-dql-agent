@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 BINS = 20
 
 # Directory containing CSV files
-log_dir = './logs'
+log_dir = './../logs'
 
 # Collect all non-empty CSV files
 dataframes = []
