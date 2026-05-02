@@ -8,22 +8,33 @@ class DQNAgent:
     def __init__(self, state_size, action_size):
         self.state_size = state_size
         self.action_size = action_size
-        self.memory = deque(maxlen=2000)
+        self.memory = deque(maxlen=50_000)  # increased from 2000
         self.gamma = 0.95
         self.epsilon = 1.0
-        self.epsilon_decay = 0.995
+        self.epsilon_decay = 0.999   # slowed down from 0.995
         self.epsilon_min = 0.01
-        # self.model = create_model(state_size, action_size)
         self.batch_size = 32
-        
+
+        self.update_target_every = 10  # sync target network every N replays
+        self.replay_counter = 0
+
         # Explicitly place model on GPU if available
         if tf.config.list_physical_devices('GPU'):
-            print(f"GPU used")
+            print("GPU used")
             with tf.device('/GPU:0'):
                 self.model = create_model(state_size, action_size)
+                self.target_model = create_model(state_size, action_size)
         else:
-            print(f"GPU NOT used")
+            print("GPU NOT used")
             self.model = create_model(state_size, action_size)
+            self.target_model = create_model(state_size, action_size)
+
+        # Initialise target network with same weights
+        self.update_target_network()
+
+    def update_target_network(self):
+        """Copy weights from main model to target model."""
+        self.target_model.set_weights(self.model.get_weights())
 
     def act(self, state):
         if np.random.rand() <= self.epsilon:
@@ -39,13 +50,26 @@ class DQNAgent:
             return
 
         minibatch = random.sample(self.memory, batch_size)
-        for s, a, r, s_, done in minibatch:
-            target = r
-            if not done:
-                target += self.gamma * np.amax(self.model.predict(s_[np.newaxis], verbose=0)[0])
-            target_f = self.model.predict(s[np.newaxis], verbose=0)
-            target_f[0][a] = target
-            self.model.fit(s[np.newaxis], target_f, epochs=1, verbose=0)
+
+        # Batch predict — avoids per-sample model calls (much faster)
+        states      = np.array([s  for s, a, r, s_, d in minibatch])
+        next_states = np.array([s_ for s, a, r, s_, d in minibatch])
+
+        q_current = self.model.predict(states, verbose=0)
+        q_next    = self.target_model.predict(next_states, verbose=0)  # target network
+
+        # Q(s,a)=r+γmaxa′​Q(s′,a′)
+        for i, (s, a, r, s_, done) in enumerate(minibatch):
+            target = r if done else r + self.gamma * np.amax(q_next[i])
+            q_current[i][a] = target
+
+        # Train the model
+        self.model.fit(states, q_current, epochs=1, verbose=0, batch_size=batch_size)
+
+        # Periodically sync the target network
+        self.replay_counter += 1
+        if self.replay_counter % self.update_target_every == 0:
+            self.update_target_network()
 
         if self.epsilon > self.epsilon_min:
             self.epsilon *= self.epsilon_decay
