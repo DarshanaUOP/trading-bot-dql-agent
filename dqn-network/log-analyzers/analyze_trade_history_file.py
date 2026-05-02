@@ -5,7 +5,7 @@ import argparse
 import os
 
 def main(file_name):
-    file_path = os.path.join("logs", file_name)
+    file_path = os.path.join("../logs", file_name)
 
     # Read CSV file
     with open(file_path, 'r') as file:

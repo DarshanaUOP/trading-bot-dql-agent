@@ -3,7 +3,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 # Directory containing CSV files
-log_dir = './logs'
+log_dir = './../logs'
 
 # Read and combine all non-empty CSV files
 dataframes = []
