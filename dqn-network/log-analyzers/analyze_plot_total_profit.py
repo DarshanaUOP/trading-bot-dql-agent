@@ -3,7 +3,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 # Directory containing CSV files
-log_dir = './logs'
+log_dir = './../logs'
 
 # Check if directory exists
 if not os.path.exists(log_dir):

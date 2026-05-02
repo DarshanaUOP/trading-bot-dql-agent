@@ -8,7 +8,7 @@ from tensorflow.keras.models import load_model, Model
 from tensorflow.keras.utils import plot_model
 
 # ==== 1. Load model ====
-model_path = "models/model_episode_2.h5"
+model_path = "../models/model_best.h5"
 model = load_model(model_path)
 
 # ==== 2. Print model summary ====
