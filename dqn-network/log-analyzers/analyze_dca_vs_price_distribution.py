@@ -3,7 +3,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 # Bins count
-BINS = 75
+BINS = 20
 
 # Directory containing CSV files
 log_dir = './../logs'
