@@ -164,17 +164,36 @@ def load_data(asset: str, logger: logging.Logger) -> Optional[pd.DataFrame]:
 # MODEL LOADING  (graceful fallback to random policy)
 # ─────────────────────────────────────────────────────────────────────────────
 
+# Populated by load_model(); used by build_state() and get_action()
+MODEL_INPUT_SHAPE: Optional[Tuple] = None   # e.g. (5,) or (20, 10)
+
+
 def load_model(logger: logging.Logger):
-    """Load the trained DQN model; fall back to a random-action policy."""
+    """
+    Load the trained DQN model and auto-detect its expected input shape.
+    Falls back to a random-action policy if the file is missing or broken.
+    """
+    global MODEL_INPUT_SHAPE
     try:
         import tensorflow as tf
         if not Path(MODELS_DIR).exists():
             raise FileNotFoundError(f"Model not found at: {MODELS_DIR}")
         model = tf.keras.models.load_model(MODELS_DIR)
-        logger.info(f"Loaded DQN model from: {MODELS_DIR}")
+
+        # ── Detect input shape ───────────────────────────────────────────
+        raw_shape = model.input_shape          # e.g. (None, 5) or (None, 20, 10)
+        # Strip the leading batch dimension (None)
+        MODEL_INPUT_SHAPE = tuple(d for d in raw_shape if d is not None)
+        input_size        = int(np.prod(MODEL_INPUT_SHAPE))
+
+        logger.info(f"Loaded DQN model      : {MODELS_DIR}")
+        logger.info(f"Model raw input shape : {raw_shape}")
+        logger.info(f"Detected input shape  : {MODEL_INPUT_SHAPE}  →  flat size = {input_size}")
         return model, "dqn"
+
     except Exception as exc:
         logger.warning(f"Could not load model ({exc}). Using random-action fallback.")
+        MODEL_INPUT_SHAPE = None
         return None, "random"
 
 
@@ -185,8 +204,22 @@ def load_model(logger: logging.Logger):
 def get_action(model, model_type: str, state: np.ndarray, rng: np.random.Generator) -> int:
     if model_type == "random" or model is None:
         return int(rng.integers(0, ACTION_SPACE))
-    state_t = np.expand_dims(state, axis=0)
-    q_values = model.predict(state_t, verbose=0)[0]
+    import tensorflow as tf
+    # Reshape flat state vector to exactly match the model's expected input shape.
+    # MODEL_INPUT_SHAPE is set by load_model() after reading model.input_shape.
+    # Examples: flat (5,) model → target (5,); flat (200,) vs (5,) model → truncate/pad to (5,)
+    target_shape = MODEL_INPUT_SHAPE if MODEL_INPUT_SHAPE else state.shape
+    target_size  = int(np.prod(target_shape))
+    flat         = state.flatten()
+    if flat.size != target_size:
+        if flat.size < target_size:
+            flat = np.pad(flat, (0, target_size - flat.size))
+        else:
+            flat = flat[:target_size]
+    state_reshaped = flat.reshape(target_shape)
+    state_t  = np.expand_dims(state_reshaped, axis=0).astype(np.float32)
+    # Use direct model call instead of model.predict() – avoids re-tracing overhead
+    q_values = model(state_t, training=False).numpy()[0]
     return int(np.argmax(q_values))
 
 
@@ -195,17 +228,55 @@ def get_action(model, model_type: str, state: np.ndarray, rng: np.random.Generat
 # ─────────────────────────────────────────────────────────────────────────────
 
 def build_state(df: pd.DataFrame, idx: int) -> Optional[np.ndarray]:
-    if idx < LOOKBACK_WINDOW:
+    """
+    Build a state vector whose flat size matches MODEL_INPUT_SHAPE (auto-detected
+    from the loaded model).  Falls back to LOOKBACK_WINDOW × N_FEATURES when
+    the model shape is unknown (random policy / not yet loaded).
+
+    Strategy
+    --------
+    1. Determine the flat target_size from MODEL_INPUT_SHAPE.
+    2. If target_size <= N_FEATURES  →  single-step state (no lookback window),
+       just use the most-recent row of data.
+    3. Otherwise                     →  rolling-window state, as before.
+    4. Pad or truncate to hit target_size exactly before returning.
+    """
+    # ── Determine required flat size ────────────────────────────────────
+    if MODEL_INPUT_SHAPE is not None:
+        target_size = int(np.prod(MODEL_INPUT_SHAPE))
+    else:
+        target_size = LOOKBACK_WINDOW * N_FEATURES
+
+    numeric_df = df.select_dtypes(include=[np.number])
+    n_cols     = len(numeric_df.columns)
+
+    # ── Single-step state (model input size ≤ available columns) ────────
+    if target_size <= n_cols:
+        row  = numeric_df.iloc[idx].values[:target_size].astype(float)
+        # replace NaN / inf
+        row  = np.nan_to_num(row, nan=0.0, posinf=0.0, neginf=0.0)
+        return row.flatten()
+
+    # ── Rolling-window state ─────────────────────────────────────────────
+    lookback = max(1, target_size // max(n_cols, 1))
+    start    = max(0, idx - lookback)
+    if idx < 1:
         return None
-    window = df.iloc[idx - LOOKBACK_WINDOW: idx]
-    numeric = window.select_dtypes(include=[np.number])
-    cols = numeric.columns[:N_FEATURES] if len(numeric.columns) >= N_FEATURES else numeric.columns
-    state = numeric[cols].values
+
+    window  = numeric_df.iloc[start:idx].values.astype(float)
     # normalise per feature
-    col_std = state.std(axis=0)
+    col_mean = window.mean(axis=0)
+    col_std  = window.std(axis=0)
     col_std[col_std == 0] = 1.0
-    state = (state - state.mean(axis=0)) / col_std
-    return state.flatten()
+    window   = (window - col_mean) / col_std
+    window   = np.nan_to_num(window, nan=0.0, posinf=0.0, neginf=0.0)
+
+    flat = window.flatten()
+    if flat.size < target_size:
+        flat = np.pad(flat, (0, target_size - flat.size))
+    else:
+        flat = flat[:target_size]
+    return flat
 
 
 def run_backtest(
@@ -252,7 +323,7 @@ def run_backtest(
     for idx in range(start_idx, end_idx):
         price = prices[idx]
         state = build_state(df, idx)
-        if state is None:
+        if state is None or len(state) == 0:
             portfolio_values.append(cash + holdings * price)
             action_log.append(0)
             daily_returns.append(0.0)
