@@ -1,0 +1,117 @@
+{
+  "asset": "BTC",
+  "timestamp": "2026-05-07T14:10:22.102811",
+  "model_type": "dqn",
+  "model_path": "../dqn-network/models/model_best.h5",
+  "data_rows": 3441,
+  "profitability": {
+    "Cumulative_Return_pct": 11198.6412,
+    "ROI_pct": 11198.6412,
+    "Hit_Ratio_pct": 0.0,
+    "Total_Trades": 0,
+    "Trades_Won": 0,
+    "Initial_Capital_USD": 10000.0,
+    "Final_Value_USD": 1129864.12
+  },
+  "risk_adjusted": {
+    "Sharpe_Ratio": 0.8532,
+    "Sortino_Ratio": 1.5217,
+    "Calmar_Ratio": 0.8146,
+    "Sterling_Ratio": 0.8146,
+    "Ann_Return_pct": 67.9353,
+    "Ann_Volatility_pct": 58.4814
+  },
+  "risk_metrics": {
+    "Max_Drawdown_pct": -83.399,
+    "VaR_95_daily_pct": -5.7366,
+    "CVaR_95_daily_pct": -8.6594
+  },
+  "error_metrics": {
+    "MAE": 575.582793,
+    "MSE": 746589.0566,
+    "RMSE": 864.053851
+  },
+  "statistical_tests": {
+    "T_Test_Statistic": 3.279013,
+    "T_Test_PValue": 0.001052,
+    "T_Test_Significant_5pct": true,
+    "Wilcoxon_Statistic": 2712191.0,
+    "Wilcoxon_PValue": 2.2e-05,
+    "Wilcoxon_Significant_5pct": true,
+    "ShapiroWilk_Statistic": 0.912576,
+    "ShapiroWilk_PValue": 0.0,
+    "Returns_Normal_5pct": false
+  },
+  "robustness": {
+    "randomised_trials": {
+      "N_Trials": 30,
+      "Mean_CumReturn_pct": 11198.6412,
+      "Std_CumReturn_pct": 0.0,
+      "Min_CumReturn_pct": 11198.6412,
+      "Max_CumReturn_pct": 11198.6412,
+      "Mean_MaxDrawdown_pct": -83.399
+    },
+    "rolling_window_analysis": {
+      "Window_Days": 30,
+      "N_Windows": 227,
+      "Mean_CumReturn_pct": 6.6156,
+      "Std_CumReturn_pct": 23.0185,
+      "Profitable_Windows_pct": 60.35,
+      "Mean_MaxDrawdown_pct": -15.2613
+    },
+    "investment_horizon_sensitivity": {
+      "7d": {
+        "Horizon_Days": 7,
+        "CumReturn_pct": 16.0139,
+        "MaxDrawdown_pct": -0.949,
+        "FinalValue_USD": 11601.39
+      },
+      "14d": {
+        "Horizon_Days": 14,
+        "CumReturn_pct": 13.7647,
+        "MaxDrawdown_pct": -4.5686,
+        "FinalValue_USD": 11376.47
+      },
+      "30d": {
+        "Horizon_Days": 30,
+        "CumReturn_pct": 0.8803,
+        "MaxDrawdown_pct": -18.7395,
+        "FinalValue_USD": 10088.03
+      },
+      "60d": {
+        "Horizon_Days": 60,
+        "CumReturn_pct": 11.9844,
+        "MaxDrawdown_pct": -18.7395,
+        "FinalValue_USD": 11198.44
+      },
+      "90d": {
+        "Horizon_Days": 90,
+        "CumReturn_pct": -21.4929,
+        "MaxDrawdown_pct": -37.6253,
+        "FinalValue_USD": 7850.71
+      },
+      "180d": {
+        "Horizon_Days": 180,
+        "CumReturn_pct": -24.6124,
+        "MaxDrawdown_pct": -57.951,
+        "FinalValue_USD": 7538.76
+      }
+    }
+  },
+  "benchmarks": {
+    "Buy_And_Hold": {
+      "Initial_Capital_USD": 10000.0,
+      "Final_Value_USD": 1535480.41,
+      "Cumulative_Return_pct": 15254.8041,
+      "Max_Drawdown_pct": -83.399
+    },
+    "MA_Cross_Heuristic": {
+      "Initial_Capital_USD": 10000.0,
+      "Final_Value_USD": 1050262.22,
+      "Cumulative_Return_pct": 10402.6222,
+      "Max_Drawdown_pct": -72.3851
+    },
+    "DQN_vs_BuyHold_delta_pct": -4056.1629,
+    "DQN_vs_Heuristic_delta_pct": 796.0191
+  }
+}
