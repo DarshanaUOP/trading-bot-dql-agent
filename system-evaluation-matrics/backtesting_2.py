@@ -145,7 +145,9 @@ def run_episode(env, agent, data, asset, trial, trade_log_writer):
     buy_count = sell_count = hold_count = winning_trades = 0
 
     # add asset to wallet only if it is not already present
-    if env.wallet.get_balance(asset) != 0:
+    try:
+        env.wallet.get_balance(asset)
+    except KeyError:
         env.add_asset(asset, 0)
 
     while not done:
