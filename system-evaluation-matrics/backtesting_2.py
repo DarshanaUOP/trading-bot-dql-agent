@@ -48,7 +48,7 @@ from utills             import Utills
 # ===========================================================================
 # Configuration
 # ===========================================================================
-TRADE_ASSETS = ['AVAX', 'BNB', 'BTC', 'ETH']
+TRADE_ASSETS = ['BTC', 'BNB', 'AVAX', 'ETH']
 
 MODELS_DIR   = '../dqn-network/models/model_best.h5'
 DATA_FILE    = '../dataset/calculated-data/set2/{ASSET}-USD-calculated.csv'
@@ -145,7 +145,7 @@ def run_episode(env, agent, data, asset, trial, trade_log_writer):
     buy_count = sell_count = hold_count = winning_trades = 0
 
     # add asset to wallet only if it is not already present
-    if env.wallet.get_balance(asset) == 0:
+    if env.wallet.get_balance(asset) != 0:
         env.add_asset(asset, 0)
 
     while not done:
