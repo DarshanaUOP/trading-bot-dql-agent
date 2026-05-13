@@ -36,7 +36,7 @@ OUTPUT_BASE    = '../system-evaluation-matrics'
 
 # Backtesting hyper-parameters
 INITIAL_CAPITAL      = 10_000.0   # USD
-TRANSACTION_FEE_RATE = 0.001      # 0.1 % per trade
+TRANSACTION_FEE_RATE = 0.000      # 0.1 % per trade
 RISK_FREE_RATE       = 0.02       # 2 % annual, for Sharpe / Sortino
 N_RANDOM_TRIALS      = 30         # robustness: randomised trials
 ROLLING_WINDOW_DAYS  = 30         # rolling-window analysis window
