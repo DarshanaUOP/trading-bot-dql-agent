@@ -144,9 +144,8 @@ def run_episode(env, agent, data, asset, trial, trade_log_writer):
 
     buy_count = sell_count = hold_count = winning_trades = 0
 
-    # add asset if not available
-    if env.get_wallet._check_asset(asset) is None:
-        env.add_asset(asset,0)
+    # add asset to wallet
+    env.add_asset(asset,0)
 
     while not done:
         action = agent.act(state)
