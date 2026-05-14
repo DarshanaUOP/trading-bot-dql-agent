@@ -48,7 +48,7 @@ from utills             import Utills
 # ===========================================================================
 # Configuration
 # ===========================================================================
-TRADE_ASSETS = ['BTC', 'BNB', 'AVAX', 'ETH']
+TRADE_ASSETS = [ 'BNB' , 'BTC', 'AVAX', 'ETH']
 
 MODELS_DIR   = '../dqn-network/models/model_best.h5'
 DATA_FILE    = '../dataset/calculated-data/set2/{ASSET}-USD-calculated.csv'
