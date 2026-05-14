@@ -42,7 +42,7 @@ class TradingEnvironment:
 
         self.dca = 0.0
         self.total_profit = 0.0
-        return self.get_state()
+        return self.get_state(trade_asset)
 
     def get_state(self, trade_asset_name):
         row = self.data.iloc[self.step_index]
