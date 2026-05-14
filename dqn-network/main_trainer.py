@@ -10,7 +10,7 @@ from tqdm import trange, tqdm
 from constant import Constants
 
 DATA_FILE = "../dataset/calculated-data/set2/BTC-USD-calculated.csv"
-EPISODES = 100           # Number of episodes for training
+EPISODES = 50           # Number of episodes for training
 MODEL_DIR = "models"
 MIN_REPLAY_SIZE = 500    # Don't train until memory has a decent buffer
 CHECKPOINT_EVERY = 10   # Save a checkpoint every N episodes
