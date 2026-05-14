@@ -79,7 +79,7 @@ def main():
     trade_asset = Constants.BTC
     data        = load_data(DATA_FILE)
     env         = TradingEnvironment(data)
-    state_size  = env.get_state().shape[0]   # auto-picks up the new btc_held feature
+    state_size  = env.get_state(trade_asset).shape[0]   # auto-picks up the new btc_held feature
     action_size = 3                           # 0=HOLD  1=BUY  2=SELL
 
     os.makedirs(MODEL_DIR, exist_ok=True)

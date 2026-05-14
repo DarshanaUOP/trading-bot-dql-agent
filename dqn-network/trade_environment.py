@@ -53,7 +53,7 @@ class TradingEnvironment:
         norm_stock_d    = row['norm_stock_d']
 
         remaining_balance = self.wallet.get_balance(Constants.USD)
-        asset_balance       = self.wallet.get_balance(trade_asset_name)
+        asset_balance      = self.wallet.get_balance(trade_asset_name)
 
         # How far DCA is below/above current price  (0 when no position)
         norm_dca = (self.dca - price) / price if self.dca > 0 else 0.0
@@ -134,7 +134,7 @@ class TradingEnvironment:
                 and self.trade_session_status.is_new_session)
         )
 
-        next_state = self.get_state(self, trade_asset_name)
+        next_state = self.get_state(trade_asset_name)
         self.append_log(episode, order, remaining_funds)
 
         # Return raw profit — reward shaping is done in main_trainer
