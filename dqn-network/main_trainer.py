@@ -107,7 +107,7 @@ def main():
         # Randomise start — agent sees different market regimes each episode
         max_start = max(0, len(data) // 4)
         start_idx = random.randint(0, max_start)
-        state     = env.reset(start_index=start_idx)
+        state     = env.reset(start_index=start_idx,trade_asset=trade_asset)
 
         done         = False
         total_reward = 0.0
