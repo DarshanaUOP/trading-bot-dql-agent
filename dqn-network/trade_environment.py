@@ -97,20 +97,20 @@ class TradingEnvironment:
             print("New session status is None, check the DCA calculation logic.")
 
         self.dca = self.trade_session_status.session_dca
-        reward = self.trade_session_status.trade_profit
+        profit = self.trade_session_status.trade_profit
         cost = self.trade_session_status.trade_effective_cost
 
         trade_asset = self.trade_session_status.trade_asset
 
-        self.total_profit += reward
+        self.total_profit += profit
 
         # update wallet
         if self.side == Constants.SELL:
             self.wallet.withdraw(trade_asset_name, trade_asset)
-            self.wallet.deposit(Constants.USD, (cost + reward))
+            self.wallet.deposit(Constants.USD, (cost + profit))
         if self.side == Constants.BUY:
             self.wallet.deposit(trade_asset_name, trade_asset)
-            self.wallet.withdraw(Constants.USD, (cost + reward))
+            self.wallet.withdraw(Constants.USD, (cost + profit))
 
         self.step_index += 1
 
@@ -125,7 +125,7 @@ class TradingEnvironment:
         # save log
         self.append_log(episode, order, remaining_funds)
 
-        return next_state, reward, done
+        return next_state, profit, done
 
     def get_wallet(self):
         return self.wallet

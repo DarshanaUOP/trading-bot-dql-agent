@@ -72,10 +72,10 @@ def main():
             elif action == 1 and env.wallet.get_balance(Constants.USD) == 0:
                 action = 0
 
-            next_state, reward, done = env.step(action, episode, trade_asset)
+            next_state, profit, done = env.step(action, episode, trade_asset)
 
             # Calculate total profit
-            total_profit += reward 
+            total_profit += profit 
 
             current_price = env.data.iloc[env.step_index]['Open']
             asset_balance = env.wallet.get_balance(trade_asset)
