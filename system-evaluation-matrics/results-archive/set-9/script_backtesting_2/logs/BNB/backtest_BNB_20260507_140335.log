@@ -1,0 +1,977 @@
+[2026-05-07 14:03:35] [INFO    ] [backtest_BNB_20260507_140335] ======================================================================
+[2026-05-07 14:03:35] [INFO    ] [backtest_BNB_20260507_140335]   Backtest session started  |  Asset: BNB
+[2026-05-07 14:03:35] [INFO    ] [backtest_BNB_20260507_140335] ======================================================================
+[2026-05-07 14:03:35] [INFO    ] [backtest_BNB_20260507_140335]   Log file   : ../system-evaluation-matrics/logs/BNB/backtest_BNB_20260507_140335.log
+[2026-05-07 14:03:35] [INFO    ] [backtest_BNB_20260507_140335]   Model      : ../dqn-network/models/model_best.h5
+[2026-05-07 14:03:35] [INFO    ] [backtest_BNB_20260507_140335]   Capital    : $10,000.00
+[2026-05-07 14:03:35] [INFO    ] [backtest_BNB_20260507_140335]   Fee rate   : 0.10%
+[2026-05-07 14:03:35] [INFO    ] [backtest_BNB_20260507_140335] ======================================================================
+[2026-05-07 14:03:35] [INFO    ] [backtest_BNB_20260507_140335] Starting evaluation for asset: BNB
+[2026-05-07 14:03:35] [INFO    ] [backtest_BNB_20260507_140335] Loading data from: ../dataset/calculated-data/set2/BNB-USD-calculated.csv
+[2026-05-07 14:03:35] [INFO    ] [backtest_BNB_20260507_140335] Loaded 2,284 rows, 13 columns
+[2026-05-07 14:03:35] [INFO    ] [backtest_BNB_20260507_140335] After cleaning: 2,284 rows  |  date range: 2017-11-17 00:00:00 → 2024-02-17 00:00:00
+[2026-05-07 14:03:35] [INFO    ] [backtest_BNB_20260507_140335] Loaded DQN model      : ../dqn-network/models/model_best.h5
+[2026-05-07 14:03:35] [INFO    ] [backtest_BNB_20260507_140335] Model raw input shape : (None, 5)
+[2026-05-07 14:03:35] [INFO    ] [backtest_BNB_20260507_140335] Detected input shape  : (5,)  →  flat size = 5
+[2026-05-07 14:03:35] [INFO    ] [backtest_BNB_20260507_140335] Running core backtest …
+[2026-05-07 14:03:35] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:03:35] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 1.5104  | holdings=6614.317116  fee=$10.0000
+[2026-05-07 14:03:41] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $2,358,535.94
+[2026-05-07 14:03:41] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:03:41] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:03:41] [INFO    ] [backtest_BNB_20260507_140335]   [Profitability]  CumReturn=23485.36%  ROI=23485.36%  HitRatio=0.00%
+[2026-05-07 14:03:41] [INFO    ] [backtest_BNB_20260507_140335]   [Risk-Adjusted]  Sharpe=1.0820  Sortino=2.8636  Calmar=2.0576
+[2026-05-07 14:03:41] [INFO    ] [backtest_BNB_20260507_140335]   [Risk Metrics]  MaxDD=-80.10%  VaR95=-7.1497%  CVaR95=-11.1116%
+[2026-05-07 14:03:41] [INFO    ] [backtest_BNB_20260507_140335]   [Error Metrics]  MAE=8.105876  MSE=161.415159  RMSE=12.704927
+[2026-05-07 14:03:41] [INFO    ] [backtest_BNB_20260507_140335]   [Statistical Tests]  T-test p=0.0009  Wilcoxon p=0.0124  Shapiro p=0.0000
+[2026-05-07 14:03:41] [INFO    ] [backtest_BNB_20260507_140335]   [Benchmarks]  BuyHold=12701.22%  MACross=3870.47%  DQN=23485.36%
+[2026-05-07 14:03:41] [INFO    ] [backtest_BNB_20260507_140335] Running robustness / sensitivity analysis …
+[2026-05-07 14:03:41] [INFO    ] [backtest_BNB_20260507_140335]   [Robustness] Multiple Randomised Trials …
+[2026-05-07 14:03:41] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:03:41] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 1.5104  | holdings=6614.317116  fee=$10.0000
+[2026-05-07 14:03:46] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $2,358,535.94
+[2026-05-07 14:03:46] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:03:46] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:03:46] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:03:46] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 1.5104  | holdings=6614.317116  fee=$10.0000
+[2026-05-07 14:03:50] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $2,358,535.94
+[2026-05-07 14:03:50] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:03:50] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:03:50] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:03:50] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 1.5104  | holdings=6614.317116  fee=$10.0000
+[2026-05-07 14:03:55] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $2,358,535.94
+[2026-05-07 14:03:55] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:03:55] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:03:55] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:03:55] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 1.5104  | holdings=6614.317116  fee=$10.0000
+[2026-05-07 14:04:00] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $2,358,535.94
+[2026-05-07 14:04:00] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:04:00] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:04:00] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:04:00] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 1.5104  | holdings=6614.317116  fee=$10.0000
+[2026-05-07 14:04:05] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $2,358,535.94
+[2026-05-07 14:04:05] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:04:05] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:04:05] [INFO    ] [backtest_BNB_20260507_140335]     … completed 5/30 trials
+[2026-05-07 14:04:05] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:04:05] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 1.5104  | holdings=6614.317116  fee=$10.0000
+[2026-05-07 14:04:10] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $2,358,535.94
+[2026-05-07 14:04:10] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:04:10] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:04:10] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:04:10] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 1.5104  | holdings=6614.317116  fee=$10.0000
+[2026-05-07 14:04:15] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $2,358,535.94
+[2026-05-07 14:04:15] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:04:15] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:04:15] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:04:15] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 1.5104  | holdings=6614.317116  fee=$10.0000
+[2026-05-07 14:04:19] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $2,358,535.94
+[2026-05-07 14:04:19] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:04:19] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:04:19] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:04:19] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 1.5104  | holdings=6614.317116  fee=$10.0000
+[2026-05-07 14:04:24] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $2,358,535.94
+[2026-05-07 14:04:24] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:04:24] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:04:24] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:04:24] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 1.5104  | holdings=6614.317116  fee=$10.0000
+[2026-05-07 14:04:29] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $2,358,535.94
+[2026-05-07 14:04:29] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:04:29] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:04:29] [INFO    ] [backtest_BNB_20260507_140335]     … completed 10/30 trials
+[2026-05-07 14:04:29] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:04:29] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 1.5104  | holdings=6614.317116  fee=$10.0000
+[2026-05-07 14:04:34] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $2,358,535.94
+[2026-05-07 14:04:34] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:04:34] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:04:34] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:04:34] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 1.5104  | holdings=6614.317116  fee=$10.0000
+[2026-05-07 14:04:39] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $2,358,535.94
+[2026-05-07 14:04:39] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:04:39] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:04:39] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:04:39] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 1.5104  | holdings=6614.317116  fee=$10.0000
+[2026-05-07 14:04:44] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $2,358,535.94
+[2026-05-07 14:04:44] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:04:44] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:04:44] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:04:44] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 1.5104  | holdings=6614.317116  fee=$10.0000
+[2026-05-07 14:04:48] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $2,358,535.94
+[2026-05-07 14:04:48] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:04:48] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:04:48] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:04:48] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 1.5104  | holdings=6614.317116  fee=$10.0000
+[2026-05-07 14:04:53] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $2,358,535.94
+[2026-05-07 14:04:53] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:04:53] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:04:53] [INFO    ] [backtest_BNB_20260507_140335]     … completed 15/30 trials
+[2026-05-07 14:04:53] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:04:53] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 1.5104  | holdings=6614.317116  fee=$10.0000
+[2026-05-07 14:04:58] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $2,358,535.94
+[2026-05-07 14:04:58] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:04:58] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:04:58] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:04:58] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 1.5104  | holdings=6614.317116  fee=$10.0000
+[2026-05-07 14:05:03] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $2,358,535.94
+[2026-05-07 14:05:03] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:05:03] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:05:03] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:05:03] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 1.5104  | holdings=6614.317116  fee=$10.0000
+[2026-05-07 14:05:08] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $2,358,535.94
+[2026-05-07 14:05:08] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:05:08] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:05:08] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:05:08] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 1.5104  | holdings=6614.317116  fee=$10.0000
+[2026-05-07 14:05:13] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $2,358,535.94
+[2026-05-07 14:05:13] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:05:13] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:05:13] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:05:13] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 1.5104  | holdings=6614.317116  fee=$10.0000
+[2026-05-07 14:05:18] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $2,358,535.94
+[2026-05-07 14:05:18] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:05:18] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:05:18] [INFO    ] [backtest_BNB_20260507_140335]     … completed 20/30 trials
+[2026-05-07 14:05:18] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:05:18] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 1.5104  | holdings=6614.317116  fee=$10.0000
+[2026-05-07 14:05:22] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $2,358,535.94
+[2026-05-07 14:05:22] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:05:22] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:05:22] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:05:22] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 1.5104  | holdings=6614.317116  fee=$10.0000
+[2026-05-07 14:05:27] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $2,358,535.94
+[2026-05-07 14:05:27] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:05:27] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:05:27] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:05:27] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 1.5104  | holdings=6614.317116  fee=$10.0000
+[2026-05-07 14:05:32] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $2,358,535.94
+[2026-05-07 14:05:32] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:05:32] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:05:32] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:05:32] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 1.5104  | holdings=6614.317116  fee=$10.0000
+[2026-05-07 14:05:37] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $2,358,535.94
+[2026-05-07 14:05:37] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:05:37] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:05:37] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:05:37] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 1.5104  | holdings=6614.317116  fee=$10.0000
+[2026-05-07 14:05:42] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $2,358,535.94
+[2026-05-07 14:05:42] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:05:42] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:05:42] [INFO    ] [backtest_BNB_20260507_140335]     … completed 25/30 trials
+[2026-05-07 14:05:42] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:05:42] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 1.5104  | holdings=6614.317116  fee=$10.0000
+[2026-05-07 14:05:47] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $2,358,535.94
+[2026-05-07 14:05:47] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:05:47] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:05:47] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:05:47] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 1.5104  | holdings=6614.317116  fee=$10.0000
+[2026-05-07 14:05:51] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $2,358,535.94
+[2026-05-07 14:05:51] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:05:51] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:05:51] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:05:51] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 1.5104  | holdings=6614.317116  fee=$10.0000
+[2026-05-07 14:05:56] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $2,358,535.94
+[2026-05-07 14:05:56] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:05:56] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:05:56] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:05:56] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 1.5104  | holdings=6614.317116  fee=$10.0000
+[2026-05-07 14:06:01] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $2,358,535.94
+[2026-05-07 14:06:01] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:01] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:01] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:06:01] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 1.5104  | holdings=6614.317116  fee=$10.0000
+[2026-05-07 14:06:06] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $2,358,535.94
+[2026-05-07 14:06:06] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:06] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:06] [INFO    ] [backtest_BNB_20260507_140335]     … completed 30/30 trials
+[2026-05-07 14:06:06] [INFO    ] [backtest_BNB_20260507_140335]   [Robustness] Rolling-Window Analysis (window=30 days) …
+[2026-05-07 14:06:06] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 20 → 50  (30 steps)
+[2026-05-07 14:06:06] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 2.7799  | holdings=3593.589813  fee=$10.0000
+[2026-05-07 14:06:06] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $53,606.30
+[2026-05-07 14:06:06] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:06] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:06] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 35 → 65  (30 steps)
+[2026-05-07 14:06:06] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 4.3361  | holdings=2303.887089  fee=$10.0000
+[2026-05-07 14:06:06] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $37,300.62
+[2026-05-07 14:06:06] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:06] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:06] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 50 → 80  (30 steps)
+[2026-05-07 14:06:06] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 22.7598  | holdings=438.931801  fee=$10.0000
+[2026-05-07 14:06:06] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $3,712.77
+[2026-05-07 14:06:06] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:06] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:06] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 65 → 95  (30 steps)
+[2026-05-07 14:06:06] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 14.0683  | holdings=710.107120  fee=$10.0000
+[2026-05-07 14:06:06] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $7,864.93
+[2026-05-07 14:06:06] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:06] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:06] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 80 → 110  (30 steps)
+[2026-05-07 14:06:06] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 6.7050  | holdings=1489.926220  fee=$10.0000
+[2026-05-07 14:06:06] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $13,982.03
+[2026-05-07 14:06:06] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:06] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:06] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 95 → 125  (30 steps)
+[2026-05-07 14:06:06] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 9.9045  | holdings=1008.631421  fee=$10.0000
+[2026-05-07 14:06:06] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $10,068.16
+[2026-05-07 14:06:06] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:06] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:06] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 110 → 140  (30 steps)
+[2026-05-07 14:06:06] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 9.0349  | holdings=1105.714741  fee=$10.0000
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $13,770.13
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 125 → 155  (30 steps)
+[2026-05-07 14:06:07] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 10.0663  | holdings=992.420254  fee=$10.0000
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $12,479.88
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 140 → 170  (30 steps)
+[2026-05-07 14:06:07] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 12.2584  | holdings=814.951380  fee=$10.0000
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $11,709.79
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 155 → 185  (30 steps)
+[2026-05-07 14:06:07] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 13.3784  | holdings=746.726066  fee=$10.0000
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $10,542.13
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 170 → 200  (30 steps)
+[2026-05-07 14:06:07] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 13.9426  | holdings=716.509116  fee=$10.0000
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $10,218.21
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 185 → 215  (30 steps)
+[2026-05-07 14:06:07] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 14.7223  | holdings=678.562453  fee=$10.0000
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $11,331.72
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 200 → 230  (30 steps)
+[2026-05-07 14:06:07] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 15.5993  | holdings=640.413352  fee=$10.0000
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $8,969.31
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 215 → 245  (30 steps)
+[2026-05-07 14:06:07] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 16.0619  | holdings=621.968797  fee=$10.0000
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $8,034.59
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 230 → 260  (30 steps)
+[2026-05-07 14:06:07] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 13.8505  | holdings=721.273600  fee=$10.0000
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $10,194.91
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 245 → 275  (30 steps)
+[2026-05-07 14:06:07] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 12.0709  | holdings=827.610203  fee=$10.0000
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $8,199.61
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 260 → 290  (30 steps)
+[2026-05-07 14:06:07] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 13.8424  | holdings=721.695660  fee=$10.0000
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $8,154.73
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 275 → 305  (30 steps)
+[2026-05-07 14:06:07] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 10.1562  | holdings=983.635612  fee=$10.0000
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $9,251.35
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 290 → 320  (30 steps)
+[2026-05-07 14:06:07] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 11.2611  | holdings=887.124704  fee=$10.0000
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $9,187.77
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 305 → 335  (30 steps)
+[2026-05-07 14:06:07] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 9.5441  | holdings=1046.724350  fee=$10.0000
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $10,367.25
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:07] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 320 → 350  (30 steps)
+[2026-05-07 14:06:07] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 10.2712  | holdings=972.622478  fee=$10.0000
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $9,287.79
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 335 → 365  (30 steps)
+[2026-05-07 14:06:08] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 9.7166  | holdings=1028.139531  fee=$10.0000
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $8,106.35
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 350 → 380  (30 steps)
+[2026-05-07 14:06:08] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 9.5731  | holdings=1043.551292  fee=$10.0000
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $5,519.05
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 365 → 395  (30 steps)
+[2026-05-07 14:06:08] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 7.7182  | holdings=1294.343241  fee=$10.0000
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $6,012.56
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 380 → 410  (30 steps)
+[2026-05-07 14:06:08] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 5.2504  | holdings=1902.706014  fee=$10.0000
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $11,729.67
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 395 → 425  (30 steps)
+[2026-05-07 14:06:08] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 5.1100  | holdings=1954.983711  fee=$10.0000
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $11,571.64
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 410 → 440  (30 steps)
+[2026-05-07 14:06:08] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 6.0753  | holdings=1644.370549  fee=$10.0000
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $10,153.21
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 425 → 455  (30 steps)
+[2026-05-07 14:06:08] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 6.1860  | holdings=1614.933300  fee=$10.0000
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $14,182.42
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 440 → 470  (30 steps)
+[2026-05-07 14:06:08] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 6.2684  | holdings=1593.698971  fee=$10.0000
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $18,157.36
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 455 → 485  (30 steps)
+[2026-05-07 14:06:08] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 9.2738  | holdings=1077.224604  fee=$10.0000
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $17,363.80
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 470 → 500  (30 steps)
+[2026-05-07 14:06:08] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 11.8697  | holdings=841.635675  fee=$10.0000
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $14,645.87
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 485 → 515  (30 steps)
+[2026-05-07 14:06:08] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 15.7611  | holdings=633.837159  fee=$10.0000
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $12,297.98
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 500 → 530  (30 steps)
+[2026-05-07 14:06:08] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 17.9505  | holdings=556.530397  fee=$10.0000
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $12,314.81
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:08] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 515 → 545  (30 steps)
+[2026-05-07 14:06:08] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 19.8275  | holdings=503.846787  fee=$10.0000
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $13,550.93
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 530 → 560  (30 steps)
+[2026-05-07 14:06:09] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 21.9536  | holdings=455.050217  fee=$10.0000
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $14,694.06
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 545 → 575  (30 steps)
+[2026-05-07 14:06:09] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 26.3258  | holdings=379.475561  fee=$10.0000
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $12,551.68
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 560 → 590  (30 steps)
+[2026-05-07 14:06:09] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 32.7482  | holdings=305.055260  fee=$10.0000
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $10,786.79
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 575 → 605  (30 steps)
+[2026-05-07 14:06:09] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 32.8259  | holdings=304.333202  fee=$10.0000
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $8,802.62
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 590 → 620  (30 steps)
+[2026-05-07 14:06:09] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 32.4425  | holdings=307.929584  fee=$10.0000
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $8,376.69
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 605 → 635  (30 steps)
+[2026-05-07 14:06:09] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 28.3934  | holdings=351.841735  fee=$10.0000
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $10,367.47
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 620 → 650  (30 steps)
+[2026-05-07 14:06:09] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 26.9423  | holdings=370.792328  fee=$10.0000
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $8,788.84
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 635 → 665  (30 steps)
+[2026-05-07 14:06:09] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 27.1056  | holdings=368.558785  fee=$10.0000
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $7,711.09
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 650 → 680  (30 steps)
+[2026-05-07 14:06:09] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 21.8896  | holdings=456.380987  fee=$10.0000
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $7,206.38
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 665 → 695  (30 steps)
+[2026-05-07 14:06:09] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 20.8875  | holdings=478.277260  fee=$10.0000
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $8,263.63
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 680 → 710  (30 steps)
+[2026-05-07 14:06:09] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 15.8514  | holdings=630.227489  fee=$10.0000
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $12,192.16
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 695 → 725  (30 steps)
+[2026-05-07 14:06:09] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 18.3080  | holdings=545.662353  fee=$10.0000
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $10,985.90
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:09] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 710 → 740  (30 steps)
+[2026-05-07 14:06:09] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 19.7583  | holdings=505.609789  fee=$10.0000
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $7,850.73
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 725 → 755  (30 steps)
+[2026-05-07 14:06:10] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 20.8574  | holdings=478.965618  fee=$10.0000
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $7,100.45
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 740 → 770  (30 steps)
+[2026-05-07 14:06:10] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 16.0983  | holdings=620.562882  fee=$10.0000
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $8,196.79
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 755 → 785  (30 steps)
+[2026-05-07 14:06:10] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 14.8182  | holdings=674.172453  fee=$10.0000
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $10,130.00
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 770 → 800  (30 steps)
+[2026-05-07 14:06:10] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 13.3627  | holdings=747.602285  fee=$10.0000
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $12,691.38
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 785 → 815  (30 steps)
+[2026-05-07 14:06:10] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 14.9463  | holdings=668.391594  fee=$10.0000
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $16,247.64
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 800 → 830  (30 steps)
+[2026-05-07 14:06:10] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 17.4386  | holdings=572.866004  fee=$10.0000
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $12,628.33
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 815 → 845  (30 steps)
+[2026-05-07 14:06:10] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 25.2183  | holdings=396.140662  fee=$10.0000
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $6,685.13
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 830 → 860  (30 steps)
+[2026-05-07 14:06:10] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 20.3425  | holdings=491.090807  fee=$10.0000
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $6,052.35
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 845 → 875  (30 steps)
+[2026-05-07 14:06:10] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 16.5248  | holdings=604.544651  fee=$10.0000
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $9,106.02
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 860 → 890  (30 steps)
+[2026-05-07 14:06:10] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 13.2176  | holdings=755.809806  fee=$10.0000
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $12,105.37
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 875 → 905  (30 steps)
+[2026-05-07 14:06:10] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 13.7377  | holdings=727.194694  fee=$10.0000
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $12,315.74
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 890 → 920  (30 steps)
+[2026-05-07 14:06:10] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 16.3054  | holdings=612.679785  fee=$10.0000
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $9,854.00
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:10] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 905 → 935  (30 steps)
+[2026-05-07 14:06:10] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 15.2957  | holdings=653.126058  fee=$10.0000
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $11,359.84
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 920 → 950  (30 steps)
+[2026-05-07 14:06:11] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 16.4009  | holdings=609.112617  fee=$10.0000
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $10,003.19
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 935 → 965  (30 steps)
+[2026-05-07 14:06:11] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 17.4354  | holdings=572.972985  fee=$10.0000
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $9,870.98
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 950 → 980  (30 steps)
+[2026-05-07 14:06:11] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 16.0268  | holdings=623.332554  fee=$10.0000
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $11,639.67
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 965 → 995  (30 steps)
+[2026-05-07 14:06:11] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 16.8849  | holdings=591.653983  fee=$10.0000
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $13,200.72
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 980 → 1010  (30 steps)
+[2026-05-07 14:06:11] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 19.1529  | holdings=521.592003  fee=$10.0000
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $11,600.11
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 995 → 1025  (30 steps)
+[2026-05-07 14:06:11] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 22.8781  | holdings=436.661773  fee=$10.0000
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $10,126.48
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1010 → 1040  (30 steps)
+[2026-05-07 14:06:11] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 21.8708  | holdings=456.772538  fee=$10.0000
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $10,628.13
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1025 → 1055  (30 steps)
+[2026-05-07 14:06:11] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 22.3933  | holdings=446.115440  fee=$10.0000
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $12,363.88
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1040 → 1070  (30 steps)
+[2026-05-07 14:06:11] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 24.1007  | holdings=414.510094  fee=$10.0000
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $12,340.94
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1055 → 1085  (30 steps)
+[2026-05-07 14:06:11] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 27.7048  | holdings=360.586866  fee=$10.0000
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $9,979.55
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1070 → 1100  (30 steps)
+[2026-05-07 14:06:11] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 30.6582  | holdings=325.850918  fee=$10.0000
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $9,414.48
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1085 → 1115  (30 steps)
+[2026-05-07 14:06:11] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 29.0180  | holdings=344.269074  fee=$10.0000
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $10,234.94
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:11] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1100 → 1130  (30 steps)
+[2026-05-07 14:06:11] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 30.3913  | holdings=328.712591  fee=$10.0000
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $11,228.92
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1115 → 1145  (30 steps)
+[2026-05-07 14:06:12] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 29.5408  | holdings=338.176307  fee=$10.0000
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $13,840.32
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1130 → 1160  (30 steps)
+[2026-05-07 14:06:12] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 32.2695  | holdings=309.579995  fee=$10.0000
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $13,245.55
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1145 → 1175  (30 steps)
+[2026-05-07 14:06:12] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 41.7346  | holdings=239.369732  fee=$10.0000
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $12,505.31
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1160 → 1190  (30 steps)
+[2026-05-07 14:06:12] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 42.6069  | holdings=234.469070  fee=$10.0000
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $45,940.14
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1175 → 1205  (30 steps)
+[2026-05-07 14:06:12] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 55.9251  | holdings=178.631697  fee=$10.0000
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $40,437.31
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1190 → 1220  (30 steps)
+[2026-05-07 14:06:12] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 332.6160  | holdings=30.034632  fee=$10.0000
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $7,951.42
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1205 → 1235  (30 steps)
+[2026-05-07 14:06:12] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 226.6669  | holdings=44.073493  fee=$10.0000
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $15,497.32
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1220 → 1250  (30 steps)
+[2026-05-07 14:06:12] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 264.8862  | holdings=37.714313  fee=$10.0000
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $19,049.23
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1235 → 1265  (30 steps)
+[2026-05-07 14:06:12] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 367.7725  | holdings=27.163532  fee=$10.0000
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $16,602.36
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1250 → 1280  (30 steps)
+[2026-05-07 14:06:12] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 587.0291  | holdings=17.017895  fee=$10.0000
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $5,769.50
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1265 → 1295  (30 steps)
+[2026-05-07 14:06:12] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 651.6627  | holdings=15.330016  fee=$10.0000
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $6,558.30
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1280 → 1310  (30 steps)
+[2026-05-07 14:06:12] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 393.6128  | holdings=25.380275  fee=$10.0000
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $8,548.32
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1295 → 1325  (30 steps)
+[2026-05-07 14:06:12] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 391.3953  | holdings=25.524066  fee=$10.0000
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $7,612.22
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:12] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1310 → 1340  (30 steps)
+[2026-05-07 14:06:12] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 335.7128  | holdings=29.757576  fee=$10.0000
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $9,001.09
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1325 → 1355  (30 steps)
+[2026-05-07 14:06:13] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 307.7321  | holdings=32.463303  fee=$10.0000
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $10,748.70
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1340 → 1370  (30 steps)
+[2026-05-07 14:06:13] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 280.0186  | holdings=35.676199  fee=$10.0000
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $14,338.58
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1355 → 1385  (30 steps)
+[2026-05-07 14:06:13] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 322.7477  | holdings=30.952966  fee=$10.0000
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $15,169.08
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1370 → 1400  (30 steps)
+[2026-05-07 14:06:13] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 398.2515  | holdings=25.084653  fee=$10.0000
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $10,652.18
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1385 → 1415  (30 steps)
+[2026-05-07 14:06:13] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 483.9211  | holdings=20.643863  fee=$10.0000
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $8,704.34
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1400 → 1430  (30 steps)
+[2026-05-07 14:06:13] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 406.6328  | holdings=24.567619  fee=$10.0000
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $11,439.73
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1415 → 1445  (30 steps)
+[2026-05-07 14:06:13] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 428.0983  | holdings=23.335760  fee=$10.0000
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $12,236.44
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1430 → 1460  (30 steps)
+[2026-05-07 14:06:13] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 470.6255  | holdings=21.227067  fee=$10.0000
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $13,437.77
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1445 → 1475  (30 steps)
+[2026-05-07 14:06:13] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 551.2559  | holdings=18.122254  fee=$10.0000
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $11,284.18
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1460 → 1490  (30 steps)
+[2026-05-07 14:06:13] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 589.8229  | holdings=16.937288  fee=$10.0000
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $9,163.53
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1475 → 1505  (30 steps)
+[2026-05-07 14:06:13] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 627.9716  | holdings=15.908364  fee=$10.0000
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $8,255.00
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1490 → 1520  (30 steps)
+[2026-05-07 14:06:13] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 526.2465  | holdings=18.983498  fee=$10.0000
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $9,299.40
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:13] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1505 → 1535  (30 steps)
+[2026-05-07 14:06:13] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 511.7083  | holdings=19.522841  fee=$10.0000
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $7,596.98
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1520 → 1550  (30 steps)
+[2026-05-07 14:06:14] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 494.9881  | holdings=20.182305  fee=$10.0000
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $8,050.45
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1535 → 1565  (30 steps)
+[2026-05-07 14:06:14] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 377.6129  | holdings=26.455663  fee=$10.0000
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $10,466.19
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1550 → 1580  (30 steps)
+[2026-05-07 14:06:14] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 403.6608  | holdings=24.748502  fee=$10.0000
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $9,197.26
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1565 → 1595  (30 steps)
+[2026-05-07 14:06:14] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 408.4823  | holdings=24.456384  fee=$10.0000
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $10,826.47
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1580 → 1610  (30 steps)
+[2026-05-07 14:06:14] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 385.5282  | holdings=25.912499  fee=$10.0000
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $10,744.97
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1595 → 1625  (30 steps)
+[2026-05-07 14:06:14] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 428.9161  | holdings=23.291268  fee=$10.0000
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $9,154.92
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1610 → 1640  (30 steps)
+[2026-05-07 14:06:14] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 417.2937  | holdings=23.939971  fee=$10.0000
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $7,119.45
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1625 → 1655  (30 steps)
+[2026-05-07 14:06:14] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 377.7678  | holdings=26.444815  fee=$10.0000
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $8,091.45
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1640 → 1670  (30 steps)
+[2026-05-07 14:06:14] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 312.0077  | holdings=32.018438  fee=$10.0000
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $7,124.29
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1655 → 1685  (30 steps)
+[2026-05-07 14:06:14] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 321.7529  | holdings=31.048671  fee=$10.0000
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $7,045.79
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1670 → 1700  (30 steps)
+[2026-05-07 14:06:14] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 223.2213  | holdings=44.753803  fee=$10.0000
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $10,316.86
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1685 → 1715  (30 steps)
+[2026-05-07 14:06:14] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 219.2845  | holdings=45.557262  fee=$10.0000
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $12,632.75
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:14] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1700 → 1730  (30 steps)
+[2026-05-07 14:06:14] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 238.1645  | holdings=41.945803  fee=$10.0000
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $13,737.87
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1715 → 1745  (30 steps)
+[2026-05-07 14:06:15] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 293.9533  | holdings=33.984986  fee=$10.0000
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $9,441.08
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1730 → 1760  (30 steps)
+[2026-05-07 14:06:15] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 323.8701  | holdings=30.845696  fee=$10.0000
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $9,104.47
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1745 → 1775  (30 steps)
+[2026-05-07 14:06:15] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 276.2509  | holdings=36.162780  fee=$10.0000
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $9,978.32
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1760 → 1790  (30 steps)
+[2026-05-07 14:06:15] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 293.6587  | holdings=34.019082  fee=$10.0000
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $9,231.81
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1775 → 1805  (30 steps)
+[2026-05-07 14:06:15] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 272.4015  | holdings=36.673800  fee=$10.0000
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $10,649.23
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1790 → 1820  (30 steps)
+[2026-05-07 14:06:15] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 270.9710  | holdings=36.867413  fee=$10.0000
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $11,210.64
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1805 → 1835  (30 steps)
+[2026-05-07 14:06:15] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 286.8441  | holdings=34.827279  fee=$10.0000
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $10,468.30
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1820 → 1850  (30 steps)
+[2026-05-07 14:06:15] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 289.8206  | holdings=34.469605  fee=$10.0000
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $9,931.56
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1835 → 1865  (30 steps)
+[2026-05-07 14:06:15] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 311.3885  | holdings=32.082114  fee=$10.0000
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $7,800.49
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1850 → 1880  (30 steps)
+[2026-05-07 14:06:15] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 284.3904  | holdings=35.127767  fee=$10.0000
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $9,579.40
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1865 → 1895  (30 steps)
+[2026-05-07 14:06:15] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 244.1983  | holdings=40.909378  fee=$10.0000
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $12,297.86
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1880 → 1910  (30 steps)
+[2026-05-07 14:06:15] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 277.2896  | holdings=36.027310  fee=$10.0000
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $11,820.15
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1895 → 1925  (30 steps)
+[2026-05-07 14:06:15] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 307.3076  | holdings=32.508140  fee=$10.0000
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $10,029.86
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:15] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1910 → 1940  (30 steps)
+[2026-05-07 14:06:15] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 305.9604  | holdings=32.651282  fee=$10.0000
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $9,058.11
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1925 → 1955  (30 steps)
+[2026-05-07 14:06:16] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 302.0537  | holdings=33.073588  fee=$10.0000
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $10,671.96
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1940 → 1970  (30 steps)
+[2026-05-07 14:06:16] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 277.9614  | holdings=35.940239  fee=$10.0000
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $11,244.70
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1955 → 1985  (30 steps)
+[2026-05-07 14:06:16] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 328.8880  | holdings=30.375082  fee=$10.0000
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $10,061.62
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1970 → 2000  (30 steps)
+[2026-05-07 14:06:16] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 318.3791  | holdings=31.377692  fee=$10.0000
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $9,805.96
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 1985 → 2015  (30 steps)
+[2026-05-07 14:06:16] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 338.3256  | holdings=29.527772  fee=$10.0000
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $9,033.51
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 2000 → 2030  (30 steps)
+[2026-05-07 14:06:16] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 314.5775  | holdings=31.756885  fee=$10.0000
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $8,325.02
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 2015 → 2045  (30 steps)
+[2026-05-07 14:06:16] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 304.7336  | holdings=32.782728  fee=$10.0000
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $8,017.51
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 2030 → 2060  (30 steps)
+[2026-05-07 14:06:16] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 260.7161  | holdings=38.317542  fee=$10.0000
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $9,053.95
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 2045 → 2075  (30 steps)
+[2026-05-07 14:06:16] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 236.6597  | holdings=42.212519  fee=$10.0000
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $10,234.68
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 2060 → 2090  (30 steps)
+[2026-05-07 14:06:16] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 234.2284  | holdings=42.650684  fee=$10.0000
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $10,312.83
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 2075 → 2105  (30 steps)
+[2026-05-07 14:06:16] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 238.9462  | holdings=41.808572  fee=$10.0000
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $8,814.68
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 2090 → 2120  (30 steps)
+[2026-05-07 14:06:16] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 245.1499  | holdings=40.750577  fee=$10.0000
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $8,766.86
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:16] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 2105 → 2135  (30 steps)
+[2026-05-07 14:06:16] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 216.3993  | holdings=46.164661  fee=$10.0000
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $9,731.23
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 2120 → 2150  (30 steps)
+[2026-05-07 14:06:17] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 216.8872  | holdings=46.060814  fee=$10.0000
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $9,836.54
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 2135 → 2165  (30 steps)
+[2026-05-07 14:06:17] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 211.1509  | holdings=47.312144  fee=$10.0000
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $10,139.26
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 2150 → 2180  (30 steps)
+[2026-05-07 14:06:17] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 212.3645  | holdings=47.041767  fee=$10.0000
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $11,493.36
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 2165 → 2195  (30 steps)
+[2026-05-07 14:06:17] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 217.7474  | holdings=45.878854  fee=$10.0000
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $11,636.49
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 2180 → 2210  (30 steps)
+[2026-05-07 14:06:17] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 254.6348  | holdings=39.232659  fee=$10.0000
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $9,073.00
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 2195 → 2225  (30 steps)
+[2026-05-07 14:06:17] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 226.4864  | holdings=44.108608  fee=$10.0000
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $11,472.97
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 2210 → 2240  (30 steps)
+[2026-05-07 14:06:17] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 229.4244  | holdings=43.543754  fee=$10.0000
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $14,090.76
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 2225 → 2255  (30 steps)
+[2026-05-07 14:06:17] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 271.2466  | holdings=36.829957  fee=$10.0000
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $11,575.67
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 2240 → 2270  (30 steps)
+[2026-05-07 14:06:17] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 317.4503  | holdings=31.469494  fee=$10.0000
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $9,432.56
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   [Robustness] Investment Horizon Sensitivity …
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 20 → 27  (7 steps)
+[2026-05-07 14:06:17] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 2.7799  | holdings=3593.589813  fee=$10.0000
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $9,983.35
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]     Horizon   7d  → CumReturn=-0.17%  MaxDD=-12.27%
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 20 → 34  (14 steps)
+[2026-05-07 14:06:17] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 2.7799  | holdings=3593.589813  fee=$10.0000
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $18,601.18
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]     Horizon  14d  → CumReturn=86.01%  MaxDD=-12.27%
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 20 → 50  (30 steps)
+[2026-05-07 14:06:17] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 2.7799  | holdings=3593.589813  fee=$10.0000
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $53,606.30
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]     Horizon  30d  → CumReturn=436.06%  MaxDD=-25.14%
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 20 → 80  (60 steps)
+[2026-05-07 14:06:17] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 2.7799  | holdings=3593.589813  fee=$10.0000
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $30,396.88
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]     Horizon  60d  → CumReturn=203.97%  MaxDD=-62.84%
+[2026-05-07 14:06:17] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 20 → 110  (90 steps)
+[2026-05-07 14:06:17] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 2.7799  | holdings=3593.589813  fee=$10.0000
+[2026-05-07 14:06:18] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $33,723.61
+[2026-05-07 14:06:18] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:18] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:18] [INFO    ] [backtest_BNB_20260507_140335]     Horizon  90d  → CumReturn=237.24%  MaxDD=-70.54%
+[2026-05-07 14:06:18] [INFO    ] [backtest_BNB_20260507_140335]   Backtest range: idx 20 → 200  (180 steps)
+[2026-05-07 14:06:18] [DEBUG   ] [backtest_BNB_20260507_140335]     BUY  @ 2.7799  | holdings=3593.589813  fee=$10.0000
+[2026-05-07 14:06:18] [INFO    ] [backtest_BNB_20260507_140335]   Final portfolio value : $51,248.54
+[2026-05-07 14:06:18] [INFO    ] [backtest_BNB_20260507_140335]   Total trades executed : 0
+[2026-05-07 14:06:18] [INFO    ] [backtest_BNB_20260507_140335]   Trades won            : 0
+[2026-05-07 14:06:18] [INFO    ] [backtest_BNB_20260507_140335]     Horizon 180d  → CumReturn=412.49%  MaxDD=-70.54%
+[2026-05-07 14:06:18] [INFO    ] [backtest_BNB_20260507_140335]   Saved JSON metrics  → ../system-evaluation-matrics/results/metrics_json/BNB_metrics_20260507_140618.json
+[2026-05-07 14:06:18] [INFO    ] [backtest_BNB_20260507_140335]   Saved CSV  metrics  → ../system-evaluation-matrics/results/metrics_csv/BNB_metrics_20260507_140618.csv
+[2026-05-07 14:06:18] [INFO    ] [backtest_BNB_20260507_140335]   Saved trade log     → ../system-evaluation-matrics/results/metrics_csv/BNB_trade_log_20260507_140618.csv
+[2026-05-07 14:06:18] [INFO    ] [backtest_BNB_20260507_140335]   Saved equity curve  → ../system-evaluation-matrics/results/metrics_csv/BNB_equity_curve_20260507_140618.csv
+[2026-05-07 14:06:18] [INFO    ] [backtest_BNB_20260507_140335]   Saved horizon sens. → ../system-evaluation-matrics/results/robustness/BNB_horizon_sensitivity_20260507_140618.csv
+[2026-05-07 14:06:18] [INFO    ] [backtest_BNB_20260507_140335]   Saved benchmarks    → ../system-evaluation-matrics/results/benchmarks/BNB_benchmarks_20260507_140618.csv
+[2026-05-07 14:06:18] [INFO    ] [backtest_BNB_20260507_140335] ======================================================================
+[2026-05-07 14:06:18] [INFO    ] [backtest_BNB_20260507_140335]   Evaluation complete for BNB
+[2026-05-07 14:06:18] [INFO    ] [backtest_BNB_20260507_140335] ======================================================================

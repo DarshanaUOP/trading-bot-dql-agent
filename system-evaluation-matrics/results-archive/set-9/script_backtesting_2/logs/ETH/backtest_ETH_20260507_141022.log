@@ -1,0 +1,977 @@
+[2026-05-07 14:10:22] [INFO    ] [backtest_ETH_20260507_141022] ======================================================================
+[2026-05-07 14:10:22] [INFO    ] [backtest_ETH_20260507_141022]   Backtest session started  |  Asset: ETH
+[2026-05-07 14:10:22] [INFO    ] [backtest_ETH_20260507_141022] ======================================================================
+[2026-05-07 14:10:22] [INFO    ] [backtest_ETH_20260507_141022]   Log file   : ../system-evaluation-matrics/logs/ETH/backtest_ETH_20260507_141022.log
+[2026-05-07 14:10:22] [INFO    ] [backtest_ETH_20260507_141022]   Model      : ../dqn-network/models/model_best.h5
+[2026-05-07 14:10:22] [INFO    ] [backtest_ETH_20260507_141022]   Capital    : $10,000.00
+[2026-05-07 14:10:22] [INFO    ] [backtest_ETH_20260507_141022]   Fee rate   : 0.10%
+[2026-05-07 14:10:22] [INFO    ] [backtest_ETH_20260507_141022] ======================================================================
+[2026-05-07 14:10:22] [INFO    ] [backtest_ETH_20260507_141022] Starting evaluation for asset: ETH
+[2026-05-07 14:10:22] [INFO    ] [backtest_ETH_20260507_141022] Loading data from: ../dataset/calculated-data/set2/ETH-USD-calculated.csv
+[2026-05-07 14:10:22] [INFO    ] [backtest_ETH_20260507_141022] Loaded 2,284 rows, 13 columns
+[2026-05-07 14:10:22] [INFO    ] [backtest_ETH_20260507_141022] After cleaning: 2,284 rows  |  date range: 2017-11-17 00:00:00 → 2024-02-17 00:00:00
+[2026-05-07 14:10:22] [INFO    ] [backtest_ETH_20260507_141022] Loaded DQN model      : ../dqn-network/models/model_best.h5
+[2026-05-07 14:10:22] [INFO    ] [backtest_ETH_20260507_141022] Model raw input shape : (None, 5)
+[2026-05-07 14:10:22] [INFO    ] [backtest_ETH_20260507_141022] Detected input shape  : (5,)  →  flat size = 5
+[2026-05-07 14:10:22] [INFO    ] [backtest_ETH_20260507_141022] Running core backtest …
+[2026-05-07 14:10:22] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:10:22] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 332.3940  | holdings=30.054693  fee=$10.0000
+[2026-05-07 14:10:27] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $83,573.88
+[2026-05-07 14:10:27] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:10:27] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:10:27] [INFO    ] [backtest_ETH_20260507_141022]   [Profitability]  CumReturn=735.74%  ROI=735.74%  HitRatio=0.00%
+[2026-05-07 14:10:27] [INFO    ] [backtest_ETH_20260507_141022]   [Risk-Adjusted]  Sharpe=0.6663  Sortino=1.2298  Calmar=0.7209
+[2026-05-07 14:10:27] [INFO    ] [backtest_ETH_20260507_141022]   [Risk Metrics]  MaxDD=-93.96%  VaR95=-7.0700%  CVaR95=-10.9232%
+[2026-05-07 14:10:27] [INFO    ] [backtest_ETH_20260507_141022]   [Error Metrics]  MAE=59.028351  MSE=7043.170343  RMSE=83.923598
+[2026-05-07 14:10:27] [INFO    ] [backtest_ETH_20260507_141022]   [Statistical Tests]  T-test p=0.0371  Wilcoxon p=0.0263  Shapiro p=0.0000
+[2026-05-07 14:10:27] [INFO    ] [backtest_ETH_20260507_141022]   [Benchmarks]  BuyHold=538.84%  MACross=707.95%  DQN=735.74%
+[2026-05-07 14:10:27] [INFO    ] [backtest_ETH_20260507_141022] Running robustness / sensitivity analysis …
+[2026-05-07 14:10:27] [INFO    ] [backtest_ETH_20260507_141022]   [Robustness] Multiple Randomised Trials …
+[2026-05-07 14:10:27] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:10:27] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 332.3940  | holdings=30.054693  fee=$10.0000
+[2026-05-07 14:10:32] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $83,573.88
+[2026-05-07 14:10:32] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:10:32] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:10:32] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:10:32] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 332.3940  | holdings=30.054693  fee=$10.0000
+[2026-05-07 14:10:37] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $83,573.88
+[2026-05-07 14:10:37] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:10:37] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:10:37] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:10:37] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 332.3940  | holdings=30.054693  fee=$10.0000
+[2026-05-07 14:10:42] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $83,573.88
+[2026-05-07 14:10:42] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:10:42] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:10:42] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:10:42] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 332.3940  | holdings=30.054693  fee=$10.0000
+[2026-05-07 14:10:47] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $83,573.88
+[2026-05-07 14:10:47] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:10:47] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:10:47] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:10:47] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 332.3940  | holdings=30.054693  fee=$10.0000
+[2026-05-07 14:10:51] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $83,573.88
+[2026-05-07 14:10:51] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:10:51] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:10:51] [INFO    ] [backtest_ETH_20260507_141022]     … completed 5/30 trials
+[2026-05-07 14:10:51] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:10:51] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 332.3940  | holdings=30.054693  fee=$10.0000
+[2026-05-07 14:10:56] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $83,573.88
+[2026-05-07 14:10:56] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:10:56] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:10:56] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:10:56] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 332.3940  | holdings=30.054693  fee=$10.0000
+[2026-05-07 14:11:01] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $83,573.88
+[2026-05-07 14:11:01] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:11:01] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:11:01] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:11:01] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 332.3940  | holdings=30.054693  fee=$10.0000
+[2026-05-07 14:11:06] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $83,573.88
+[2026-05-07 14:11:06] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:11:06] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:11:06] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:11:06] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 332.3940  | holdings=30.054693  fee=$10.0000
+[2026-05-07 14:11:11] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $83,573.88
+[2026-05-07 14:11:11] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:11:11] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:11:11] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:11:11] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 332.3940  | holdings=30.054693  fee=$10.0000
+[2026-05-07 14:11:16] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $83,573.88
+[2026-05-07 14:11:16] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:11:16] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:11:16] [INFO    ] [backtest_ETH_20260507_141022]     … completed 10/30 trials
+[2026-05-07 14:11:16] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:11:16] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 332.3940  | holdings=30.054693  fee=$10.0000
+[2026-05-07 14:11:20] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $83,573.88
+[2026-05-07 14:11:20] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:11:20] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:11:20] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:11:20] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 332.3940  | holdings=30.054693  fee=$10.0000
+[2026-05-07 14:11:25] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $83,573.88
+[2026-05-07 14:11:25] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:11:25] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:11:25] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:11:25] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 332.3940  | holdings=30.054693  fee=$10.0000
+[2026-05-07 14:11:30] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $83,573.88
+[2026-05-07 14:11:30] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:11:30] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:11:30] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:11:30] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 332.3940  | holdings=30.054693  fee=$10.0000
+[2026-05-07 14:11:35] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $83,573.88
+[2026-05-07 14:11:35] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:11:35] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:11:35] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:11:35] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 332.3940  | holdings=30.054693  fee=$10.0000
+[2026-05-07 14:11:40] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $83,573.88
+[2026-05-07 14:11:40] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:11:40] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:11:40] [INFO    ] [backtest_ETH_20260507_141022]     … completed 15/30 trials
+[2026-05-07 14:11:40] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:11:40] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 332.3940  | holdings=30.054693  fee=$10.0000
+[2026-05-07 14:11:44] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $83,573.88
+[2026-05-07 14:11:44] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:11:44] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:11:44] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:11:44] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 332.3940  | holdings=30.054693  fee=$10.0000
+[2026-05-07 14:11:49] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $83,573.88
+[2026-05-07 14:11:49] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:11:49] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:11:49] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:11:49] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 332.3940  | holdings=30.054693  fee=$10.0000
+[2026-05-07 14:11:54] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $83,573.88
+[2026-05-07 14:11:54] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:11:54] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:11:54] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:11:54] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 332.3940  | holdings=30.054693  fee=$10.0000
+[2026-05-07 14:11:59] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $83,573.88
+[2026-05-07 14:11:59] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:11:59] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:11:59] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:11:59] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 332.3940  | holdings=30.054693  fee=$10.0000
+[2026-05-07 14:12:04] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $83,573.88
+[2026-05-07 14:12:04] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:04] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:04] [INFO    ] [backtest_ETH_20260507_141022]     … completed 20/30 trials
+[2026-05-07 14:12:04] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:12:04] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 332.3940  | holdings=30.054693  fee=$10.0000
+[2026-05-07 14:12:08] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $83,573.88
+[2026-05-07 14:12:08] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:08] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:08] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:12:08] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 332.3940  | holdings=30.054693  fee=$10.0000
+[2026-05-07 14:12:13] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $83,573.88
+[2026-05-07 14:12:13] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:13] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:13] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:12:13] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 332.3940  | holdings=30.054693  fee=$10.0000
+[2026-05-07 14:12:18] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $83,573.88
+[2026-05-07 14:12:18] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:18] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:18] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:12:18] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 332.3940  | holdings=30.054693  fee=$10.0000
+[2026-05-07 14:12:23] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $83,573.88
+[2026-05-07 14:12:23] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:23] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:23] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:12:23] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 332.3940  | holdings=30.054693  fee=$10.0000
+[2026-05-07 14:12:28] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $83,573.88
+[2026-05-07 14:12:28] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:28] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:28] [INFO    ] [backtest_ETH_20260507_141022]     … completed 25/30 trials
+[2026-05-07 14:12:28] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:12:28] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 332.3940  | holdings=30.054693  fee=$10.0000
+[2026-05-07 14:12:32] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $83,573.88
+[2026-05-07 14:12:32] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:32] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:32] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:12:32] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 332.3940  | holdings=30.054693  fee=$10.0000
+[2026-05-07 14:12:37] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $83,573.88
+[2026-05-07 14:12:37] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:37] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:37] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:12:37] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 332.3940  | holdings=30.054693  fee=$10.0000
+[2026-05-07 14:12:42] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $83,573.88
+[2026-05-07 14:12:42] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:42] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:42] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:12:42] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 332.3940  | holdings=30.054693  fee=$10.0000
+[2026-05-07 14:12:47] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $83,573.88
+[2026-05-07 14:12:47] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:47] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:47] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 0 → 2284  (2284 steps)
+[2026-05-07 14:12:47] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 332.3940  | holdings=30.054693  fee=$10.0000
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $83,573.88
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]     … completed 30/30 trials
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   [Robustness] Rolling-Window Analysis (window=30 days) …
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 20 → 50  (30 steps)
+[2026-05-07 14:12:52] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 434.4080  | holdings=22.996815  fee=$10.0000
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $22,944.38
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 35 → 65  (30 steps)
+[2026-05-07 14:12:52] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 674.8600  | holdings=14.803071  fee=$10.0000
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $17,099.77
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 50 → 80  (30 steps)
+[2026-05-07 14:12:52] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1041.6801  | holdings=9.590277  fee=$10.0000
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $8,004.83
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 65 → 95  (30 steps)
+[2026-05-07 14:12:52] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1049.5800  | holdings=9.518093  fee=$10.0000
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $8,983.80
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 80 → 110  (30 steps)
+[2026-05-07 14:12:52] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 697.9510  | holdings=14.313326  fee=$10.0000
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $11,693.29
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 95 → 125  (30 steps)
+[2026-05-07 14:12:52] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 895.3710  | holdings=11.157387  fee=$10.0000
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $6,267.46
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 110 → 140  (30 steps)
+[2026-05-07 14:12:52] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 752.8310  | holdings=13.269911  fee=$10.0000
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $5,085.45
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 125 → 155  (30 steps)
+[2026-05-07 14:12:52] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 539.7020  | holdings=18.510214  fee=$10.0000
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $11,397.07
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 140 → 170  (30 steps)
+[2026-05-07 14:12:52] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 370.2850  | holdings=26.979218  fee=$10.0000
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $22,018.28
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 155 → 185  (30 steps)
+[2026-05-07 14:12:52] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 605.3950  | holdings=16.501622  fee=$10.0000
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $11,804.75
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 170 → 200  (30 steps)
+[2026-05-07 14:12:52] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 792.3110  | holdings=12.608686  fee=$10.0000
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $7,476.76
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 185 → 215  (30 steps)
+[2026-05-07 14:12:52] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 699.2220  | holdings=14.287308  fee=$10.0000
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $7,685.96
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:52] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 200 → 230  (30 steps)
+[2026-05-07 14:12:52] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 609.3030  | holdings=16.395784  fee=$10.0000
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $7,662.04
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 215 → 245  (30 steps)
+[2026-05-07 14:12:53] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 536.2680  | holdings=18.628745  fee=$10.0000
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $8,748.41
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 230 → 260  (30 steps)
+[2026-05-07 14:12:53] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 474.4120  | holdings=21.057647  fee=$10.0000
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $8,807.61
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 245 → 275  (30 steps)
+[2026-05-07 14:12:53] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 450.6980  | holdings=22.165619  fee=$10.0000
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $6,556.86
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 260 → 290  (30 steps)
+[2026-05-07 14:12:53] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 407.2520  | holdings=24.530265  fee=$10.0000
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $7,221.00
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 275 → 305  (30 steps)
+[2026-05-07 14:12:53] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 300.8340  | holdings=33.207681  fee=$10.0000
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $6,570.97
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 290 → 320  (30 steps)
+[2026-05-07 14:12:53] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 289.2590  | holdings=34.536522  fee=$10.0000
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $7,846.04
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 305 → 335  (30 steps)
+[2026-05-07 14:12:53] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 209.9750  | holdings=47.577091  fee=$10.0000
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $9,852.41
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 320 → 350  (30 steps)
+[2026-05-07 14:12:53] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 220.4890  | holdings=45.308383  fee=$10.0000
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $9,010.57
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 335 → 365  (30 steps)
+[2026-05-07 14:12:53] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 203.3520  | holdings=49.126636  fee=$10.0000
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $8,605.86
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 350 → 380  (30 steps)
+[2026-05-07 14:12:53] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 200.6350  | holdings=49.791912  fee=$10.0000
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $5,907.09
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 365 → 395  (30 steps)
+[2026-05-07 14:12:53] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 174.0010  | holdings=57.413461  fee=$10.0000
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $4,895.19
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 380 → 410  (30 steps)
+[2026-05-07 14:12:53] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 116.3889  | holdings=85.832927  fee=$10.0000
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $11,447.39
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 395 → 425  (30 steps)
+[2026-05-07 14:12:53] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 95.1338  | holdings=105.009967  fee=$10.0000
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $12,814.65
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 410 → 440  (30 steps)
+[2026-05-07 14:12:53] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 140.8194  | holdings=70.941924  fee=$10.0000
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $7,726.11
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:53] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 425 → 455  (30 steps)
+[2026-05-07 14:12:53] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 123.5471  | holdings=80.859872  fee=$10.0000
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $9,815.60
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 440 → 470  (30 steps)
+[2026-05-07 14:12:54] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 107.0610  | holdings=93.311279  fee=$10.0000
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $12,731.73
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 455 → 485  (30 steps)
+[2026-05-07 14:12:54] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 122.1004  | holdings=81.817922  fee=$10.0000
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $11,650.72
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 470 → 500  (30 steps)
+[2026-05-07 14:12:54] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 134.2070  | holdings=74.437275  fee=$10.0000
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $10,533.92
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 485 → 515  (30 steps)
+[2026-05-07 14:12:54] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 140.0005  | holdings=71.356863  fee=$10.0000
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $11,529.43
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 500 → 530  (30 steps)
+[2026-05-07 14:12:54] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 141.8303  | holdings=70.436278  fee=$10.0000
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $11,422.37
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 515 → 545  (30 steps)
+[2026-05-07 14:12:54] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 167.6234  | holdings=59.597869  fee=$10.0000
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $14,729.80
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 530 → 560  (30 steps)
+[2026-05-07 14:12:54] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 160.8183  | holdings=62.119779  fee=$10.0000
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $15,893.90
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 545 → 575  (30 steps)
+[2026-05-07 14:12:54] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 264.0100  | holdings=37.839474  fee=$10.0000
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $9,992.93
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 560 → 590  (30 steps)
+[2026-05-07 14:12:54] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 268.1136  | holdings=37.260332  fee=$10.0000
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $11,925.50
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 575 → 605  (30 steps)
+[2026-05-07 14:12:54] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 269.0193  | holdings=37.134880  fee=$10.0000
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $8,451.08
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 590 → 620  (30 steps)
+[2026-05-07 14:12:54] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 290.6960  | holdings=34.365800  fee=$10.0000
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $7,260.40
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 605 → 635  (30 steps)
+[2026-05-07 14:12:54] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 229.7760  | holdings=43.477125  fee=$10.0000
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $9,074.07
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 620 → 650  (30 steps)
+[2026-05-07 14:12:54] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 210.5226  | holdings=47.453338  fee=$10.0000
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $8,251.66
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 635 → 665  (30 steps)
+[2026-05-07 14:12:54] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 186.6077  | holdings=53.534756  fee=$10.0000
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $9,690.65
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 650 → 680  (30 steps)
+[2026-05-07 14:12:54] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 169.5167  | holdings=58.932233  fee=$10.0000
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $10,296.11
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:54] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 665 → 695  (30 steps)
+[2026-05-07 14:12:55] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 181.1097  | holdings=55.159931  fee=$10.0000
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $9,974.39
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 680 → 710  (30 steps)
+[2026-05-07 14:12:55] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 174.5729  | holdings=57.225380  fee=$10.0000
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $10,543.33
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 695 → 725  (30 steps)
+[2026-05-07 14:12:55] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 182.0752  | holdings=54.867454  fee=$10.0000
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $10,177.34
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 710 → 740  (30 steps)
+[2026-05-07 14:12:55] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 182.6628  | holdings=54.690935  fee=$10.0000
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $8,147.04
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 725 → 755  (30 steps)
+[2026-05-07 14:12:55] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 186.8434  | holdings=53.467231  fee=$10.0000
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $7,678.32
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 740 → 770  (30 steps)
+[2026-05-07 14:12:55] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 153.0106  | holdings=65.289612  fee=$10.0000
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $8,250.08
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 755 → 785  (30 steps)
+[2026-05-07 14:12:55] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 145.6040  | holdings=68.610751  fee=$10.0000
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $9,877.46
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 770 → 800  (30 steps)
+[2026-05-07 14:12:55] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 127.2146  | holdings=78.528718  fee=$10.0000
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $12,665.42
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 785 → 815  (30 steps)
+[2026-05-07 14:12:55] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 142.9271  | holdings=69.895768  fee=$10.0000
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $15,976.67
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 800 → 830  (30 steps)
+[2026-05-07 14:12:55] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 168.0771  | holdings=59.437007  fee=$10.0000
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $15,763.67
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 815 → 845  (30 steps)
+[2026-05-07 14:12:55] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 223.5227  | holdings=44.693446  fee=$10.0000
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $8,972.98
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 830 → 860  (30 steps)
+[2026-05-07 14:12:55] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 247.8176  | holdings=40.311907  fee=$10.0000
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $5,490.32
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 845 → 875  (30 steps)
+[2026-05-07 14:12:55] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 194.8685  | holdings=51.265333  fee=$10.0000
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $8,756.49
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 860 → 890  (30 steps)
+[2026-05-07 14:12:55] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 138.3616  | holdings=72.202136  fee=$10.0000
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $13,663.31
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:55] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 875 → 905  (30 steps)
+[2026-05-07 14:12:55] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 158.4124  | holdings=63.063227  fee=$10.0000
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $13,344.19
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 890 → 920  (30 steps)
+[2026-05-07 14:12:56] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 195.5153  | holdings=51.095744  fee=$10.0000
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $10,340.26
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 905 → 935  (30 steps)
+[2026-05-07 14:12:56] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 188.5996  | holdings=52.969370  fee=$10.0000
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $13,046.88
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 920 → 950  (30 steps)
+[2026-05-07 14:12:56] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 205.3197  | holdings=48.655817  fee=$10.0000
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $11,878.94
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 935 → 965  (30 steps)
+[2026-05-07 14:12:56] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 244.9115  | holdings=40.790252  fee=$10.0000
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $10,061.73
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 950 → 980  (30 steps)
+[2026-05-07 14:12:56] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 235.7725  | holdings=42.371361  fee=$10.0000
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $11,638.95
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 965 → 995  (30 steps)
+[2026-05-07 14:12:56] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 243.0160  | holdings=41.108411  fee=$10.0000
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $15,601.17
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 980 → 1010  (30 steps)
+[2026-05-07 14:12:56] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 279.2154  | holdings=35.778826  fee=$10.0000
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $14,162.52
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 995 → 1025  (30 steps)
+[2026-05-07 14:12:56] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 393.9874  | holdings=25.356143  fee=$10.0000
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $8,959.90
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1010 → 1040  (30 steps)
+[2026-05-07 14:12:56] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 391.3845  | holdings=25.524772  fee=$10.0000
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $8,724.01
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1025 → 1055  (30 steps)
+[2026-05-07 14:12:56] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 352.6735  | holdings=28.326484  fee=$10.0000
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $9,654.11
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1040 → 1070  (30 steps)
+[2026-05-07 14:12:56] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 344.5032  | holdings=28.998281  fee=$10.0000
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $11,372.84
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1055 → 1085  (30 steps)
+[2026-05-07 14:12:56] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 341.8087  | holdings=29.226878  fee=$10.0000
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $12,101.90
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1070 → 1100  (30 steps)
+[2026-05-07 14:12:56] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 413.7730  | holdings=24.143674  fee=$10.0000
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $12,307.11
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1085 → 1115  (30 steps)
+[2026-05-07 14:12:56] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 454.7193  | holdings=21.969598  fee=$10.0000
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $13,106.96
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1100 → 1130  (30 steps)
+[2026-05-07 14:12:56] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 549.4866  | holdings=18.180606  fee=$10.0000
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $11,604.51
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:56] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1115 → 1145  (30 steps)
+[2026-05-07 14:12:56] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 601.9090  | holdings=16.597193  fee=$10.0000
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $17,264.95
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1130 → 1160  (30 steps)
+[2026-05-07 14:12:57] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 609.8179  | holdings=16.381940  fee=$10.0000
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $22,562.78
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1145 → 1175  (30 steps)
+[2026-05-07 14:12:57] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1100.0061  | holdings=9.081768  fee=$10.0000
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $15,083.99
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1160 → 1190  (30 steps)
+[2026-05-07 14:12:57] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1382.2740  | holdings=7.227221  fee=$10.0000
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $14,002.37
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1175 → 1205  (30 steps)
+[2026-05-07 14:12:57] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1594.7627  | holdings=6.264255  fee=$10.0000
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $9,604.83
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1190 → 1220  (30 steps)
+[2026-05-07 14:12:57] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1960.1648  | holdings=5.096510  fee=$10.0000
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $9,238.11
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1205 → 1235  (30 steps)
+[2026-05-07 14:12:57] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1654.7416  | holdings=6.037196  fee=$10.0000
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $12,636.59
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1220 → 1250  (30 steps)
+[2026-05-07 14:12:57] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1788.2170  | holdings=5.586570  fee=$10.0000
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $12,101.57
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1235 → 1265  (30 steps)
+[2026-05-07 14:12:57] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 2107.8872  | holdings=4.739343  fee=$10.0000
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $15,420.06
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1250 → 1280  (30 steps)
+[2026-05-07 14:12:57] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 2330.2109  | holdings=4.287166  fee=$10.0000
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $10,549.34
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1265 → 1295  (30 steps)
+[2026-05-07 14:12:57] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 3522.7832  | holdings=2.835826  fee=$10.0000
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $8,096.64
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1280 → 1310  (30 steps)
+[2026-05-07 14:12:57] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 2784.2942  | holdings=3.587983  fee=$10.0000
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $8,007.42
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1295 → 1325  (30 steps)
+[2026-05-07 14:12:57] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 2688.1951  | holdings=3.716248  fee=$10.0000
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $8,272.79
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1310 → 1340  (30 steps)
+[2026-05-07 14:12:57] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 2178.4990  | holdings=4.585726  fee=$10.0000
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $8,692.48
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1325 → 1355  (30 steps)
+[2026-05-07 14:12:57] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 2321.7241  | holdings=4.302837  fee=$10.0000
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $11,231.06
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:57] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1340 → 1370  (30 steps)
+[2026-05-07 14:12:57] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1817.2966  | holdings=5.497176  fee=$10.0000
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $16,573.14
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1355 → 1385  (30 steps)
+[2026-05-07 14:12:58] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 2502.3496  | holdings=3.992248  fee=$10.0000
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $15,309.58
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1370 → 1400  (30 steps)
+[2026-05-07 14:12:58] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 3020.0898  | holdings=3.307849  fee=$10.0000
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $11,813.30
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1385 → 1415  (30 steps)
+[2026-05-07 14:12:58] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 3790.9900  | holdings=2.635196  fee=$10.0000
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $8,715.95
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1400 → 1430  (30 steps)
+[2026-05-07 14:12:58] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 3398.5388  | holdings=2.939499  fee=$10.0000
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $11,259.40
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1415 → 1445  (30 steps)
+[2026-05-07 14:12:58] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 3391.6943  | holdings=2.945431  fee=$10.0000
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $12,630.22
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1430 → 1460  (30 steps)
+[2026-05-07 14:12:58] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 3847.1045  | holdings=2.596758  fee=$10.0000
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $11,834.74
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1445 → 1475  (30 steps)
+[2026-05-07 14:12:58] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 4324.6270  | holdings=2.310026  fee=$10.0000
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $10,698.84
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1460 → 1490  (30 steps)
+[2026-05-07 14:12:58] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 4216.3652  | holdings=2.369339  fee=$10.0000
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $9,520.93
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1475 → 1505  (30 steps)
+[2026-05-07 14:12:58] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 4586.9902  | holdings=2.177899  fee=$10.0000
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $8,088.39
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1490 → 1520  (30 steps)
+[2026-05-07 14:12:58] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 3962.4697  | holdings=2.521155  fee=$10.0000
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $8,345.03
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1505 → 1535  (30 steps)
+[2026-05-07 14:12:58] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 3682.6328  | holdings=2.712733  fee=$10.0000
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $7,045.20
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1520 → 1550  (30 steps)
+[2026-05-07 14:12:58] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 3330.5308  | holdings=2.999522  fee=$10.0000
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $8,649.01
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1535 → 1565  (30 steps)
+[2026-05-07 14:12:58] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 2603.4666  | holdings=3.837192  fee=$10.0000
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $11,201.53
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1550 → 1580  (30 steps)
+[2026-05-07 14:12:58] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 2933.4790  | holdings=3.405513  fee=$10.0000
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $8,922.95
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:58] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1565 → 1595  (30 steps)
+[2026-05-07 14:12:58] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 2972.4851  | holdings=3.360824  fee=$10.0000
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $11,376.92
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1580 → 1610  (30 steps)
+[2026-05-07 14:12:59] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 2772.0557  | holdings=3.603824  fee=$10.0000
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $10,883.22
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1595 → 1625  (30 steps)
+[2026-05-07 14:12:59] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 3281.6428  | holdings=3.044207  fee=$10.0000
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $8,571.27
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1610 → 1640  (30 steps)
+[2026-05-07 14:12:59] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 3040.9165  | holdings=3.285194  fee=$10.0000
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $6,755.26
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1625 → 1655  (30 steps)
+[2026-05-07 14:12:59] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 2730.1868  | holdings=3.659090  fee=$10.0000
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $6,630.39
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1640 → 1670  (30 steps)
+[2026-05-07 14:12:59] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 2145.7068  | holdings=4.655809  fee=$10.0000
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $5,608.31
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1655 → 1685  (30 steps)
+[2026-05-07 14:12:59] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1996.4413  | holdings=5.003904  fee=$10.0000
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $5,727.36
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1670 → 1700  (30 steps)
+[2026-05-07 14:12:59] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1211.6628  | holdings=8.244868  fee=$10.0000
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $9,181.38
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1685 → 1715  (30 steps)
+[2026-05-07 14:12:59] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1098.9438  | holdings=9.090546  fee=$10.0000
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $15,685.45
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1700 → 1730  (30 steps)
+[2026-05-07 14:12:59] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1191.5262  | holdings=8.384205  fee=$10.0000
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $16,409.96
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1715 → 1745  (30 steps)
+[2026-05-07 14:12:59] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1727.4070  | holdings=5.783235  fee=$10.0000
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $8,625.09
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1730 → 1760  (30 steps)
+[2026-05-07 14:12:59] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1981.3365  | holdings=5.042051  fee=$10.0000
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $8,883.09
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1745 → 1775  (30 steps)
+[2026-05-07 14:12:59] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1430.5474  | holdings=6.983341  fee=$10.0000
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $9,325.00
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1760 → 1790  (30 steps)
+[2026-05-07 14:12:59] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1713.7653  | holdings=5.829270  fee=$10.0000
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $7,458.99
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1775 → 1805  (30 steps)
+[2026-05-07 14:12:59] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1330.1277  | holdings=7.510557  fee=$10.0000
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $11,765.79
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:12:59] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1790 → 1820  (30 steps)
+[2026-05-07 14:12:59] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1294.9064  | holdings=7.714843  fee=$10.0000
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $10,025.17
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1805 → 1835  (30 steps)
+[2026-05-07 14:13:00] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1514.3749  | holdings=6.596781  fee=$10.0000
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $7,909.05
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1820 → 1850  (30 steps)
+[2026-05-07 14:13:00] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1287.2211  | holdings=7.760905  fee=$10.0000
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $9,828.29
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1835 → 1865  (30 steps)
+[2026-05-07 14:13:00] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1205.8979  | holdings=8.284283  fee=$10.0000
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $10,098.23
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1850 → 1880  (30 steps)
+[2026-05-07 14:13:00] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1263.8685  | holdings=7.904303  fee=$10.0000
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $10,445.84
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1865 → 1895  (30 steps)
+[2026-05-07 14:13:00] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1226.9744  | holdings=8.141979  fee=$10.0000
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $12,673.84
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1880 → 1910  (30 steps)
+[2026-05-07 14:13:00] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1336.5861  | holdings=7.474266  fee=$10.0000
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $12,337.90
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1895 → 1925  (30 steps)
+[2026-05-07 14:13:00] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1611.7111  | holdings=6.198381  fee=$10.0000
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $10,233.99
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1910 → 1940  (30 steps)
+[2026-05-07 14:13:00] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1546.4382  | holdings=6.460006  fee=$10.0000
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $9,232.37
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1925 → 1955  (30 steps)
+[2026-05-07 14:13:00] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1608.3732  | holdings=6.211245  fee=$10.0000
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $10,830.95
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1940 → 1970  (30 steps)
+[2026-05-07 14:13:00] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1482.6167  | holdings=6.738087  fee=$10.0000
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $12,528.72
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1955 → 1985  (30 steps)
+[2026-05-07 14:13:00] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1775.6768  | holdings=5.626024  fee=$10.0000
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $10,367.40
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1970 → 2000  (30 steps)
+[2026-05-07 14:13:00] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1911.2075  | holdings=5.227062  fee=$10.0000
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $9,662.76
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 1985 → 2015  (30 steps)
+[2026-05-07 14:13:00] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1866.7537  | holdings=5.351536  fee=$10.0000
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $9,633.30
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 2000 → 2030  (30 steps)
+[2026-05-07 14:13:00] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1842.4015  | holdings=5.422271  fee=$10.0000
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $10,011.15
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:13:00] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 2015 → 2045  (30 steps)
+[2026-05-07 14:13:01] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1805.9537  | holdings=5.531703  fee=$10.0000
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $10,470.75
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 2030 → 2060  (30 steps)
+[2026-05-07 14:13:01] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1840.2252  | holdings=5.428683  fee=$10.0000
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $10,127.42
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 2045 → 2075  (30 steps)
+[2026-05-07 14:13:01] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1876.0597  | holdings=5.324990  fee=$10.0000
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $10,059.93
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 2060 → 2090  (30 steps)
+[2026-05-07 14:13:01] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1863.0098  | holdings=5.362291  fee=$10.0000
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $9,796.58
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 2075 → 2105  (30 steps)
+[2026-05-07 14:13:01] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1850.0021  | holdings=5.399994  fee=$10.0000
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $8,823.01
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 2090 → 2120  (30 steps)
+[2026-05-07 14:13:01] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1855.8074  | holdings=5.383102  fee=$10.0000
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $8,786.58
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 2105 → 2135  (30 steps)
+[2026-05-07 14:13:01] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1679.2744  | holdings=5.948998  fee=$10.0000
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $9,425.04
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 2120 → 2150  (30 steps)
+[2026-05-07 14:13:01] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1647.5983  | holdings=6.063371  fee=$10.0000
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $9,979.29
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 2135 → 2165  (30 steps)
+[2026-05-07 14:13:01] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1593.2683  | holdings=6.270130  fee=$10.0000
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $10,215.95
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 2150 → 2180  (30 steps)
+[2026-05-07 14:13:01] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1634.5112  | holdings=6.111919  fee=$10.0000
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $11,576.94
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 2165 → 2195  (30 steps)
+[2026-05-07 14:13:01] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1663.4299  | holdings=6.005663  fee=$10.0000
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $12,144.89
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 2180 → 2210  (30 steps)
+[2026-05-07 14:13:01] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1899.8374  | holdings=5.258345  fee=$10.0000
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $12,061.81
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 2195 → 2225  (30 steps)
+[2026-05-07 14:13:01] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 1937.0668  | holdings=5.157282  fee=$10.0000
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $11,355.88
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 2210 → 2240  (30 steps)
+[2026-05-07 14:13:01] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 2231.6614  | holdings=4.476486  fee=$10.0000
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $10,157.32
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 2225 → 2255  (30 steps)
+[2026-05-07 14:13:01] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 2239.5425  | holdings=4.460733  fee=$10.0000
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $11,104.99
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:13:01] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 2240 → 2270  (30 steps)
+[2026-05-07 14:13:01] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 2268.6472  | holdings=4.403505  fee=$10.0000
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $10,110.62
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022]   [Robustness] Investment Horizon Sensitivity …
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 20 → 27  (7 steps)
+[2026-05-07 14:13:02] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 434.4080  | holdings=22.996815  fee=$10.0000
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $16,161.40
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022]     Horizon   7d  → CumReturn=61.61%  MaxDD=-6.71%
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 20 → 34  (14 steps)
+[2026-05-07 14:13:02] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 434.4080  | holdings=22.996815  fee=$10.0000
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $18,836.37
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022]     Horizon  14d  → CumReturn=88.36%  MaxDD=-6.71%
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 20 → 50  (30 steps)
+[2026-05-07 14:13:02] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 434.4080  | holdings=22.996815  fee=$10.0000
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $22,944.38
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022]     Horizon  30d  → CumReturn=129.44%  MaxDD=-18.38%
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 20 → 80  (60 steps)
+[2026-05-07 14:13:02] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 434.4080  | holdings=22.996815  fee=$10.0000
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $19,195.03
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022]     Horizon  60d  → CumReturn=91.95%  MaxDD=-40.23%
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 20 → 110  (90 steps)
+[2026-05-07 14:13:02] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 434.4080  | holdings=22.996815  fee=$10.0000
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $18,787.27
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022]     Horizon  90d  → CumReturn=87.87%  MaxDD=-50.02%
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022]   Backtest range: idx 20 → 200  (180 steps)
+[2026-05-07 14:13:02] [DEBUG   ] [backtest_ETH_20260507_141022]     BUY  @ 434.4080  | holdings=22.996815  fee=$10.0000
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022]   Final portfolio value : $13,636.77
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022]   Total trades executed : 0
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022]   Trades won            : 0
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022]     Horizon 180d  → CumReturn=36.37%  MaxDD=-73.48%
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022]   Saved JSON metrics  → ../system-evaluation-matrics/results/metrics_json/ETH_metrics_20260507_141302.json
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022]   Saved CSV  metrics  → ../system-evaluation-matrics/results/metrics_csv/ETH_metrics_20260507_141302.csv
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022]   Saved trade log     → ../system-evaluation-matrics/results/metrics_csv/ETH_trade_log_20260507_141302.csv
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022]   Saved equity curve  → ../system-evaluation-matrics/results/metrics_csv/ETH_equity_curve_20260507_141302.csv
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022]   Saved horizon sens. → ../system-evaluation-matrics/results/robustness/ETH_horizon_sensitivity_20260507_141302.csv
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022]   Saved benchmarks    → ../system-evaluation-matrics/results/benchmarks/ETH_benchmarks_20260507_141302.csv
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022] ======================================================================
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022]   Evaluation complete for ETH
+[2026-05-07 14:13:02] [INFO    ] [backtest_ETH_20260507_141022] ======================================================================

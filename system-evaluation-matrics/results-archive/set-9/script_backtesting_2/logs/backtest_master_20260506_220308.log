@@ -1,0 +1,214 @@
+[2026-05-06 22:03:08] [INFO    ] ======================================================================
+[2026-05-06 22:03:08] [INFO    ]   DQN Trading System – Backtesting & Evaluation Framework
+[2026-05-06 22:03:08] [INFO    ] ======================================================================
+[2026-05-06 22:03:08] [INFO    ]   Assets     : ['AVAX', 'BNB', 'BTC', 'ETH']
+[2026-05-06 22:03:08] [INFO    ]   Model      : ../dqn-network/models/model_best.h5
+[2026-05-06 22:03:08] [INFO    ]   Output dir : ../system-evaluation-matrics
+[2026-05-06 22:03:08] [INFO    ]   Rand trials: 30
+[2026-05-06 22:03:08] [INFO    ]   Horizons   : [7, 14, 30, 60, 90, 180]
+[2026-05-06 22:03:08] [INFO    ] ======================================================================
+[2026-05-06 22:03:08] [INFO    ] 
+──────────────────────────────────────────────────────────────────────
+[2026-05-06 22:03:08] [INFO    ]   Processing asset: AVAX
+[2026-05-06 22:03:08] [INFO    ] ──────────────────────────────────────────────────────────────────────
+[2026-05-06 22:03:13] [ERROR   ]   [AVAX] FAILED – in user code:
+
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/engine/training.py", line 1621, in predict_function  *
+        return step_function(self, iterator)
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/engine/training.py", line 1611, in step_function  **
+        outputs = model.distribute_strategy.run(run_step, args=(data,))
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/engine/training.py", line 1604, in run_step  **
+        outputs = model.predict_step(data)
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/engine/training.py", line 1572, in predict_step
+        return self(x, training=False)
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/utils/traceback_utils.py", line 67, in error_handler
+        raise e.with_traceback(filtered_tb) from None
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/engine/input_spec.py", line 263, in assert_input_compatibility
+        raise ValueError(f'Input {input_index} of layer "{layer_name}" is '
+
+    ValueError: Input 0 of layer "sequential" is incompatible with the layer: expected shape=(None, 5), found shape=(None, 200)
+Traceback (most recent call last):
+  File "backtesting.py", line 885, in main
+    row = evaluate_asset(asset, master_log)
+  File "backtesting.py", line 805, in evaluate_asset
+    bt = run_backtest(df, model, model_type, logger)
+  File "backtesting.py", line 261, in run_backtest
+    action = get_action(model, model_type, state, rng)
+  File "backtesting.py", line 189, in get_action
+    q_values = model.predict(state_t, verbose=0)[0]
+  File "/home/darshana/.local/lib/python3.8/site-packages/keras/utils/traceback_utils.py", line 67, in error_handler
+    raise e.with_traceback(filtered_tb) from None
+  File "/home/darshana/.local/lib/python3.8/site-packages/tensorflow/python/framework/func_graph.py", line 1129, in autograph_handler
+    raise e.ag_error_metadata.to_exception(e)
+ValueError: in user code:
+
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/engine/training.py", line 1621, in predict_function  *
+        return step_function(self, iterator)
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/engine/training.py", line 1611, in step_function  **
+        outputs = model.distribute_strategy.run(run_step, args=(data,))
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/engine/training.py", line 1604, in run_step  **
+        outputs = model.predict_step(data)
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/engine/training.py", line 1572, in predict_step
+        return self(x, training=False)
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/utils/traceback_utils.py", line 67, in error_handler
+        raise e.with_traceback(filtered_tb) from None
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/engine/input_spec.py", line 263, in assert_input_compatibility
+        raise ValueError(f'Input {input_index} of layer "{layer_name}" is '
+
+    ValueError: Input 0 of layer "sequential" is incompatible with the layer: expected shape=(None, 5), found shape=(None, 200)
+
+[2026-05-06 22:03:13] [INFO    ] 
+──────────────────────────────────────────────────────────────────────
+[2026-05-06 22:03:13] [INFO    ]   Processing asset: BNB
+[2026-05-06 22:03:13] [INFO    ] ──────────────────────────────────────────────────────────────────────
+[2026-05-06 22:03:13] [ERROR   ]   [BNB] FAILED – in user code:
+
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/engine/training.py", line 1621, in predict_function  *
+        return step_function(self, iterator)
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/engine/training.py", line 1611, in step_function  **
+        outputs = model.distribute_strategy.run(run_step, args=(data,))
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/engine/training.py", line 1604, in run_step  **
+        outputs = model.predict_step(data)
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/engine/training.py", line 1572, in predict_step
+        return self(x, training=False)
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/utils/traceback_utils.py", line 67, in error_handler
+        raise e.with_traceback(filtered_tb) from None
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/engine/input_spec.py", line 263, in assert_input_compatibility
+        raise ValueError(f'Input {input_index} of layer "{layer_name}" is '
+
+    ValueError: Input 0 of layer "sequential" is incompatible with the layer: expected shape=(None, 5), found shape=(None, 200)
+Traceback (most recent call last):
+  File "backtesting.py", line 885, in main
+    row = evaluate_asset(asset, master_log)
+  File "backtesting.py", line 805, in evaluate_asset
+    bt = run_backtest(df, model, model_type, logger)
+  File "backtesting.py", line 261, in run_backtest
+    action = get_action(model, model_type, state, rng)
+  File "backtesting.py", line 189, in get_action
+    q_values = model.predict(state_t, verbose=0)[0]
+  File "/home/darshana/.local/lib/python3.8/site-packages/keras/utils/traceback_utils.py", line 67, in error_handler
+    raise e.with_traceback(filtered_tb) from None
+  File "/home/darshana/.local/lib/python3.8/site-packages/tensorflow/python/framework/func_graph.py", line 1129, in autograph_handler
+    raise e.ag_error_metadata.to_exception(e)
+ValueError: in user code:
+
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/engine/training.py", line 1621, in predict_function  *
+        return step_function(self, iterator)
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/engine/training.py", line 1611, in step_function  **
+        outputs = model.distribute_strategy.run(run_step, args=(data,))
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/engine/training.py", line 1604, in run_step  **
+        outputs = model.predict_step(data)
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/engine/training.py", line 1572, in predict_step
+        return self(x, training=False)
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/utils/traceback_utils.py", line 67, in error_handler
+        raise e.with_traceback(filtered_tb) from None
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/engine/input_spec.py", line 263, in assert_input_compatibility
+        raise ValueError(f'Input {input_index} of layer "{layer_name}" is '
+
+    ValueError: Input 0 of layer "sequential" is incompatible with the layer: expected shape=(None, 5), found shape=(None, 200)
+
+[2026-05-06 22:03:13] [INFO    ] 
+──────────────────────────────────────────────────────────────────────
+[2026-05-06 22:03:13] [INFO    ]   Processing asset: BTC
+[2026-05-06 22:03:13] [INFO    ] ──────────────────────────────────────────────────────────────────────
+[2026-05-06 22:03:13] [ERROR   ]   [BTC] FAILED – in user code:
+
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/engine/training.py", line 1621, in predict_function  *
+        return step_function(self, iterator)
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/engine/training.py", line 1611, in step_function  **
+        outputs = model.distribute_strategy.run(run_step, args=(data,))
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/engine/training.py", line 1604, in run_step  **
+        outputs = model.predict_step(data)
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/engine/training.py", line 1572, in predict_step
+        return self(x, training=False)
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/utils/traceback_utils.py", line 67, in error_handler
+        raise e.with_traceback(filtered_tb) from None
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/engine/input_spec.py", line 263, in assert_input_compatibility
+        raise ValueError(f'Input {input_index} of layer "{layer_name}" is '
+
+    ValueError: Input 0 of layer "sequential" is incompatible with the layer: expected shape=(None, 5), found shape=(None, 200)
+Traceback (most recent call last):
+  File "backtesting.py", line 885, in main
+    row = evaluate_asset(asset, master_log)
+  File "backtesting.py", line 805, in evaluate_asset
+    bt = run_backtest(df, model, model_type, logger)
+  File "backtesting.py", line 261, in run_backtest
+    action = get_action(model, model_type, state, rng)
+  File "backtesting.py", line 189, in get_action
+    q_values = model.predict(state_t, verbose=0)[0]
+  File "/home/darshana/.local/lib/python3.8/site-packages/keras/utils/traceback_utils.py", line 67, in error_handler
+    raise e.with_traceback(filtered_tb) from None
+  File "/home/darshana/.local/lib/python3.8/site-packages/tensorflow/python/framework/func_graph.py", line 1129, in autograph_handler
+    raise e.ag_error_metadata.to_exception(e)
+ValueError: in user code:
+
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/engine/training.py", line 1621, in predict_function  *
+        return step_function(self, iterator)
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/engine/training.py", line 1611, in step_function  **
+        outputs = model.distribute_strategy.run(run_step, args=(data,))
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/engine/training.py", line 1604, in run_step  **
+        outputs = model.predict_step(data)
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/engine/training.py", line 1572, in predict_step
+        return self(x, training=False)
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/utils/traceback_utils.py", line 67, in error_handler
+        raise e.with_traceback(filtered_tb) from None
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/engine/input_spec.py", line 263, in assert_input_compatibility
+        raise ValueError(f'Input {input_index} of layer "{layer_name}" is '
+
+    ValueError: Input 0 of layer "sequential" is incompatible with the layer: expected shape=(None, 5), found shape=(None, 200)
+
+[2026-05-06 22:03:13] [INFO    ] 
+──────────────────────────────────────────────────────────────────────
+[2026-05-06 22:03:13] [INFO    ]   Processing asset: ETH
+[2026-05-06 22:03:13] [INFO    ] ──────────────────────────────────────────────────────────────────────
+[2026-05-06 22:03:13] [ERROR   ]   [ETH] FAILED – in user code:
+
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/engine/training.py", line 1621, in predict_function  *
+        return step_function(self, iterator)
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/engine/training.py", line 1611, in step_function  **
+        outputs = model.distribute_strategy.run(run_step, args=(data,))
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/engine/training.py", line 1604, in run_step  **
+        outputs = model.predict_step(data)
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/engine/training.py", line 1572, in predict_step
+        return self(x, training=False)
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/utils/traceback_utils.py", line 67, in error_handler
+        raise e.with_traceback(filtered_tb) from None
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/engine/input_spec.py", line 263, in assert_input_compatibility
+        raise ValueError(f'Input {input_index} of layer "{layer_name}" is '
+
+    ValueError: Input 0 of layer "sequential" is incompatible with the layer: expected shape=(None, 5), found shape=(None, 200)
+Traceback (most recent call last):
+  File "backtesting.py", line 885, in main
+    row = evaluate_asset(asset, master_log)
+  File "backtesting.py", line 805, in evaluate_asset
+    bt = run_backtest(df, model, model_type, logger)
+  File "backtesting.py", line 261, in run_backtest
+    action = get_action(model, model_type, state, rng)
+  File "backtesting.py", line 189, in get_action
+    q_values = model.predict(state_t, verbose=0)[0]
+  File "/home/darshana/.local/lib/python3.8/site-packages/keras/utils/traceback_utils.py", line 67, in error_handler
+    raise e.with_traceback(filtered_tb) from None
+  File "/home/darshana/.local/lib/python3.8/site-packages/tensorflow/python/framework/func_graph.py", line 1129, in autograph_handler
+    raise e.ag_error_metadata.to_exception(e)
+ValueError: in user code:
+
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/engine/training.py", line 1621, in predict_function  *
+        return step_function(self, iterator)
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/engine/training.py", line 1611, in step_function  **
+        outputs = model.distribute_strategy.run(run_step, args=(data,))
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/engine/training.py", line 1604, in run_step  **
+        outputs = model.predict_step(data)
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/engine/training.py", line 1572, in predict_step
+        return self(x, training=False)
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/utils/traceback_utils.py", line 67, in error_handler
+        raise e.with_traceback(filtered_tb) from None
+    File "/home/darshana/.local/lib/python3.8/site-packages/keras/engine/input_spec.py", line 263, in assert_input_compatibility
+        raise ValueError(f'Input {input_index} of layer "{layer_name}" is '
+
+    ValueError: Input 0 of layer "sequential" is incompatible with the layer: expected shape=(None, 5), found shape=(None, 200)
+
+[2026-05-06 22:03:13] [INFO    ] 
+======================================================================
+[2026-05-06 22:03:13] [INFO    ]   All evaluations complete.
+[2026-05-06 22:03:13] [INFO    ]   Results in: /media/darshana/Drive E/Acadamics/MSc/Research/new-repo/binance-bot-dql-agent/system-evaluation-matrics
+[2026-05-06 22:03:13] [INFO    ] ======================================================================

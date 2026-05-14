@@ -1,0 +1,15 @@
+[2026-05-06 22:03:08] [INFO    ] [backtest_AVAX_20260506_220308] ======================================================================
+[2026-05-06 22:03:08] [INFO    ] [backtest_AVAX_20260506_220308]   Backtest session started  |  Asset: AVAX
+[2026-05-06 22:03:08] [INFO    ] [backtest_AVAX_20260506_220308] ======================================================================
+[2026-05-06 22:03:08] [INFO    ] [backtest_AVAX_20260506_220308]   Log file   : ../system-evaluation-matrics/logs/AVAX/backtest_AVAX_20260506_220308.log
+[2026-05-06 22:03:08] [INFO    ] [backtest_AVAX_20260506_220308]   Model      : ../dqn-network/models/model_best.h5
+[2026-05-06 22:03:08] [INFO    ] [backtest_AVAX_20260506_220308]   Capital    : $10,000.00
+[2026-05-06 22:03:08] [INFO    ] [backtest_AVAX_20260506_220308]   Fee rate   : 0.10%
+[2026-05-06 22:03:08] [INFO    ] [backtest_AVAX_20260506_220308] ======================================================================
+[2026-05-06 22:03:08] [INFO    ] [backtest_AVAX_20260506_220308] Starting evaluation for asset: AVAX
+[2026-05-06 22:03:08] [INFO    ] [backtest_AVAX_20260506_220308] Loading data from: ../dataset/calculated-data/set2/AVAX-USD-calculated.csv
+[2026-05-06 22:03:08] [INFO    ] [backtest_AVAX_20260506_220308] Loaded 1,244 rows, 13 columns
+[2026-05-06 22:03:08] [INFO    ] [backtest_AVAX_20260506_220308] After cleaning: 1,244 rows  |  date range: 2020-09-22 00:00:00 → 2024-02-17 00:00:00
+[2026-05-06 22:03:12] [INFO    ] [backtest_AVAX_20260506_220308] Loaded DQN model from: ../dqn-network/models/model_best.h5
+[2026-05-06 22:03:12] [INFO    ] [backtest_AVAX_20260506_220308] Running core backtest …
+[2026-05-06 22:03:12] [INFO    ] [backtest_AVAX_20260506_220308]   Backtest range: idx 0 → 1244  (1244 steps)

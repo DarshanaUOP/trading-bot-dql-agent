@@ -1,0 +1,1367 @@
+[2026-05-07 14:06:18] [INFO    ] [backtest_BTC_20260507_140618] ======================================================================
+[2026-05-07 14:06:18] [INFO    ] [backtest_BTC_20260507_140618]   Backtest session started  |  Asset: BTC
+[2026-05-07 14:06:18] [INFO    ] [backtest_BTC_20260507_140618] ======================================================================
+[2026-05-07 14:06:18] [INFO    ] [backtest_BTC_20260507_140618]   Log file   : ../system-evaluation-matrics/logs/BTC/backtest_BTC_20260507_140618.log
+[2026-05-07 14:06:18] [INFO    ] [backtest_BTC_20260507_140618]   Model      : ../dqn-network/models/model_best.h5
+[2026-05-07 14:06:18] [INFO    ] [backtest_BTC_20260507_140618]   Capital    : $10,000.00
+[2026-05-07 14:06:18] [INFO    ] [backtest_BTC_20260507_140618]   Fee rate   : 0.10%
+[2026-05-07 14:06:18] [INFO    ] [backtest_BTC_20260507_140618] ======================================================================
+[2026-05-07 14:06:18] [INFO    ] [backtest_BTC_20260507_140618] Starting evaluation for asset: BTC
+[2026-05-07 14:06:18] [INFO    ] [backtest_BTC_20260507_140618] Loading data from: ../dataset/calculated-data/set2/BTC-USD-calculated.csv
+[2026-05-07 14:06:18] [INFO    ] [backtest_BTC_20260507_140618] Loaded 3,441 rows, 13 columns
+[2026-05-07 14:06:18] [INFO    ] [backtest_BTC_20260507_140618] After cleaning: 3,441 rows  |  date range: 2014-09-17 00:00:00 → 2024-02-17 00:00:00
+[2026-05-07 14:06:18] [INFO    ] [backtest_BTC_20260507_140618] Loaded DQN model      : ../dqn-network/models/model_best.h5
+[2026-05-07 14:06:18] [INFO    ] [backtest_BTC_20260507_140618] Model raw input shape : (None, 5)
+[2026-05-07 14:06:18] [INFO    ] [backtest_BTC_20260507_140618] Detected input shape  : (5,)  →  flat size = 5
+[2026-05-07 14:06:18] [INFO    ] [backtest_BTC_20260507_140618] Running core backtest …
+[2026-05-07 14:06:18] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 0 → 3441  (3441 steps)
+[2026-05-07 14:06:18] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 457.3340  | holdings=21.843991  fee=$10.0000
+[2026-05-07 14:06:26] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $1,129,864.12
+[2026-05-07 14:06:26] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:06:26] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:06:26] [INFO    ] [backtest_BTC_20260507_140618]   [Profitability]  CumReturn=11198.64%  ROI=11198.64%  HitRatio=0.00%
+[2026-05-07 14:06:26] [INFO    ] [backtest_BTC_20260507_140618]   [Risk-Adjusted]  Sharpe=0.8532  Sortino=1.5217  Calmar=0.8146
+[2026-05-07 14:06:26] [INFO    ] [backtest_BTC_20260507_140618]   [Risk Metrics]  MaxDD=-83.40%  VaR95=-5.7366%  CVaR95=-8.6594%
+[2026-05-07 14:06:26] [INFO    ] [backtest_BTC_20260507_140618]   [Error Metrics]  MAE=575.582793  MSE=746589.056600  RMSE=864.053851
+[2026-05-07 14:06:26] [INFO    ] [backtest_BTC_20260507_140618]   [Statistical Tests]  T-test p=0.0011  Wilcoxon p=0.0000  Shapiro p=0.0000
+[2026-05-07 14:06:26] [INFO    ] [backtest_BTC_20260507_140618]   [Benchmarks]  BuyHold=15254.80%  MACross=10402.62%  DQN=11198.64%
+[2026-05-07 14:06:26] [INFO    ] [backtest_BTC_20260507_140618] Running robustness / sensitivity analysis …
+[2026-05-07 14:06:26] [INFO    ] [backtest_BTC_20260507_140618]   [Robustness] Multiple Randomised Trials …
+[2026-05-07 14:06:26] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 0 → 3441  (3441 steps)
+[2026-05-07 14:06:26] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 457.3340  | holdings=21.843991  fee=$10.0000
+[2026-05-07 14:06:34] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $1,129,864.12
+[2026-05-07 14:06:34] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:06:34] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:06:34] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 0 → 3441  (3441 steps)
+[2026-05-07 14:06:34] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 457.3340  | holdings=21.843991  fee=$10.0000
+[2026-05-07 14:06:41] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $1,129,864.12
+[2026-05-07 14:06:41] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:06:41] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:06:41] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 0 → 3441  (3441 steps)
+[2026-05-07 14:06:41] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 457.3340  | holdings=21.843991  fee=$10.0000
+[2026-05-07 14:06:48] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $1,129,864.12
+[2026-05-07 14:06:48] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:06:48] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:06:48] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 0 → 3441  (3441 steps)
+[2026-05-07 14:06:48] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 457.3340  | holdings=21.843991  fee=$10.0000
+[2026-05-07 14:06:56] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $1,129,864.12
+[2026-05-07 14:06:56] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:06:56] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:06:56] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 0 → 3441  (3441 steps)
+[2026-05-07 14:06:56] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 457.3340  | holdings=21.843991  fee=$10.0000
+[2026-05-07 14:07:03] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $1,129,864.12
+[2026-05-07 14:07:03] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:07:03] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:07:03] [INFO    ] [backtest_BTC_20260507_140618]     … completed 5/30 trials
+[2026-05-07 14:07:03] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 0 → 3441  (3441 steps)
+[2026-05-07 14:07:03] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 457.3340  | holdings=21.843991  fee=$10.0000
+[2026-05-07 14:07:10] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $1,129,864.12
+[2026-05-07 14:07:10] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:07:10] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:07:10] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 0 → 3441  (3441 steps)
+[2026-05-07 14:07:10] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 457.3340  | holdings=21.843991  fee=$10.0000
+[2026-05-07 14:07:18] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $1,129,864.12
+[2026-05-07 14:07:18] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:07:18] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:07:18] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 0 → 3441  (3441 steps)
+[2026-05-07 14:07:18] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 457.3340  | holdings=21.843991  fee=$10.0000
+[2026-05-07 14:07:25] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $1,129,864.12
+[2026-05-07 14:07:25] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:07:25] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:07:25] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 0 → 3441  (3441 steps)
+[2026-05-07 14:07:25] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 457.3340  | holdings=21.843991  fee=$10.0000
+[2026-05-07 14:07:32] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $1,129,864.12
+[2026-05-07 14:07:32] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:07:32] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:07:32] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 0 → 3441  (3441 steps)
+[2026-05-07 14:07:32] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 457.3340  | holdings=21.843991  fee=$10.0000
+[2026-05-07 14:07:39] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $1,129,864.12
+[2026-05-07 14:07:39] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:07:39] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:07:39] [INFO    ] [backtest_BTC_20260507_140618]     … completed 10/30 trials
+[2026-05-07 14:07:39] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 0 → 3441  (3441 steps)
+[2026-05-07 14:07:39] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 457.3340  | holdings=21.843991  fee=$10.0000
+[2026-05-07 14:07:47] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $1,129,864.12
+[2026-05-07 14:07:47] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:07:47] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:07:47] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 0 → 3441  (3441 steps)
+[2026-05-07 14:07:47] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 457.3340  | holdings=21.843991  fee=$10.0000
+[2026-05-07 14:07:55] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $1,129,864.12
+[2026-05-07 14:07:55] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:07:55] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:07:55] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 0 → 3441  (3441 steps)
+[2026-05-07 14:07:55] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 457.3340  | holdings=21.843991  fee=$10.0000
+[2026-05-07 14:08:02] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $1,129,864.12
+[2026-05-07 14:08:02] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:08:02] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:08:02] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 0 → 3441  (3441 steps)
+[2026-05-07 14:08:02] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 457.3340  | holdings=21.843991  fee=$10.0000
+[2026-05-07 14:08:09] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $1,129,864.12
+[2026-05-07 14:08:09] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:08:09] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:08:09] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 0 → 3441  (3441 steps)
+[2026-05-07 14:08:09] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 457.3340  | holdings=21.843991  fee=$10.0000
+[2026-05-07 14:08:17] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $1,129,864.12
+[2026-05-07 14:08:17] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:08:17] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:08:17] [INFO    ] [backtest_BTC_20260507_140618]     … completed 15/30 trials
+[2026-05-07 14:08:17] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 0 → 3441  (3441 steps)
+[2026-05-07 14:08:17] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 457.3340  | holdings=21.843991  fee=$10.0000
+[2026-05-07 14:08:24] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $1,129,864.12
+[2026-05-07 14:08:24] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:08:24] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:08:24] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 0 → 3441  (3441 steps)
+[2026-05-07 14:08:24] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 457.3340  | holdings=21.843991  fee=$10.0000
+[2026-05-07 14:08:31] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $1,129,864.12
+[2026-05-07 14:08:31] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:08:31] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:08:31] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 0 → 3441  (3441 steps)
+[2026-05-07 14:08:31] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 457.3340  | holdings=21.843991  fee=$10.0000
+[2026-05-07 14:08:38] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $1,129,864.12
+[2026-05-07 14:08:38] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:08:38] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:08:38] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 0 → 3441  (3441 steps)
+[2026-05-07 14:08:38] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 457.3340  | holdings=21.843991  fee=$10.0000
+[2026-05-07 14:08:46] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $1,129,864.12
+[2026-05-07 14:08:46] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:08:46] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:08:46] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 0 → 3441  (3441 steps)
+[2026-05-07 14:08:46] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 457.3340  | holdings=21.843991  fee=$10.0000
+[2026-05-07 14:08:53] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $1,129,864.12
+[2026-05-07 14:08:53] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:08:53] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:08:53] [INFO    ] [backtest_BTC_20260507_140618]     … completed 20/30 trials
+[2026-05-07 14:08:53] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 0 → 3441  (3441 steps)
+[2026-05-07 14:08:53] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 457.3340  | holdings=21.843991  fee=$10.0000
+[2026-05-07 14:09:00] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $1,129,864.12
+[2026-05-07 14:09:00] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:09:00] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:09:00] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 0 → 3441  (3441 steps)
+[2026-05-07 14:09:00] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 457.3340  | holdings=21.843991  fee=$10.0000
+[2026-05-07 14:09:08] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $1,129,864.12
+[2026-05-07 14:09:08] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:09:08] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:09:08] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 0 → 3441  (3441 steps)
+[2026-05-07 14:09:08] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 457.3340  | holdings=21.843991  fee=$10.0000
+[2026-05-07 14:09:15] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $1,129,864.12
+[2026-05-07 14:09:15] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:09:15] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:09:15] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 0 → 3441  (3441 steps)
+[2026-05-07 14:09:15] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 457.3340  | holdings=21.843991  fee=$10.0000
+[2026-05-07 14:09:22] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $1,129,864.12
+[2026-05-07 14:09:22] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:09:22] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:09:22] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 0 → 3441  (3441 steps)
+[2026-05-07 14:09:22] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 457.3340  | holdings=21.843991  fee=$10.0000
+[2026-05-07 14:09:29] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $1,129,864.12
+[2026-05-07 14:09:29] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:09:29] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:09:29] [INFO    ] [backtest_BTC_20260507_140618]     … completed 25/30 trials
+[2026-05-07 14:09:29] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 0 → 3441  (3441 steps)
+[2026-05-07 14:09:29] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 457.3340  | holdings=21.843991  fee=$10.0000
+[2026-05-07 14:09:37] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $1,129,864.12
+[2026-05-07 14:09:37] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:09:37] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:09:37] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 0 → 3441  (3441 steps)
+[2026-05-07 14:09:37] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 457.3340  | holdings=21.843991  fee=$10.0000
+[2026-05-07 14:09:44] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $1,129,864.12
+[2026-05-07 14:09:44] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:09:44] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:09:44] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 0 → 3441  (3441 steps)
+[2026-05-07 14:09:44] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 457.3340  | holdings=21.843991  fee=$10.0000
+[2026-05-07 14:09:51] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $1,129,864.12
+[2026-05-07 14:09:51] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:09:51] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:09:51] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 0 → 3441  (3441 steps)
+[2026-05-07 14:09:51] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 457.3340  | holdings=21.843991  fee=$10.0000
+[2026-05-07 14:09:58] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $1,129,864.12
+[2026-05-07 14:09:58] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:09:58] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:09:58] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 0 → 3441  (3441 steps)
+[2026-05-07 14:09:58] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 457.3340  | holdings=21.843991  fee=$10.0000
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $1,129,864.12
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]     … completed 30/30 trials
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   [Robustness] Rolling-Window Analysis (window=30 days) …
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 20 → 50  (30 steps)
+[2026-05-07 14:10:06] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 336.1870  | holdings=29.715604  fee=$10.0000
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,088.03
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 35 → 65  (30 steps)
+[2026-05-07 14:10:06] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 383.1580  | holdings=26.072796  fee=$10.0000
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $9,329.89
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 50 → 80  (30 steps)
+[2026-05-07 14:10:06] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 349.2900  | holdings=28.600875  fee=$10.0000
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,778.35
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 65 → 95  (30 steps)
+[2026-05-07 14:10:06] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 350.8480  | holdings=28.473870  fee=$10.0000
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $9,395.12
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 80 → 110  (30 steps)
+[2026-05-07 14:10:06] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 374.7850  | holdings=26.655282  fee=$10.0000
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $7,042.19
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 95 → 125  (30 steps)
+[2026-05-07 14:10:06] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 320.8430  | holdings=31.136725  fee=$10.0000
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $6,690.07
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 110 → 140  (30 steps)
+[2026-05-07 14:10:06] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 274.4740  | holdings=36.396890  fee=$10.0000
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $8,271.85
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 125 → 155  (30 steps)
+[2026-05-07 14:10:06] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 211.3150  | holdings=47.275394  fee=$10.0000
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $11,172.40
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 140 → 170  (30 steps)
+[2026-05-07 14:10:06] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 226.8530  | holdings=44.037329  fee=$10.0000
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $12,162.14
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 155 → 185  (30 steps)
+[2026-05-07 14:10:06] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 240.2830  | holdings=41.575974  fee=$10.0000
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,882.47
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 170 → 200  (30 steps)
+[2026-05-07 14:10:06] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 272.7230  | holdings=36.630575  fee=$10.0000
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $9,293.07
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 185 → 215  (30 steps)
+[2026-05-07 14:10:06] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 260.0250  | holdings=38.419384  fee=$10.0000
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $8,552.16
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 200 → 230  (30 steps)
+[2026-05-07 14:10:06] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 260.5980  | holdings=38.334908  fee=$10.0000
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $9,162.73
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:06] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 215 → 245  (30 steps)
+[2026-05-07 14:10:07] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 224.6260  | holdings=44.473924  fee=$10.0000
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,315.59
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 230 → 260  (30 steps)
+[2026-05-07 14:10:07] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 236.1210  | holdings=42.308816  fee=$10.0000
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $9,556.46
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 245 → 275  (30 steps)
+[2026-05-07 14:10:07] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 234.0180  | holdings=42.689023  fee=$10.0000
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,629.87
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 260 → 290  (30 steps)
+[2026-05-07 14:10:07] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 224.3240  | holdings=44.533798  fee=$10.0000
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $11,415.62
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 275 → 305  (30 steps)
+[2026-05-07 14:10:07] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 244.6060  | holdings=40.841189  fee=$10.0000
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $11,227.28
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 290 → 320  (30 steps)
+[2026-05-07 14:10:07] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 260.8860  | holdings=38.292590  fee=$10.0000
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,822.02
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 305 → 335  (30 steps)
+[2026-05-07 14:10:07] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 273.6140  | holdings=36.511288  fee=$10.0000
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $9,419.04
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 320 → 350  (30 steps)
+[2026-05-07 14:10:07] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 281.2270  | holdings=35.522906  fee=$10.0000
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $8,103.52
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 335 → 365  (30 steps)
+[2026-05-07 14:10:07] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 211.0790  | holdings=47.328253  fee=$10.0000
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,842.48
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 350 → 380  (30 steps)
+[2026-05-07 14:10:07] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 229.2840  | holdings=43.570420  fee=$10.0000
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,350.11
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 365 → 395  (30 steps)
+[2026-05-07 14:10:07] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 229.8100  | holdings=43.470694  fee=$10.0000
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $11,427.10
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 380 → 410  (30 steps)
+[2026-05-07 14:10:07] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 237.2930  | holdings=42.099851  fee=$10.0000
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $13,226.34
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 395 → 425  (30 steps)
+[2026-05-07 14:10:07] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 270.6400  | holdings=36.912502  fee=$10.0000
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $11,818.13
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 410 → 440  (30 steps)
+[2026-05-07 14:10:07] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 325.4310  | holdings=30.697752  fee=$10.0000
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $11,582.91
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:07] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 425 → 455  (30 steps)
+[2026-05-07 14:10:07] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 330.7510  | holdings=30.203990  fee=$10.0000
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $14,054.55
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 440 → 470  (30 steps)
+[2026-05-07 14:10:08] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 362.4880  | holdings=27.559532  fee=$10.0000
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $11,757.45
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 455 → 485  (30 steps)
+[2026-05-07 14:10:08] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 454.9340  | holdings=21.959230  fee=$10.0000
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $9,449.19
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 470 → 500  (30 steps)
+[2026-05-07 14:10:08] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 430.5670  | holdings=23.201965  fee=$10.0000
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $8,804.54
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 485 → 515  (30 steps)
+[2026-05-07 14:10:08] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 364.3310  | holdings=27.420121  fee=$10.0000
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,744.85
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 500 → 530  (30 steps)
+[2026-05-07 14:10:08] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 378.2550  | holdings=26.410754  fee=$10.0000
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $11,449.17
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 515 → 545  (30 steps)
+[2026-05-07 14:10:08] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 407.2300  | holdings=24.531591  fee=$10.0000
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,215.89
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 530 → 560  (30 steps)
+[2026-05-07 14:10:08] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 437.6970  | holdings=22.824009  fee=$10.0000
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $9,506.56
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 545 → 575  (30 steps)
+[2026-05-07 14:10:08] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 416.8300  | holdings=23.966606  fee=$10.0000
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,155.47
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 560 → 590  (30 steps)
+[2026-05-07 14:10:08] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 414.8160  | holdings=24.082966  fee=$10.0000
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,813.52
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 575 → 605  (30 steps)
+[2026-05-07 14:10:08] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 424.2820  | holdings=23.545660  fee=$10.0000
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,729.05
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 590 → 620  (30 steps)
+[2026-05-07 14:10:08] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 455.0970  | holdings=21.951365  fee=$10.0000
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $11,635.10
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 605 → 635  (30 steps)
+[2026-05-07 14:10:08] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 455.6710  | holdings=21.923713  fee=$10.0000
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $14,749.92
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 620 → 650  (30 steps)
+[2026-05-07 14:10:08] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 526.2330  | holdings=18.983987  fee=$10.0000
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $12,439.73
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 635 → 665  (30 steps)
+[2026-05-07 14:10:08] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 704.3760  | holdings=14.182766  fee=$10.0000
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $9,425.17
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 650 → 680  (30 steps)
+[2026-05-07 14:10:08] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 647.0010  | holdings=15.440471  fee=$10.0000
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,103.50
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:08] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 665 → 695  (30 steps)
+[2026-05-07 14:10:08] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 654.4680  | holdings=15.264306  fee=$10.0000
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $8,992.51
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 680 → 710  (30 steps)
+[2026-05-07 14:10:09] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 655.0350  | holdings=15.251094  fee=$10.0000
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $8,840.31
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 695 → 725  (30 steps)
+[2026-05-07 14:10:09] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 587.5590  | holdings=17.002547  fee=$10.0000
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,601.24
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 710 → 740  (30 steps)
+[2026-05-07 14:10:09] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 569.9470  | holdings=17.527945  fee=$10.0000
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,531.24
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 725 → 755  (30 steps)
+[2026-05-07 14:10:09] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 606.7190  | holdings=16.465613  fee=$10.0000
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,192.12
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 740 → 770  (30 steps)
+[2026-05-07 14:10:09] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 608.0430  | holdings=16.429758  fee=$10.0000
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,804.01
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 755 → 785  (30 steps)
+[2026-05-07 14:10:09] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 641.0720  | holdings=15.583273  fee=$10.0000
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $11,270.96
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 770 → 800  (30 steps)
+[2026-05-07 14:10:09] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 678.3040  | holdings=14.727909  fee=$10.0000
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,902.91
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 785 → 815  (30 steps)
+[2026-05-07 14:10:09] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 715.5340  | holdings=13.961601  fee=$10.0000
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,789.44
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 800 → 830  (30 steps)
+[2026-05-07 14:10:09] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 741.6490  | holdings=13.469984  fee=$10.0000
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $12,107.12
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 815 → 845  (30 steps)
+[2026-05-07 14:10:09] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 774.6500  | holdings=12.896146  fee=$10.0000
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $11,750.96
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 830 → 860  (30 steps)
+[2026-05-07 14:10:09] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 896.1830  | holdings=11.147277  fee=$10.0000
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,266.78
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 845 → 875  (30 steps)
+[2026-05-07 14:10:09] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 902.8280  | holdings=11.065231  fee=$10.0000
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $11,744.08
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 860 → 890  (30 steps)
+[2026-05-07 14:10:09] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 892.6870  | holdings=11.190932  fee=$10.0000
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $12,505.19
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:09] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 875 → 905  (30 steps)
+[2026-05-07 14:10:09] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 1063.0699  | holdings=9.397312  fee=$10.0000
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $11,168.61
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 890 → 920  (30 steps)
+[2026-05-07 14:10:10] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 1166.7200  | holdings=8.562466  fee=$10.0000
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $8,027.48
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 905 → 935  (30 steps)
+[2026-05-07 14:10:10] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 1116.7200  | holdings=8.945842  fee=$10.0000
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,519.86
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 920 → 950  (30 steps)
+[2026-05-07 14:10:10] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 972.7790  | holdings=10.269547  fee=$10.0000
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $12,397.50
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 935 → 965  (30 steps)
+[2026-05-07 14:10:10] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 1187.8700  | holdings=8.410011  fee=$10.0000
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $14,493.39
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 950 → 980  (30 steps)
+[2026-05-07 14:10:10] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 1250.1500  | holdings=7.991041  fee=$10.0000
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $18,542.57
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 965 → 995  (30 steps)
+[2026-05-07 14:10:10] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 1755.3600  | holdings=5.691140  fee=$10.0000
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $15,549.11
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 980 → 1010  (30 steps)
+[2026-05-07 14:10:10] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 2443.6399  | holdings=4.088164  fee=$10.0000
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $11,060.16
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 995 → 1025  (30 steps)
+[2026-05-07 14:10:10] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 2805.6201  | holdings=3.560710  fee=$10.0000
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $8,968.22
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1010 → 1040  (30 steps)
+[2026-05-07 14:10:10] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 2744.9099  | holdings=3.639464  fee=$10.0000
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,227.33
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1025 → 1055  (30 steps)
+[2026-05-07 14:10:10] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 2571.3401  | holdings=3.885134  fee=$10.0000
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $12,486.59
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1040 → 1070  (30 steps)
+[2026-05-07 14:10:10] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 2730.3999  | holdings=3.658805  fee=$10.0000
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $14,641.59
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1055 → 1085  (30 steps)
+[2026-05-07 14:10:10] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 3378.9399  | holdings=2.956549  fee=$10.0000
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $12,939.42
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1070 → 1100  (30 steps)
+[2026-05-07 14:10:10] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 4100.5200  | holdings=2.436276  fee=$10.0000
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $9,515.97
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1085 → 1115  (30 steps)
+[2026-05-07 14:10:10] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 4597.1201  | holdings=2.173100  fee=$10.0000
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $9,406.07
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:10] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1100 → 1130  (30 steps)
+[2026-05-07 14:10:10] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 3631.0400  | holdings=2.751278  fee=$10.0000
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $16,539.17
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1115 → 1145  (30 steps)
+[2026-05-07 14:10:11] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 4370.8101  | holdings=2.285618  fee=$10.0000
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $16,867.74
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1130 → 1160  (30 steps)
+[2026-05-07 14:10:11] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 6031.6001  | holdings=1.656277  fee=$10.0000
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $13,310.65
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1145 → 1175  (30 steps)
+[2026-05-07 14:10:11] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 7407.4102  | holdings=1.348649  fee=$10.0000
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $15,721.48
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1160 → 1190  (30 steps)
+[2026-05-07 14:10:11] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 8200.6396  | holdings=1.218198  fee=$10.0000
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $21,655.53
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1175 → 1205  (30 steps)
+[2026-05-07 14:10:11] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 11916.7002  | holdings=0.838319  fee=$10.0000
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $12,743.29
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1190 → 1220  (30 steps)
+[2026-05-07 14:10:11] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 16624.5996  | holdings=0.600917  fee=$10.0000
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $6,895.46
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1205 → 1235  (30 steps)
+[2026-05-07 14:10:11] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 15599.2002  | holdings=0.640417  fee=$10.0000
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $5,655.37
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1220 → 1250  (30 steps)
+[2026-05-07 14:10:11] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 11607.4004  | holdings=0.860658  fee=$10.0000
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $9,564.23
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1235 → 1265  (30 steps)
+[2026-05-07 14:10:11] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 9174.9102  | holdings=1.088839  fee=$10.0000
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $12,535.37
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1250 → 1280  (30 steps)
+[2026-05-07 14:10:11] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 10551.7998  | holdings=0.946758  fee=$10.0000
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $8,171.14
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1265 → 1295  (30 steps)
+[2026-05-07 14:10:11] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 11573.2998  | holdings=0.863194  fee=$10.0000
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $6,436.07
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1280 → 1310  (30 steps)
+[2026-05-07 14:10:11] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 8913.4697  | holdings=1.120776  fee=$10.0000
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $9,149.36
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1295 → 1325  (30 steps)
+[2026-05-07 14:10:11] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 6853.8398  | holdings=1.457577  fee=$10.0000
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $14,202.43
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1310 → 1340  (30 steps)
+[2026-05-07 14:10:11] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 8294.3096  | holdings=1.204440  fee=$10.0000
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $9,937.80
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:11] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1325 → 1355  (30 steps)
+[2026-05-07 14:10:11] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 9700.7598  | holdings=1.029816  fee=$10.0000
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $7,871.35
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1340 → 1370  (30 steps)
+[2026-05-07 14:10:12] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 8247.1797  | holdings=1.211323  fee=$10.0000
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $7,872.72
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1355 → 1385  (30 steps)
+[2026-05-07 14:10:12] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 7720.2500  | holdings=1.294000  fee=$10.0000
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $8,558.75
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1370 → 1400  (30 steps)
+[2026-05-07 14:10:12] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 6734.8198  | holdings=1.483336  fee=$10.0000
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,859.56
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1385 → 1415  (30 steps)
+[2026-05-07 14:10:12] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 6529.5898  | holdings=1.529958  fee=$10.0000
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $11,665.79
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1400 → 1430  (30 steps)
+[2026-05-07 14:10:12] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 7370.7798  | holdings=1.355352  fee=$10.0000
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $8,585.79
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1415 → 1445  (30 steps)
+[2026-05-07 14:10:12] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 7567.1499  | holdings=1.320180  fee=$10.0000
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $9,290.87
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1430 → 1460  (30 steps)
+[2026-05-07 14:10:12] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 6580.6299  | holdings=1.518092  fee=$10.0000
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $9,933.18
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1445 → 1475  (30 steps)
+[2026-05-07 14:10:12] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 7193.2500  | holdings=1.388802  fee=$10.0000
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $9,201.59
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1460 → 1490  (30 steps)
+[2026-05-07 14:10:12] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 6517.1802  | holdings=1.532872  fee=$10.0000
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,111.65
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1475 → 1505  (30 steps)
+[2026-05-07 14:10:12] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 6589.6201  | holdings=1.516021  fee=$10.0000
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $9,602.88
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1490 → 1520  (30 steps)
+[2026-05-07 14:10:12] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 6596.1099  | holdings=1.514529  fee=$10.0000
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $8,690.90
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1505 → 1535  (30 steps)
+[2026-05-07 14:10:12] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 6317.6099  | holdings=1.581294  fee=$10.0000
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $6,766.12
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1520 → 1550  (30 steps)
+[2026-05-07 14:10:12] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 5648.0298  | holdings=1.768758  fee=$10.0000
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $5,735.17
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1535 → 1565  (30 steps)
+[2026-05-07 14:10:12] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 4017.2686  | holdings=2.486764  fee=$10.0000
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $9,500.46
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:12] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1550 → 1580  (30 steps)
+[2026-05-07 14:10:12] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 3236.7617  | holdings=3.086418  fee=$10.0000
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,965.90
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1565 → 1595  (30 steps)
+[2026-05-07 14:10:13] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 3865.9526  | holdings=2.584098  fee=$10.0000
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $8,967.98
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1580 → 1610  (30 steps)
+[2026-05-07 14:10:13] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 3706.0522  | holdings=2.695591  fee=$10.0000
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $9,848.42
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1595 → 1625  (30 steps)
+[2026-05-07 14:10:13] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 3448.1169  | holdings=2.897234  fee=$10.0000
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $11,157.38
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1610 → 1640  (30 steps)
+[2026-05-07 14:10:13] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 3632.0706  | holdings=2.750497  fee=$10.0000
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,793.97
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1625 → 1655  (30 steps)
+[2026-05-07 14:10:13] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 3854.7854  | holdings=2.591584  fee=$10.0000
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,621.28
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1640 → 1670  (30 steps)
+[2026-05-07 14:10:13] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 3960.9111  | holdings=2.522147  fee=$10.0000
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $12,854.34
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1655 → 1685  (30 steps)
+[2026-05-07 14:10:13] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 4106.6602  | holdings=2.432634  fee=$10.0000
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $12,856.81
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1670 → 1700  (30 steps)
+[2026-05-07 14:10:13] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 5167.7222  | holdings=1.933153  fee=$10.0000
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $15,107.43
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1685 → 1715  (30 steps)
+[2026-05-07 14:10:13] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 5247.3525  | holdings=1.903817  fee=$10.0000
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $16,601.21
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1700 → 1730  (30 steps)
+[2026-05-07 14:10:13] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 7994.4160  | holdings=1.249622  fee=$10.0000
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,179.24
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1715 → 1745  (30 steps)
+[2026-05-07 14:10:13] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 8659.4873  | holdings=1.153648  fee=$10.0000
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $12,901.02
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1730 → 1760  (30 steps)
+[2026-05-07 14:10:13] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 8230.9238  | holdings=1.213716  fee=$10.0000
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $14,341.25
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1745 → 1775  (30 steps)
+[2026-05-07 14:10:13] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 12407.3320  | holdings=0.805169  fee=$10.0000
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $7,631.13
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1760 → 1790  (30 steps)
+[2026-05-07 14:10:13] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 11392.3789  | holdings=0.876902  fee=$10.0000
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,105.05
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:13] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1775 → 1805  (30 steps)
+[2026-05-07 14:10:13] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 9552.8604  | holdings=1.045760  fee=$10.0000
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,845.39
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1790 → 1820  (30 steps)
+[2026-05-07 14:10:14] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 11382.6162  | holdings=0.877654  fee=$10.0000
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $8,878.33
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1805 → 1835  (30 steps)
+[2026-05-07 14:10:14] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 10185.5000  | holdings=0.980806  fee=$10.0000
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $8,324.09
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1820 → 1850  (30 steps)
+[2026-05-07 14:10:14] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 10178.3721  | holdings=0.981493  fee=$10.0000
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $8,427.56
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1835 → 1865  (30 steps)
+[2026-05-07 14:10:14] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 8118.9678  | holdings=1.230452  fee=$10.0000
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,656.58
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1850 → 1880  (30 steps)
+[2026-05-07 14:10:14] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 8321.7568  | holdings=1.200468  fee=$10.0000
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,580.42
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1865 → 1895  (30 steps)
+[2026-05-07 14:10:14] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 9244.9727  | holdings=1.080587  fee=$10.0000
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $7,615.89
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1880 → 1910  (30 steps)
+[2026-05-07 14:10:14] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 9055.5264  | holdings=1.103194  fee=$10.0000
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $8,164.63
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1895 → 1925  (30 steps)
+[2026-05-07 14:10:14] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 7146.1338  | holdings=1.397959  fee=$10.0000
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,236.60
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1910 → 1940  (30 steps)
+[2026-05-07 14:10:14] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 7278.1196  | holdings=1.372607  fee=$10.0000
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $11,090.48
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1925 → 1955  (30 steps)
+[2026-05-07 14:10:14] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 7275.1558  | holdings=1.373166  fee=$10.0000
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $11,543.55
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1940 → 1970  (30 steps)
+[2026-05-07 14:10:14] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 7879.0713  | holdings=1.267916  fee=$10.0000
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $12,420.43
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1955 → 1985  (30 steps)
+[2026-05-07 14:10:14] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 8445.4346  | holdings=1.182888  fee=$10.0000
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $11,430.46
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1970 → 2000  (30 steps)
+[2026-05-07 14:10:14] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 9865.1191  | holdings=1.012659  fee=$10.0000
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $8,210.76
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 1985 → 2015  (30 steps)
+[2026-05-07 14:10:14] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 9924.5156  | holdings=1.006598  fee=$10.0000
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $6,458.65
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:14] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2000 → 2030  (30 steps)
+[2026-05-07 14:10:14] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 7923.6445  | holdings=1.260783  fee=$10.0000
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $9,047.90
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2015 → 2045  (30 steps)
+[2026-05-07 14:10:15] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 6734.8037  | holdings=1.483339  fee=$10.0000
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,557.23
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2030 → 2060  (30 steps)
+[2026-05-07 14:10:15] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 7334.0986  | holdings=1.362131  fee=$10.0000
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $13,555.27
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2045 → 2075  (30 steps)
+[2026-05-07 14:10:15] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 7429.7246  | holdings=1.344599  fee=$10.0000
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $12,346.88
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2060 → 2090  (30 steps)
+[2026-05-07 14:10:15] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 9842.6660  | holdings=1.014969  fee=$10.0000
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $9,798.18
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2075 → 2105  (30 steps)
+[2026-05-07 14:10:15] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 9209.2871  | holdings=1.084775  fee=$10.0000
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,092.34
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2090 → 2120  (30 steps)
+[2026-05-07 14:10:15] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 9758.8525  | holdings=1.023686  fee=$10.0000
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $9,597.54
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2105 → 2135  (30 steps)
+[2026-05-07 14:10:15] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 9648.7178  | holdings=1.035371  fee=$10.0000
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $9,706.48
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2120 → 2150  (30 steps)
+[2026-05-07 14:10:15] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 9252.2773  | holdings=1.079734  fee=$10.0000
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $12,683.66
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2135 → 2165  (30 steps)
+[2026-05-07 14:10:15] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 9525.3633  | holdings=1.048779  fee=$10.0000
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $12,457.79
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2150 → 2180  (30 steps)
+[2026-05-07 14:10:15] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 11779.7734  | holdings=0.848064  fee=$10.0000
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $8,914.69
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2165 → 2195  (30 steps)
+[2026-05-07 14:10:15] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 11592.4893  | holdings=0.861765  fee=$10.0000
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $9,560.72
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2180 → 2210  (30 steps)
+[2026-05-07 14:10:15] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 10169.5674  | holdings=0.982343  fee=$10.0000
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,481.19
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2195 → 2225  (30 steps)
+[2026-05-07 14:10:15] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 10938.2715  | holdings=0.913307  fee=$10.0000
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,724.08
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2210 → 2240  (30 steps)
+[2026-05-07 14:10:15] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 10793.3398  | holdings=0.925571  fee=$10.0000
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $12,911.99
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:15] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2225 → 2255  (30 steps)
+[2026-05-07 14:10:15] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 11916.3350  | holdings=0.838345  fee=$10.0000
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $14,925.90
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2240 → 2270  (30 steps)
+[2026-05-07 14:10:16] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 14133.7070  | holdings=0.706821  fee=$10.0000
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $13,744.41
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2255 → 2285  (30 steps)
+[2026-05-07 14:10:16] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 17817.0898  | holdings=0.560698  fee=$10.0000
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $12,973.40
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2270 → 2300  (30 steps)
+[2026-05-07 14:10:16] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 18699.7656  | holdings=0.534231  fee=$10.0000
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $17,163.39
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2285 → 2315  (30 steps)
+[2026-05-07 14:10:16] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 23869.8320  | holdings=0.418520  fee=$10.0000
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $14,979.36
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2300 → 2330  (30 steps)
+[2026-05-07 14:10:16] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 32782.0234  | holdings=0.304740  fee=$10.0000
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,220.13
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2315 → 2345  (30 steps)
+[2026-05-07 14:10:16] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 36630.0742  | holdings=0.272727  fee=$10.0000
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $13,418.12
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2330 → 2360  (30 steps)
+[2026-05-07 14:10:16] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 35510.2891  | holdings=0.281327  fee=$10.0000
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $14,217.77
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2345 → 2375  (30 steps)
+[2026-05-07 14:10:16] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 52149.0078  | holdings=0.191566  fee=$10.0000
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $11,083.83
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2360 → 2390  (30 steps)
+[2026-05-07 14:10:16] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 48561.1680  | holdings=0.205720  fee=$10.0000
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $12,216.54
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2375 → 2405  (30 steps)
+[2026-05-07 14:10:16] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 58346.6523  | holdings=0.171218  fee=$10.0000
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,390.17
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2390 → 2420  (30 steps)
+[2026-05-07 14:10:16] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 57603.8906  | holdings=0.173426  fee=$10.0000
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $9,821.29
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2405 → 2435  (30 steps)
+[2026-05-07 14:10:16] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 56216.1836  | holdings=0.177707  fee=$10.0000
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $7,736.91
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2420 → 2450  (30 steps)
+[2026-05-07 14:10:16] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 57200.2930  | holdings=0.174649  fee=$10.0000
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $6,407.00
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2435 → 2465  (30 steps)
+[2026-05-07 14:10:16] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 42909.4023  | holdings=0.232816  fee=$10.0000
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $8,927.81
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:16] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2450 → 2480  (30 steps)
+[2026-05-07 14:10:16] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 37575.1797  | holdings=0.265867  fee=$10.0000
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $8,925.72
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2465 → 2495  (30 steps)
+[2026-05-07 14:10:17] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 38053.5039  | holdings=0.262525  fee=$10.0000
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $8,248.94
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2480 → 2510  (30 steps)
+[2026-05-07 14:10:17] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 33897.0469  | holdings=0.294716  fee=$10.0000
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $12,267.90
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2495 → 2525  (30 steps)
+[2026-05-07 14:10:17] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 31533.0684  | holdings=0.316810  fee=$10.0000
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $14,904.97
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2510 → 2540  (30 steps)
+[2026-05-07 14:10:17] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 39974.8945  | holdings=0.249907  fee=$10.0000
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $11,759.36
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2525 → 2555  (30 steps)
+[2026-05-07 14:10:17] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 46004.4844  | holdings=0.217153  fee=$10.0000
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,226.26
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2540 → 2570  (30 steps)
+[2026-05-07 14:10:17] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 47166.6875  | holdings=0.211802  fee=$10.0000
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $8,803.42
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2555 → 2585  (30 steps)
+[2026-05-07 14:10:17] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 48176.3477  | holdings=0.207363  fee=$10.0000
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $11,886.37
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2570 → 2600  (30 steps)
+[2026-05-07 14:10:17] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 43790.8945  | holdings=0.228130  fee=$10.0000
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $14,196.04
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2585 → 2615  (30 steps)
+[2026-05-07 14:10:17] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 61593.9492  | holdings=0.162191  fee=$10.0000
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,456.39
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2600 → 2630  (30 steps)
+[2026-05-07 14:10:17] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 61888.8320  | holdings=0.161418  fee=$10.0000
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $9,240.96
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2615 → 2645  (30 steps)
+[2026-05-07 14:10:17] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 65466.8398  | holdings=0.152596  fee=$10.0000
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $7,131.97
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2630 → 2660  (30 steps)
+[2026-05-07 14:10:17] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 57806.5664  | holdings=0.172818  fee=$10.0000
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $8,224.20
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2645 → 2675  (30 steps)
+[2026-05-07 14:10:17] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 46612.6328  | holdings=0.214320  fee=$10.0000
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $9,419.15
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2660 → 2690  (30 steps)
+[2026-05-07 14:10:17] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 46444.7109  | holdings=0.215094  fee=$10.0000
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $7,988.23
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:17] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2675 → 2705  (30 steps)
+[2026-05-07 14:10:17] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 42591.5703  | holdings=0.234553  fee=$10.0000
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $9,946.93
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2690 → 2720  (30 steps)
+[2026-05-07 14:10:18] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 37784.3320  | holdings=0.264395  fee=$10.0000
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,339.22
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2705 → 2735  (30 steps)
+[2026-05-07 14:10:18] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 42244.4688  | holdings=0.236481  fee=$10.0000
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $8,950.71
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2720 → 2750  (30 steps)
+[2026-05-07 14:10:18] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 37709.7852  | holdings=0.264918  fee=$10.0000
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $12,485.06
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2735 → 2765  (30 steps)
+[2026-05-07 14:10:18] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 39666.7539  | holdings=0.251848  fee=$10.0000
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,105.96
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2750 → 2780  (30 steps)
+[2026-05-07 14:10:18] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 47465.7305  | holdings=0.210468  fee=$10.0000
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $8,258.99
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2765 → 2795  (30 steps)
+[2026-05-07 14:10:18] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 41166.7305  | holdings=0.242672  fee=$10.0000
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $7,049.07
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2780 → 2810  (30 steps)
+[2026-05-07 14:10:18] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 39773.8281  | holdings=0.251170  fee=$10.0000
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $7,190.39
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2795 → 2825  (30 steps)
+[2026-05-07 14:10:18] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 29283.1035  | holdings=0.341152  fee=$10.0000
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $9,675.36
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2810 → 2840  (30 steps)
+[2026-05-07 14:10:18] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 28814.9004  | holdings=0.346696  fee=$10.0000
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $7,290.07
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2825 → 2855  (30 steps)
+[2026-05-07 14:10:18] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 26762.6484  | holdings=0.373281  fee=$10.0000
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $7,454.64
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2840 → 2870  (30 steps)
+[2026-05-07 14:10:18] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 20735.4785  | holdings=0.481783  fee=$10.0000
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,232.95
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2855 → 2885  (30 steps)
+[2026-05-07 14:10:18] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 19323.9141  | holdings=0.516976  fee=$10.0000
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $12,380.36
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2870 → 2900  (30 steps)
+[2026-05-07 14:10:18] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 22930.5488  | holdings=0.435663  fee=$10.0000
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $9,410.72
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2885 → 2915  (30 steps)
+[2026-05-07 14:10:18] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 23957.5293  | holdings=0.416988  fee=$10.0000
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $8,915.68
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:18] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2900 → 2930  (30 steps)
+[2026-05-07 14:10:18] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 20260.0195  | holdings=0.493089  fee=$10.0000
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $9,337.64
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2915 → 2945  (30 steps)
+[2026-05-07 14:10:19] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 21680.5391  | holdings=0.460782  fee=$10.0000
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $8,960.56
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2930 → 2960  (30 steps)
+[2026-05-07 14:10:19] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 18802.0977  | holdings=0.531324  fee=$10.0000
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,278.76
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2945 → 2975  (30 steps)
+[2026-05-07 14:10:19] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 19141.4844  | holdings=0.521903  fee=$10.0000
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $9,676.75
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2960 → 2990  (30 steps)
+[2026-05-07 14:10:19] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 20095.8574  | holdings=0.497117  fee=$10.0000
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $8,257.47
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2975 → 3005  (30 steps)
+[2026-05-07 14:10:19] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 15880.7803  | holdings=0.629062  fee=$10.0000
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,840.93
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 2990 → 3020  (30 steps)
+[2026-05-07 14:10:19] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 16604.4648  | holdings=0.601645  fee=$10.0000
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,105.81
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 3005 → 3035  (30 steps)
+[2026-05-07 14:10:19] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 17133.1523  | holdings=0.583080  fee=$10.0000
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $9,886.17
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 3020 → 3050  (30 steps)
+[2026-05-07 14:10:19] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 16847.7559  | holdings=0.592957  fee=$10.0000
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $13,472.24
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 3035 → 3065  (30 steps)
+[2026-05-07 14:10:19] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 17091.1445  | holdings=0.584513  fee=$10.0000
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $13,303.58
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 3050 → 3080  (30 steps)
+[2026-05-07 14:10:19] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 22934.4316  | holdings=0.435590  fee=$10.0000
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,644.22
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 3065 → 3095  (30 steps)
+[2026-05-07 14:10:19] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 23264.2910  | holdings=0.429413  fee=$10.0000
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $9,326.04
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 3080 → 3110  (30 steps)
+[2026-05-07 14:10:19] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 24188.8438  | holdings=0.413000  fee=$10.0000
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $11,701.94
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 3095 → 3125  (30 steps)
+[2026-05-07 14:10:19] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 20363.0215  | holdings=0.490595  fee=$10.0000
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $13,700.29
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 3110 → 3140  (30 steps)
+[2026-05-07 14:10:19] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 27493.2852  | holdings=0.363361  fee=$10.0000
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,107.81
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:19] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 3125 → 3155  (30 steps)
+[2026-05-07 14:10:19] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 27947.7949  | holdings=0.357452  fee=$10.0000
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,171.29
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 3140 → 3170  (30 steps)
+[2026-05-07 14:10:20] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 27591.3848  | holdings=0.362070  fee=$10.0000
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $9,722.03
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 3155 → 3185  (30 steps)
+[2026-05-07 14:10:20] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 27694.2734  | holdings=0.360724  fee=$10.0000
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $9,825.69
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 3170 → 3200  (30 steps)
+[2026-05-07 14:10:20] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 27225.7266  | holdings=0.366932  fee=$10.0000
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $11,017.99
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 3185 → 3215  (30 steps)
+[2026-05-07 14:10:20] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 26345.9980  | holdings=0.379185  fee=$10.0000
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $11,341.16
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 3200 → 3230  (30 steps)
+[2026-05-07 14:10:20] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 29912.2812  | holdings=0.333977  fee=$10.0000
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $9,988.82
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 3215 → 3245  (30 steps)
+[2026-05-07 14:10:20] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 30342.2656  | holdings=0.329244  fee=$10.0000
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $9,561.94
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 3230 → 3260  (30 steps)
+[2026-05-07 14:10:20] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 29771.8027  | holdings=0.335552  fee=$10.0000
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $8,787.98
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 3245 → 3275  (30 steps)
+[2026-05-07 14:10:20] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 29041.8555  | holdings=0.343986  fee=$10.0000
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $8,879.12
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 3260 → 3290  (30 steps)
+[2026-05-07 14:10:20] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 26124.1406  | holdings=0.382405  fee=$10.0000
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,405.67
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 3275 → 3305  (30 steps)
+[2026-05-07 14:10:20] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 25779.9824  | holdings=0.387510  fee=$10.0000
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,772.54
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 3290 → 3320  (30 steps)
+[2026-05-07 14:10:20] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 27132.0078  | holdings=0.368200  fee=$10.0000
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,574.63
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 3305 → 3335  (30 steps)
+[2026-05-07 14:10:20] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 27415.9121  | holdings=0.364387  fee=$10.0000
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $12,656.00
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 3320 → 3350  (30 steps)
+[2026-05-07 14:10:20] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 29682.9492  | holdings=0.336557  fee=$10.0000
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $12,313.17
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 3335 → 3365  (30 steps)
+[2026-05-07 14:10:20] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 35082.1953  | holdings=0.284760  fee=$10.0000
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $11,384.24
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:20] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 3350 → 3380  (30 steps)
+[2026-05-07 14:10:20] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 37386.5469  | holdings=0.267208  fee=$10.0000
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $11,389.37
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 3365 → 3395  (30 steps)
+[2026-05-07 14:10:21] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 41980.0977  | holdings=0.237970  fee=$10.0000
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,698.64
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 3380 → 3410  (30 steps)
+[2026-05-07 14:10:21] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 42270.5273  | holdings=0.236335  fee=$10.0000
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,101.58
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 3395 → 3425  (30 steps)
+[2026-05-07 14:10:21] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 42848.1758  | holdings=0.233149  fee=$10.0000
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,043.06
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 3410 → 3440  (30 steps)
+[2026-05-07 14:10:21] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 41262.0586  | holdings=0.242111  fee=$10.0000
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $12,628.56
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]   [Robustness] Investment Horizon Sensitivity …
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 20 → 27  (7 steps)
+[2026-05-07 14:10:21] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 336.1870  | holdings=29.715604  fee=$10.0000
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $11,601.39
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]     Horizon   7d  → CumReturn=16.01%  MaxDD=-0.95%
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 20 → 34  (14 steps)
+[2026-05-07 14:10:21] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 336.1870  | holdings=29.715604  fee=$10.0000
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $11,376.47
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]     Horizon  14d  → CumReturn=13.76%  MaxDD=-4.57%
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 20 → 50  (30 steps)
+[2026-05-07 14:10:21] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 336.1870  | holdings=29.715604  fee=$10.0000
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $10,088.03
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]     Horizon  30d  → CumReturn=0.88%  MaxDD=-18.74%
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 20 → 80  (60 steps)
+[2026-05-07 14:10:21] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 336.1870  | holdings=29.715604  fee=$10.0000
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $11,198.44
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]     Horizon  60d  → CumReturn=11.98%  MaxDD=-18.74%
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 20 → 110  (90 steps)
+[2026-05-07 14:10:21] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 336.1870  | holdings=29.715604  fee=$10.0000
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $7,850.71
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]     Horizon  90d  → CumReturn=-21.49%  MaxDD=-37.63%
+[2026-05-07 14:10:21] [INFO    ] [backtest_BTC_20260507_140618]   Backtest range: idx 20 → 200  (180 steps)
+[2026-05-07 14:10:21] [DEBUG   ] [backtest_BTC_20260507_140618]     BUY  @ 336.1870  | holdings=29.715604  fee=$10.0000
+[2026-05-07 14:10:22] [INFO    ] [backtest_BTC_20260507_140618]   Final portfolio value : $7,538.76
+[2026-05-07 14:10:22] [INFO    ] [backtest_BTC_20260507_140618]   Total trades executed : 0
+[2026-05-07 14:10:22] [INFO    ] [backtest_BTC_20260507_140618]   Trades won            : 0
+[2026-05-07 14:10:22] [INFO    ] [backtest_BTC_20260507_140618]     Horizon 180d  → CumReturn=-24.61%  MaxDD=-57.95%
+[2026-05-07 14:10:22] [INFO    ] [backtest_BTC_20260507_140618]   Saved JSON metrics  → ../system-evaluation-matrics/results/metrics_json/BTC_metrics_20260507_141022.json
+[2026-05-07 14:10:22] [INFO    ] [backtest_BTC_20260507_140618]   Saved CSV  metrics  → ../system-evaluation-matrics/results/metrics_csv/BTC_metrics_20260507_141022.csv
+[2026-05-07 14:10:22] [INFO    ] [backtest_BTC_20260507_140618]   Saved trade log     → ../system-evaluation-matrics/results/metrics_csv/BTC_trade_log_20260507_141022.csv
+[2026-05-07 14:10:22] [INFO    ] [backtest_BTC_20260507_140618]   Saved equity curve  → ../system-evaluation-matrics/results/metrics_csv/BTC_equity_curve_20260507_141022.csv
+[2026-05-07 14:10:22] [INFO    ] [backtest_BTC_20260507_140618]   Saved horizon sens. → ../system-evaluation-matrics/results/robustness/BTC_horizon_sensitivity_20260507_141022.csv
+[2026-05-07 14:10:22] [INFO    ] [backtest_BTC_20260507_140618]   Saved benchmarks    → ../system-evaluation-matrics/results/benchmarks/BTC_benchmarks_20260507_141022.csv
+[2026-05-07 14:10:22] [INFO    ] [backtest_BTC_20260507_140618] ======================================================================
+[2026-05-07 14:10:22] [INFO    ] [backtest_BTC_20260507_140618]   Evaluation complete for BTC
+[2026-05-07 14:10:22] [INFO    ] [backtest_BTC_20260507_140618] ======================================================================
