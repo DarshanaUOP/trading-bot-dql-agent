@@ -160,7 +160,7 @@ def run_episode(env, agent, data, asset, trial, trade_log_writer):
             action = 0
 
         # Step — use episode=trial so CSV aligns
-        next_state, reward, done = env.step(action, trial)
+        next_state, profit, done = env.step(action, trial)
         step += 1
 
         price       = env.data.iloc[env.step_index - 1]['Open']
@@ -177,8 +177,8 @@ def run_episode(env, agent, data, asset, trial, trade_log_writer):
             buy_count += 1
         elif side == Constants.SELL:
             sell_count += 1
-            profits.append(reward)
-            if reward > 0:
+            profits.append(profit)
+            if profit > 0:
                 winning_trades += 1
         else:
             hold_count += 1
@@ -563,7 +563,7 @@ def evaluate_asset(asset, dirs):
     # 1. Full single-run episode (for rolling window + detailed metrics)
     # ==================================================================
     log_fh, log_writer = open_trade_log(dirs, asset)
-    full_env = TradingEnvironment(data,asset)
+    full_env = TradingEnvironment(data, asset)
     ep = run_episode(full_env, agent, data, asset, trial=1,
                      trade_log_writer=log_writer)
     log_fh.close()
