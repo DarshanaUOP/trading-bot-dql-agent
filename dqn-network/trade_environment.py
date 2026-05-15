@@ -11,11 +11,12 @@ from constant import Constants
 
 class TradingEnvironment:
 
-    def __init__(self, data):
+    def __init__(self, data, trade_asset):
         self.data = data
+        self.trade_asset = trade_asset
         self.reset()
 
-    def reset(self, start_index=0 , trade_asset=Constants.BTC):
+    def reset(self, start_index=0):
         """
         Reset the environment for a new episode.
         start_index: row to begin from (randomised by the trainer to reduce overfitting).
@@ -27,9 +28,9 @@ class TradingEnvironment:
         self.wallet = Wallet({Constants.USD: Constants.INITIAL_BALANCE_USD, Constants.BTC: 0})
          # add asset to wallet only if it is not already present
         try:
-            self.wallet.get_balance(trade_asset)
+            self.wallet.get_balance(self.trade_asset)
         except KeyError:
-            self.add_asset(trade_asset, 0)
+            self.add_asset(self.trade_asset, 0)
 
         # Initialize data logger
         csv_headers = [
@@ -42,9 +43,9 @@ class TradingEnvironment:
 
         self.dca = 0.0
         self.total_profit = 0.0
-        return self.get_state(trade_asset)
+        return self.get_state()
 
-    def get_state(self, trade_asset_name):
+    def get_state(self):
         row = self.data.iloc[self.step_index]
 
         price           = row['Open']
@@ -53,7 +54,7 @@ class TradingEnvironment:
         norm_stock_d    = row['norm_stock_d']
 
         remaining_balance = self.wallet.get_balance(Constants.USD)
-        asset_balance      = self.wallet.get_balance(trade_asset_name)
+        asset_balance      = self.wallet.get_balance(self.trade_asset)
 
         # How far DCA is below/above current price  (0 when no position)
         norm_dca = (self.dca - price) / price if self.dca > 0 else 0.0
@@ -75,7 +76,7 @@ class TradingEnvironment:
 
         return state
 
-    def step(self, action, episode, trade_asset_name):
+    def step(self, action, episode):
         current_price = self.data.iloc[self.step_index]['Open']
         self.side = Utills.get_action(action)
 
@@ -88,7 +89,7 @@ class TradingEnvironment:
                 cost = available_funds
 
         elif self.side == Constants.SELL:
-            available_asset  = self.wallet.get_balance(trade_asset_name)
+            available_asset  = self.wallet.get_balance(self.trade_asset)
             required_cost    = available_asset * current_price
             if required_cost < Constants.FIXED_TRADE_COST:
                 cost = required_cost
@@ -96,7 +97,7 @@ class TradingEnvironment:
         order = Order(
             order_id = self.step_index,
             date     = self.data.iloc[self.step_index]['Date'],
-            symbol   = trade_asset_name,
+            symbol   = self.trade_asset,
             price    = current_price,
             cost     = cost,
             side     = self.side,
@@ -119,10 +120,10 @@ class TradingEnvironment:
 
         # Update wallet balances
         if self.side == Constants.SELL:
-            self.wallet.withdraw(trade_asset_name, trade_asset)
+            self.wallet.withdraw(self.trade_asset, trade_asset)
             self.wallet.deposit(Constants.USD, cost + profit)
         if self.side == Constants.BUY:
-            self.wallet.deposit(trade_asset_name, trade_asset)
+            self.wallet.deposit(self.trade_asset, trade_asset)
             self.wallet.withdraw(Constants.USD, cost + profit)
 
         self.step_index += 1
@@ -134,7 +135,7 @@ class TradingEnvironment:
                 and self.trade_session_status.is_new_session)
         )
 
-        next_state = self.get_state(trade_asset_name)
+        next_state = self.get_state(self.trade_asset)
         self.append_log(episode, order, remaining_funds)
 
         # Return raw profit — reward shaping is done in main_trainer
