@@ -78,8 +78,8 @@ def compute_reward(profit, action, current_price, dca, asset_balance):
 def main():
     trade_asset = Constants.BTC
     data        = load_data(DATA_FILE)
-    env         = TradingEnvironment(data)
-    state_size  = env.get_state(trade_asset).shape[0]   # auto-picks up the new btc_held feature
+    env         = TradingEnvironment(data, trade_asset)
+    state_size  = env.get_state().shape[0]   # auto-picks up the new btc_held feature
     action_size = 3                           # 0=HOLD  1=BUY  2=SELL
 
     os.makedirs(MODEL_DIR, exist_ok=True)
@@ -122,7 +122,7 @@ def main():
             elif action == 1 and env.wallet.get_balance(Constants.USD) < Constants.FIXED_TRADE_COST:
                 action = 0   # force HOLD when broke
 
-            next_state, profit, done = env.step(action, episode, trade_asset)
+            next_state, profit, done = env.step(action, episode)
 
             total_profit += profit
 
