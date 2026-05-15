@@ -545,7 +545,7 @@ def evaluate_asset(asset, dirs):
     print(f"  Loaded {len(data)} rows from {data_path}")
 
     # ---- Load model ----
-    env        = TradingEnvironment(data)
+    env        = TradingEnvironment(data,asset)
     state_size = env.get_state().shape[0]
     action_size = 3
     agent = DQNAgent(state_size, action_size)
@@ -563,7 +563,7 @@ def evaluate_asset(asset, dirs):
     # 1. Full single-run episode (for rolling window + detailed metrics)
     # ==================================================================
     log_fh, log_writer = open_trade_log(dirs, asset)
-    full_env = TradingEnvironment(data)
+    full_env = TradingEnvironment(data,asset)
     ep = run_episode(full_env, agent, data, asset, trial=1,
                      trade_log_writer=log_writer)
     log_fh.close()
