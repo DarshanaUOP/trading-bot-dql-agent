@@ -160,7 +160,7 @@ def run_episode(env, agent, data, asset, trial, trade_log_writer):
             action = 0
 
         # Step — use episode=trial so CSV aligns
-        next_state, reward, done = env.step(action, trial, asset)
+        next_state, reward, done = env.step(action, trial)
         step += 1
 
         price       = env.data.iloc[env.step_index - 1]['Open']
