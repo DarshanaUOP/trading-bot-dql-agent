@@ -135,7 +135,7 @@ class TradingEnvironment:
                 and self.trade_session_status.is_new_session)
         )
 
-        next_state = self.get_state(self.trade_asset)
+        next_state = self.get_state()
         self.append_log(episode, order, remaining_funds)
 
         # Return raw profit — reward shaping is done in main_trainer
