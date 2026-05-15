@@ -446,7 +446,7 @@ def horizon_sensitivity(data, agent, asset, dirs, env_class):
     for frac in HORIZON_SPLITS:
         n    = max(2, int(full_len * frac))
         sub  = data.iloc[:n].reset_index(drop=True)
-        sub_env = env_class(sub)
+        sub_env = env_class(sub,asset)
         ep = run_episode(sub_env, agent, sub, asset, trial=0,
                          trade_log_writer=None)
         pv   = ep['portfolio_values']
@@ -481,7 +481,7 @@ def randomised_trials(data, agent, asset, dirs, env_class, n=N_RANDOM_TRIALS):
         max_start = max(0, len(data) // 4)
         start_idx = random.randint(0, max_start)
         sub  = data.iloc[start_idx:].reset_index(drop=True)
-        env  = env_class(sub)
+        env  = env_class(sub,asset)
         ep   = run_episode(env, agent, sub, asset, trial=t,
                            trade_log_writer=log_writer)
 
