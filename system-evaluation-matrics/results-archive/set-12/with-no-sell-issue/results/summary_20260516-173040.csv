@@ -1,0 +1,5 @@
+asset,cumulative_return_pct,roi_pct,hit_ratio_pct,total_profit,sharpe_ratio,sortino_ratio,calmar_ratio,sterling_ratio,max_drawdown_pct,annualised_return_pct,mae,mse,rmse,mean_cum_return_trials,std_cum_return_trials,bah_cum_return,heuristic_cum_return
+BNB,5190.8783,0.0,0.0,0.0,1.1288,1.6556,1.1776,1.182,-75.87,89.3447,0.0,0.0,0.0,2181.6042,1115.1108,17971.2063,0.0
+BTC,14743.682,0.0,0.0,0.0,1.117,1.4593,0.8437,0.8442,-83.3831,70.354,0.0,0.0,0.0,16861.7848,4957.6432,13363.6139,0.0
+AVAX,1027.5771,0.0,0.0,0.0,1.1736,1.9376,1.1268,1.1272,-93.4845,105.3413,0.0,0.0,0.0,351.1648,296.2192,912.1783,0.0
+ETH,253.8451,0.0,0.0,0.0,0.6761,0.9052,0.2429,0.243,-92.7915,22.5418,0.0,0.0,0.0,1007.6157,590.4668,529.7572,0.0

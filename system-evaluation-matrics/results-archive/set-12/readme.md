@@ -1,0 +1,1 @@
+No sell issue due to backtesting script (backtesting_2.py) has not updated the state from `env.step()`
