@@ -1,9 +1,34 @@
 import os
+import sys
 import pandas as pd
 import matplotlib.pyplot as plt
+import tkinter as tk
+from tkinter import filedialog
+
+
+def select_log_directory():
+    root = tk.Tk()
+    root.withdraw()
+    root.wm_attributes("-topmost", True)
+    default_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "../logs"))
+    if not os.path.isdir(default_dir):
+        default_dir = os.getcwd()
+
+    directory = filedialog.askdirectory(
+        title="Select log directory",
+        initialdir=default_dir
+    )
+    root.destroy()
+
+    if not directory:
+        print("No directory selected. Exiting.")
+        sys.exit(1)
+
+    return directory
+
 
 # Directory containing CSV files
-log_dir = './../logs'
+log_dir = select_log_directory()
 
 # Check if directory exists
 if not os.path.exists(log_dir):
