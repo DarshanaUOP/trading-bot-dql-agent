@@ -53,7 +53,7 @@ TRADE_ASSETS = [ 'BNB' , 'BTC', 'AVAX', 'ETH']
 MODELS_DIR   = '../dqn-network/models/model_best.h5'
 DATA_FILE    = '../dataset/calculated-data/set2/{ASSET}-USD-calculated.csv'
 
-OUTPUT_ROOT  = '../system-evaluation-metrics'
+OUTPUT_ROOT  = '../system-evaluation-matrics/results'
 
 # Robustness / sensitivity settings
 N_RANDOM_TRIALS     = 10     # number of randomised start-index trials
