@@ -3,9 +3,35 @@ import matplotlib.pyplot as plt
 from datetime import datetime
 import argparse
 import os
+import sys
+import tkinter as tk
+from tkinter import filedialog
 
-def main(file_name):
-    if os.path.isabs(file_name) or os.path.isfile(file_name):
+def select_log_file():
+    root = tk.Tk()
+    root.withdraw()
+    root.wm_attributes("-topmost", True)
+    default_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "../logs"))
+    if not os.path.isdir(default_dir):
+        default_dir = os.getcwd()
+
+    file_path = filedialog.askopenfilename(
+        title="Select log CSV file",
+        initialdir=default_dir,
+        filetypes=[("CSV files", "*.csv"), ("All files", "*.*")]
+    )
+    root.destroy()
+
+    if not file_path:
+        print("No file selected. Exiting.")
+        sys.exit(1)
+
+    return file_path
+
+def main(file_name=None):
+    if not file_name:
+        file_path = select_log_file()
+    elif os.path.isabs(file_name) or os.path.isfile(file_name):
         file_path = file_name
     else:
         file_path = os.path.join("../logs", file_name)
@@ -33,7 +59,7 @@ def main(file_name):
 
     # Create subplots
     fig, axs = plt.subplots(nrows=2, ncols=1, figsize=(10, 8), sharex=True)
-    fig.suptitle('Data from ' + file_name)
+    fig.suptitle(file_name)
 
     # Plot Price with BUY/SELL markers
     for dt, pr, sd in zip(dates, prices, side):
@@ -62,6 +88,11 @@ def main(file_name):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Plot trading data from a CSV log file.")
-    parser.add_argument("file", help="CSV file name inside the 'logs' directory")
+    parser.add_argument(
+        "file",
+        nargs="?",
+        default=None,
+        help="CSV file name inside the 'logs' directory (leave empty to browse)"
+    )
     args = parser.parse_args()
     main(args.file)
