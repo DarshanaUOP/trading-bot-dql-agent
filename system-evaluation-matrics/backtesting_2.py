@@ -197,7 +197,11 @@ def run_episode(env, agent, data, asset, trial, trade_log_writer):
             )
             log_step(trade_log_writer, trial, step, env, fake_order,
                      usd_bal, env.total_profit, price)
+        
+        # update the state
+        state = next_state
 
+        # update partfolio values
         prev_portfolio = port_val
 
     return {
