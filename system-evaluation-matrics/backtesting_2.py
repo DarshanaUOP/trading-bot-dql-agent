@@ -53,7 +53,7 @@ TRADE_ASSETS = [ 'BNB' , 'BTC', 'AVAX', 'ETH']
 MODELS_DIR   = '../dqn-network/models/model_best.h5'
 DATA_FILE    = '../dataset/calculated-data/set2/{ASSET}-USD-calculated.csv'
 
-OUTPUT_ROOT  = '../system-evaluation-metrics'
+OUTPUT_ROOT  = '../system-evaluation-matrics/results'
 
 # Robustness / sensitivity settings
 N_RANDOM_TRIALS     = 10     # number of randomised start-index trials
@@ -160,7 +160,7 @@ def run_episode(env, agent, data, asset, trial, trade_log_writer):
             action = 0
 
         # Step — use episode=trial so CSV aligns
-        next_state, reward, done = env.step(action, trial, asset)
+        next_state, profit, done = env.step(action, trial)
         step += 1
 
         price       = env.data.iloc[env.step_index - 1]['Open']
@@ -177,8 +177,8 @@ def run_episode(env, agent, data, asset, trial, trade_log_writer):
             buy_count += 1
         elif side == Constants.SELL:
             sell_count += 1
-            profits.append(reward)
-            if reward > 0:
+            profits.append(profit)
+            if profit > 0:
                 winning_trades += 1
         else:
             hold_count += 1
@@ -197,7 +197,11 @@ def run_episode(env, agent, data, asset, trial, trade_log_writer):
             )
             log_step(trade_log_writer, trial, step, env, fake_order,
                      usd_bal, env.total_profit, price)
+        
+        # update the state
+        state = next_state
 
+        # update partfolio values
         prev_portfolio = port_val
 
     return {
@@ -446,7 +450,7 @@ def horizon_sensitivity(data, agent, asset, dirs, env_class):
     for frac in HORIZON_SPLITS:
         n    = max(2, int(full_len * frac))
         sub  = data.iloc[:n].reset_index(drop=True)
-        sub_env = env_class(sub)
+        sub_env = env_class(sub,asset)
         ep = run_episode(sub_env, agent, sub, asset, trial=0,
                          trade_log_writer=None)
         pv   = ep['portfolio_values']
@@ -481,7 +485,7 @@ def randomised_trials(data, agent, asset, dirs, env_class, n=N_RANDOM_TRIALS):
         max_start = max(0, len(data) // 4)
         start_idx = random.randint(0, max_start)
         sub  = data.iloc[start_idx:].reset_index(drop=True)
-        env  = env_class(sub)
+        env  = env_class(sub,asset)
         ep   = run_episode(env, agent, sub, asset, trial=t,
                            trade_log_writer=log_writer)
 
@@ -545,7 +549,7 @@ def evaluate_asset(asset, dirs):
     print(f"  Loaded {len(data)} rows from {data_path}")
 
     # ---- Load model ----
-    env        = TradingEnvironment(data)
+    env        = TradingEnvironment(data,asset)
     state_size = env.get_state().shape[0]
     action_size = 3
     agent = DQNAgent(state_size, action_size)
@@ -563,7 +567,7 @@ def evaluate_asset(asset, dirs):
     # 1. Full single-run episode (for rolling window + detailed metrics)
     # ==================================================================
     log_fh, log_writer = open_trade_log(dirs, asset)
-    full_env = TradingEnvironment(data)
+    full_env = TradingEnvironment(data, asset)
     ep = run_episode(full_env, agent, data, asset, trial=1,
                      trade_log_writer=log_writer)
     log_fh.close()
