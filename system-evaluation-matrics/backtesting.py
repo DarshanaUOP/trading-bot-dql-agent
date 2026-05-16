@@ -4,7 +4,7 @@ backtesting.py
 Quantitative back-testing framework for the DQN trading agent.
 
 Output directory layout (created automatically):
-    ../system-evaluation-metrics/
+    ../system-evaluation-metrics/results
     ├── logs/
     │   └── <ASSET>_<timestamp>_trade-log.csv      # per-step trade logs
     ├── trials/
