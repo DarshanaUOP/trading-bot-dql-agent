@@ -5,7 +5,10 @@ import argparse
 import os
 
 def main(file_name):
-    file_path = os.path.join("../logs", file_name)
+    if os.path.isabs(file_name) or os.path.isfile(file_name):
+        file_path = file_name
+    else:
+        file_path = os.path.join("../logs", file_name)
 
     # Read CSV file
     with open(file_path, 'r') as file:
