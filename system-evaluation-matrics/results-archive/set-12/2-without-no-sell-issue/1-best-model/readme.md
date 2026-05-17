@@ -1,0 +1,1 @@
+used best model for training trial 12 (set-12)

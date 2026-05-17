@@ -1,0 +1,1 @@
+only BTC BNB AVAX ETH used

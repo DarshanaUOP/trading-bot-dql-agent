@@ -1,0 +1,1 @@
+TRADE_ASSETS = [ 'ADA' , 'AVAX' , 'BNB' , 'BTC' , 'DOGE' , 'ETH' , 'SOL', 'TRX' , 'XRP'] used
