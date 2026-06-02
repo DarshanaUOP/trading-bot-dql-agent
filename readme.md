@@ -17,3 +17,9 @@ Branch naming conventions:
 
 * Feature development: `feature/xxxx`
 * Bug fixes: `bug-fix/xxxx`
+
+## Related repositories
+
+- Research proposal: [DarshanaUOP/msc-research-proposal](https://github.com/DarshanaUOP/msc-research-proposal)
+- PG Dip Report: [DarshanaUOP/pg-dip-report](https://github.com/DarshanaUOP/pg-dip-report)
+- Research Thesis: [DarshanaUOP/msc-research-thesis](https://github.com/DarshanaUOP/msc-research-thesis)
