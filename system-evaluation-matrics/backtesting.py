@@ -61,7 +61,7 @@ N_RANDOM_TRIALS     = 10     # number of randomised start-index trials
 ROLLING_WINDOW_DAYS = 30     # rows per rolling window slice
 HORIZON_SPLITS      = [0.25, 0.50, 0.75, 1.00]   # fraction of dataset used
 
-RISK_FREE_RATE      = 0.0    # annualised, used for Sharpe / Sortino
+RISK_FREE_RATE      = 0.01    # annualised, used for Sharpe / Sortino
 TRADING_DAYS_YEAR   = 365    # crypto trades 24/7
 
 # ===========================================================================
