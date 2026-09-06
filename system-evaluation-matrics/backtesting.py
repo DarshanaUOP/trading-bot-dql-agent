@@ -44,6 +44,7 @@ from trade_environment  import TradingEnvironment
 from agent              import DQNAgent
 from constant           import Constants
 from utills             import Utills
+from action_guard       import sanitize_action
 
 # ===========================================================================
 # Configuration
@@ -153,12 +154,7 @@ def run_episode(env, agent, data, asset, trial, trade_log_writer):
 
     while not done:
         action = agent.act(state)
-
-        # Guard rails identical to trainer
-        if (action == 0 or action == 2) and env.wallet.get_balance(asset) == 0:
-            action = 1
-        elif action == 1 and env.wallet.get_balance(Constants.USD) == 0:
-            action = 0
+        action = sanitize_action(action, env.wallet, asset)
 
         # Step — use episode=trial so CSV aligns
         next_state, profit, done = env.step(action, trial)

@@ -8,6 +8,7 @@ from trade_environment import TradingEnvironment
 from agent import DQNAgent
 from tqdm import trange, tqdm
 from constant import Constants
+from action_guard import sanitize_action
 
 DATA_FILE        = "../dataset/calculated-data/set2/BTC-USD-calculated.csv"
 EPISODES         = 100   # Total training episodes
@@ -115,12 +116,7 @@ def main():
 
         while not done:
             action = agent.act(state)
-
-            # Hard-block invalid actions before they reach the environment
-            if action in (0, 2) and env.wallet.get_balance(trade_asset) == 0:
-                action = 1   # force BUY when holding nothing
-            elif action == 1 and env.wallet.get_balance(Constants.USD) < Constants.FIXED_TRADE_COST:
-                action = 0   # force HOLD when broke
+            action = sanitize_action(action, env.wallet, trade_asset)
 
             next_state, profit, done = env.step(action, episode)
 
