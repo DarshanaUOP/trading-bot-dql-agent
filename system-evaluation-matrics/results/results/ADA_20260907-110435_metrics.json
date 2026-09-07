@@ -1,0 +1,106 @@
+{
+  "asset": "ADA",
+  "timestamp": "2026-09-07T11:04:35.675183",
+  "n_steps": 2269,
+  "profitability": {
+    "cumulative_return_pct": 532.1909,
+    "roi_pct": 532.1882,
+    "hit_ratio_pct": 87.8523,
+    "total_profit": 5321.8816,
+    "final_portfolio_value": 6321.9093
+  },
+  "risk_adjusted_ratios": {
+    "sharpe_ratio": 0.7572,
+    "sortino_ratio": 1.0644,
+    "calmar_ratio": 0.4091,
+    "sterling_ratio": 0.4105
+  },
+  "risk_metrics": {
+    "max_drawdown_pct": -84.4111,
+    "annualised_return_pct": 34.5326
+  },
+  "error_metrics": {
+    "mae": 5.22672,
+    "mse": 43.988525,
+    "rmse": 6.632385
+  },
+  "statistical_significance": {
+    "t_stat": 39.93720205756976,
+    "t_pvalue": 2.5551644790279597e-211,
+    "wilcoxon_stat": 24028.0,
+    "wilcoxon_pvalue": 7.307826248638777e-141,
+    "shapiro_stat": 0.7629414200782776,
+    "shapiro_pvalue": 4.839303038497151e-36
+  },
+  "trade_counts": {
+    "buy": 374,
+    "sell": 1029,
+    "hold": 866
+  },
+  "robustness": {
+    "n_trials": 10,
+    "mean_cum_return_pct": 216.2003,
+    "std_cum_return_pct": 164.8412,
+    "mean_sharpe": 0.6897,
+    "std_sharpe": 0.1766,
+    "mean_max_drawdown": -63.3983,
+    "std_max_drawdown": 15.7443
+  },
+  "horizon_sensitivity": [
+    {
+      "horizon_fraction": 0.25,
+      "n_steps": 567,
+      "final_portfolio": 755.1501,
+      "cumulative_return": -24.485,
+      "max_drawdown_pct": -81.7695,
+      "annualised_return": -16.5653,
+      "sharpe": 0.1502
+    },
+    {
+      "horizon_fraction": 0.5,
+      "n_steps": 1135,
+      "final_portfolio": 2571.8561,
+      "cumulative_return": 157.1856,
+      "max_drawdown_pct": -84.4111,
+      "annualised_return": 35.5333,
+      "sharpe": 0.7796
+    },
+    {
+      "horizon_fraction": 0.75,
+      "n_steps": 1702,
+      "final_portfolio": 6321.2732,
+      "cumulative_return": 532.1273,
+      "max_drawdown_pct": -84.4111,
+      "annualised_return": 48.5376,
+      "sharpe": 0.8786
+    },
+    {
+      "horizon_fraction": 1.0,
+      "n_steps": 2270,
+      "final_portfolio": 6321.9093,
+      "cumulative_return": 532.1909,
+      "max_drawdown_pct": -84.4111,
+      "annualised_return": 34.5326,
+      "sharpe": 0.7572
+    }
+  ],
+  "benchmarks": {
+    "buy_and_hold": {
+      "final_value": 5135.3432,
+      "cumulative_return": 413.5343,
+      "total_profit": 4135.3432
+    },
+    "heuristic_rsi_macd": {
+      "final_value": 1000.0,
+      "cumulative_return": 0.0,
+      "total_profit": 0,
+      "hit_ratio": 0.0,
+      "max_drawdown_pct": 0.0
+    },
+    "dqn_agent": {
+      "cumulative_return": 532.1909,
+      "total_profit": 5321.8816,
+      "final_value": 6321.9093
+    }
+  }
+}
