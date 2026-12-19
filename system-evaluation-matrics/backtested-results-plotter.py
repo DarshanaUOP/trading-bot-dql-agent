@@ -1,6 +1,8 @@
 import argparse
 import sys
 from pathlib import Path
+import tkinter as tk
+from tkinter import filedialog
 
 import matplotlib
 matplotlib.use("Agg")
@@ -81,19 +83,40 @@ def format_value(value, metric):
     return f"{value:.3f}"
 
 
-def find_default_csv():
+def select_csv_file():
     script_dir = Path(__file__).resolve().parent
-    candidates = sorted(script_dir.rglob("summary_*.csv"), key=lambda p: p.stat().st_mtime, reverse=True)
-    if candidates:
-        return candidates[0]
-    return script_dir / "results" / "results" / "summary.csv"
+    candidates = sorted(
+        script_dir.rglob("summary*.csv"),
+        key=lambda path: path.stat().st_mtime,
+        reverse=True,
+    )
+    initial_dir = candidates[0].parent if candidates else script_dir
+    initial_file = candidates[0].name if candidates else ""
+
+    root = tk.Tk()
+    root.withdraw()
+    root.wm_attributes("-topmost", True)
+    try:
+        selected = filedialog.askopenfilename(
+            title="Select backtest summary CSV",
+            initialdir=str(initial_dir),
+            initialfile=initial_file,
+            filetypes=[("Summary CSV files", "summary*.csv")],
+        )
+    finally:
+        root.destroy()
+    return Path(selected) if selected else None
 
 
 def main():
     parser = argparse.ArgumentParser(description="Generate cross-asset backtest result plots.")
-    parser.add_argument("csv", nargs="?", type=Path, default=find_default_csv(), help="Summary CSV path")
+    parser.add_argument("csv", nargs="?", type=Path, help="Summary CSV path (opens a file selector if omitted)")
     args = parser.parse_args()
-    csv_path = args.csv.expanduser().resolve()
+    csv_path = args.csv if args.csv else select_csv_file()
+    if csv_path is None:
+        print("No summary CSV selected. Exiting.")
+        return
+    csv_path = csv_path.expanduser().resolve()
 
     if not csv_path.is_file():
         raise FileNotFoundError(f"CSV could not be found: {csv_path}")
