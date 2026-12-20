@@ -232,16 +232,17 @@ def main():
         width = 0.8 / len(bar_metrics)
         for k, metric in enumerate(bar_metrics):
             values = work.reindex(sorted_assets)[metric].to_numpy(dtype=float)
+            percent_values = values * 100
             offsets = x + (k - (len(bar_metrics) - 1) / 2) * width
-            bars = ax.bar(offsets, np.nan_to_num(values, nan=0.0), width,
+            bars = ax.bar(offsets, np.nan_to_num(percent_values, nan=0.0), width,
                           label=metric, color=palette[k], edgecolor="#333333", linewidth=0.5)
-            for bar, value in zip(bars, values):
+            for bar, value in zip(bars, percent_values):
                 if np.isnan(value):
                     ax.text(bar.get_x() + bar.get_width() / 2, 0, "N/A",
                             ha="center", va="bottom", fontsize=8, color="#9C0006")
                 else:
                     label_y = (0, 8) if bar.get_height() >= 0 else (0, -8)
-                    ax.annotate(f"{value * 100:.2f}",
+                    ax.annotate(f"{value:.2f}",
                                 xy=(bar.get_x() + bar.get_width() / 2, bar.get_height()),
                                 xytext=label_y, textcoords="offset points",
                                 ha="center", va="bottom" if bar.get_height() >= 0 else "top",
