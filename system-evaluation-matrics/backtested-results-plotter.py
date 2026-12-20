@@ -279,7 +279,7 @@ def main():
                                 xy=(bar.get_x() + bar.get_width() / 2, bar.get_height()),
                                 xytext=label_y, textcoords="offset points",
                                 ha="center", va="bottom" if bar.get_height() >= 0 else "top",
-                                fontsize=8)
+                                fontsize=8, rotation=90)
         ax.axhline(0, color="#333333", linewidth=0.8)
         ax.set_xticks(x, labels=sorted_assets, rotation=0)
         ax.set_xlabel("Asset")
