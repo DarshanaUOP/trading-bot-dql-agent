@@ -263,12 +263,16 @@ def main():
                     ax.text(bar.get_x() + bar.get_width() / 2, 0, "N/A",
                             ha="center", va="bottom", fontsize=8, color="#9C0006")
                 else:
-                    ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height(),
-                            f"{value:.2%}", ha="center", va="bottom", fontsize=8,
-                            rotation=90 if len(sorted_assets) > 8 else 0)
+                    label_y = (0, 8) if bar.get_height() >= 0 else (0, -8)
+                    ax.annotate(f"{value * 100:.2f}",
+                                xy=(bar.get_x() + bar.get_width() / 2, bar.get_height()),
+                                xytext=label_y, textcoords="offset points",
+                                ha="center", va="bottom" if bar.get_height() >= 0 else "top",
+                                fontsize=8)
         ax.axhline(0, color="#333333", linewidth=0.8)
-        ax.set_xticks(x, labels=sorted_assets, rotation=35, ha="right")
-        ax.set_ylabel("Return / ROI")
+        ax.set_xticks(x, labels=sorted_assets, rotation=0)
+        ax.set_xlabel("Asset")
+        ax.set_ylabel("Return & ROI (%)")
         ax.set_title("Cumulative Return and ROI Across Assets")
         ax.legend(frameon=False, ncol=len(bar_metrics))
         ax.grid(axis="y", linestyle=":", alpha=0.45)
