@@ -14,6 +14,10 @@ import pandas as pd
 METRIC_ALIASES = {
     "Cumulative Return": ["Cumulative Return", "Cumulative Return Pct", "Cumulative Return %"],
     "ROI": ["ROI", "ROI Pct", "ROI %"],
+    "Buy-and-Hold Cumulative Return": [
+        "Buy-and-Hold Cumulative Return", "Buy and Hold Cumulative Return",
+        "BAH Cum Return", "bah_cum_return",
+    ],
     "Hit Ratio": ["Hit Ratio", "Hit Ratio Pct", "Hit Ratio %"],
     "Sharpe Ratio": ["Sharpe Ratio", "Sharpe"],
     "Sortino Ratio": ["Sortino Ratio", "Sortino"],
@@ -21,7 +25,10 @@ METRIC_ALIASES = {
     "Maximum Drawdown": ["Maximum Drawdown", "Max Drawdown", "Maximum Drawdown Pct", "Max Drawdown Pct"],
     "Calmar Ratio": ["Calmar Ratio", "Calmar"],
 }
-PERCENT_METRICS = {"Cumulative Return", "ROI", "Hit Ratio", "Maximum Drawdown"}
+PERCENT_METRICS = {
+    "Cumulative Return", "ROI", "Buy-and-Hold Cumulative Return",
+    "Hit Ratio", "Maximum Drawdown",
+}
 
 REQUIRED_METRICS = [
     "Cumulative Return", "ROI", "Hit Ratio", "Sharpe Ratio",
@@ -137,6 +144,10 @@ def main():
         col = find_column(df.columns, METRIC_ALIASES[metric])
         if col is not None:
             metric_columns[metric] = col
+
+    buy_hold_col = find_column(df.columns, METRIC_ALIASES["Buy-and-Hold Cumulative Return"])
+    if buy_hold_col is not None:
+        metric_columns["Buy-and-Hold Cumulative Return"] = buy_hold_col
 
     if not metric_columns:
         raise KeyError("No required performance metric columns could be found. "
@@ -279,6 +290,53 @@ def main():
         ax.grid(axis="y", linestyle=":", alpha=0.45)
         fig.tight_layout()
         generated += save_both(fig, "cumulative_return_roi", output_dir)
+
+    # DQN versus Buy-and-Hold cumulative return comparison.
+    comparison_metrics = [
+        ("Cumulative Return", "DQN Cumulative Return"),
+        ("Buy-and-Hold Cumulative Return", "Buy-and-Hold Cumulative Return"),
+    ]
+    if all(metric in work.columns for metric, _ in comparison_metrics):
+        fig, ax = plt.subplots(figsize=(11, 6))
+        x = np.arange(len(sorted_assets))
+        width = 0.36
+        comparison_colors = ["#1F4E79", "#548235"]
+
+        for k, (metric, label) in enumerate(comparison_metrics):
+            ratios = work.reindex(sorted_assets)[metric].to_numpy(dtype=float)
+            percent_values = ratios * 100
+            offsets = x + (k - 0.5) * width
+            bars = ax.bar(
+                offsets, np.nan_to_num(percent_values, nan=0.0), width,
+                label=label, color=comparison_colors[k],
+                edgecolor="#333333", linewidth=0.5,
+            )
+            for bar, value in zip(bars, percent_values):
+                if np.isnan(value):
+                    ax.annotate(
+                        "N/A", xy=(bar.get_x() + bar.get_width() / 2, 0),
+                        xytext=(0, 5), textcoords="offset points",
+                        ha="center", va="bottom", fontsize=8, color="#9C0006",
+                    )
+                else:
+                    offset = (0, 5) if value >= 0 else (0, -5)
+                    ax.annotate(
+                        f"{value:,.1f}%",
+                        xy=(bar.get_x() + bar.get_width() / 2, value),
+                        xytext=offset, textcoords="offset points",
+                        ha="center", va="bottom" if value >= 0 else "top",
+                        fontsize=8,
+                    )
+
+        ax.axhline(0, color="#333333", linewidth=0.8)
+        ax.set_xticks(x, labels=sorted_assets, rotation=0)
+        ax.set_xlabel("Asset")
+        ax.set_ylabel("Cumulative Return (%)")
+        ax.set_title("DQN vs Buy-and-Hold Cumulative Return Across Assets")
+        ax.legend(frameon=False, loc="upper left")
+        ax.grid(axis="y", linestyle=":", alpha=0.45)
+        fig.tight_layout()
+        generated += save_both(fig, "dqn_vs_buy_and_hold_cumulative_return", output_dir)
 
     # Risk-adjusted ratios.
     ratio_metrics = [m for m in ("Sharpe Ratio", "Sortino Ratio", "Sterling Ratio", "Calmar Ratio")
