@@ -1,4 +1,4 @@
-# Binance Bot DQL Agent
+# Trading Bot DQL Agent
 
 ## Introduction
 This is my MSc Research.
